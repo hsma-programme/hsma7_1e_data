@@ -1,0 +1,63 @@
+---
+format: revealjs
+metadata-files:
+  - template/slides.yml
+---
+
+## 
+
+<audio
+  controls
+  data-autoplay
+  preload="auto"
+  src="https://github.com/hsma-programme/hsma_assets/raw/refs/heads/main/h6_theme.mp3">
+</audio>
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+<div class="hsma-countdown"></div>
+
+![](images/IMAGE.png){height=250px}
+
+::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 5px 0px;"}
+
+**MODULE**
+
+SESSION
+
+[Sammi Rosser - Presenter]{style="color: #7ac943;"}
+
+[Amy Heather - Session content creator]{style="color: #7ac943;"}
+
+[**PUN**]{style="color: #ffe600;"}
+
+:::
+
+:::
+
+::: {.column width="10%"}
+
+:::
+
+::: {.column width="35%"}
+
+![](template/nihr_logo_trimmed.png){width=300px}
+
+![](template/hsma_logo.png){width=200px}
+
+<br><br><br>
+
+<iframe
+  data-src="https://www.youtube.com/embed/AExH1e6SvZA?autoplay=1&mute=1&controls=0&loop=1&playlist=AExH1e6SvZA&enablejsapi=1"
+  data-autoplay
+  style="display: block; width: 100%; aspect-ratio: 16 / 9; border: 0;"
+  allow="autoplay; encrypted-media; fullscreen"
+  allowfullscreen>
+</iframe>
+
+:::
+
+::::
+
