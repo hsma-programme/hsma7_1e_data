@@ -1,4 +1,5 @@
 ---
+title: "![](template/hsma_logo_tall_tagline_trimmed.png){width=500px}"
 format: revealjs
 metadata-files:
   - template/slides.yml
