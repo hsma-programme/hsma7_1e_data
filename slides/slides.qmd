@@ -4,7 +4,7 @@ metadata-files:
   - template/slides.yml
 ---
 
-## 
+##
 
 <audio
   controls
@@ -61,3 +61,79 @@ SESSION
 
 ::::
 
+
+
+
+## Pandas
+
+Let's talk about pandas.
+
+![](images/panda2.png){height=250px} ![](images/panda1.png){height=250px}
+
+And by that, I of course mean the beautiful, glorious, intelligent...
+
+::: {.fragment}
+
+...open source Python library that provides powerful data structures and analysis tools.
+
+*(You can judge the level of geekiness of someone fairly easily by simply making the statement "I love pandas" and seeing they reply "me too, and NumPy!")*
+
+:::
+
+
+
+
+## Pandas
+
+Pandas is great for working with large tables of data. *(It handles them much better than certain spreadsheet software...)*
+
+It also lets you index your data. Every row gets a label called an index. The default labels are the numbers 0, 1, 2, etc., but you can use names or dates instead. You can then pull out any row by its index.
+
+NumPy and pandas are often used together. NumPy does the maths on your data, and pandas organises and reshapes it.
+
+As with NumPy, there is a standard alias that everyone uses when importing pandas:
+
+```{.python}
+import pandas as pd
+```
+
+
+
+
+## Pandas DataFrame
+
+One of the most useful structures in pandas is the pandas DataFrame. A DataFrame is like a table with different columns (which can have names) for different data fields, and different rows for each entry in the data.
+
+Imagine a table in Excel. Only **much** more powerful.
+
+<br>
+
+```{python}
+import pandas as pd
+
+df = pd.DataFrame({
+    "name": ["Marty McFly", "Buttercup", "Elliott"],
+    "film": ["Back to the Future", "The Princess Bride", "ET"],
+    "year": [1985, 1987, 1982],
+})
+
+print(df)
+```
+
+
+
+
+## Creating a new DataFrame
+
+There are two ways to make a DataFrame:
+
+1. Write the contents of the dataframe directly in your Python code.
+2. Read it in from a `.csv` file.
+
+We'll just focus on option 2 as, in real projects, you'll almost always use this way.
+
+It's very easy. Pandas has a function that reads a `.csv` file and puts it into a DataFrame for you.
+
+**In one line of code!!**
+
+Don't believe me? Watch this...
