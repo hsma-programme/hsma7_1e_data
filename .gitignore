@@ -226,4 +226,4 @@ slides_files
 index.html
 slides.html
 /.quarto/
-**/*.quarto_ipynb
+**/*.quarto_ipynb*
