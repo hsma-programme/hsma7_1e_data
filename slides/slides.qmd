@@ -88,7 +88,7 @@ And by that, I of course mean the beautiful, glorious, intelligent...
 
 :::: {.columns}
 
-::: {.column width=70%}
+::: {.column width="70%"}
 
 <br>
 
@@ -106,7 +106,7 @@ import pandas as pd
 
 :::
 
-::: {.column width=30%}
+::: {.column width="30%"}
 
 ![](images/numpy_pandas.png)
 
@@ -148,13 +148,13 @@ print(df)
 
 :::: {.columns}
 
-::: {.column width=30%}
+::: {.column width="30%"}
 
 ![](gif/panda.gif)
 
 :::
 
-::: {.column width=70%}
+::: {.column width="70%"}
 
 There are two ways to make a DataFrame:
 
@@ -180,7 +180,7 @@ Don't believe me? Watch this...
 
 :::: {.columns}
 
-::: {.column width=35%}
+::: {.column width="35%"}
 
 `input_data.csv`
 
@@ -188,7 +188,7 @@ Don't believe me? Watch this...
 
 :::
 
-::: {.column width=10%}
+::: {.column width="10%"}
 
 <br>
 <br>
@@ -199,7 +199,7 @@ Don't believe me? Watch this...
 
 :::
 
-::: {.column width=45%}
+::: {.column width="45%"}
 
 ```{python}
 import pandas as pd
@@ -224,10 +224,10 @@ Notice the extra column of numbers on the left? That's the **index**. Pandas add
 
 :::: {.columns}
 
-::: {.column width=5%}
+::: {.column width="5%"}
 :::
 
-::: {.column width=60%}
+::: {.column width="60%"}
 
 Our data already has a unique identifier, `patient_id`. When we read in the `.csv`, we can tell pandas to use this column as the index instead of creating a new one.
 
@@ -241,10 +241,10 @@ print(df)
 
 :::
 
-::: {.column width=5%}
+::: {.column width="5%"}
 :::
 
-::: {.column .fragment width=30%}
+::: {.column .fragment width="30%"}
 
 <br>
 
@@ -336,7 +336,7 @@ We can also select rows in a DataFrame that meet certain criteria by using condi
 
 ::: {.columns}
 
-::: {.column .fragment width=47%}
+::: {.column .fragment width="47%"}
 
 To retrieve all records where the county is Cornwall:
 
@@ -346,10 +346,10 @@ print(df[df["county"] == "Cornwall"])
 
 :::
 
-::: {.column width=6%}
+::: {.column width="6%"}
 :::
 
-::: {.column .fragment width=47%}
+::: {.column .fragment width="47%"}
 
 To retrieve all records for patients aged 60 and over:
 
@@ -394,3 +394,181 @@ print(df[(df["county"] == "Cornwall") | (df["age"] >= 60)])
 <br>
 
 You must use pipe **|** (not the word "or") here.
+
+
+
+
+## Adding a row
+
+To add a row, pick a new index value and give `.loc` a list with a value for every column.
+
+```{python}
+#| echo: true
+row_to_add = ["Dan", "Yes", 42, "Cornwall"]
+df.loc[12345] = row_to_add
+print(df)
+```
+
+::: {.callout-warning}
+Be careful - you can overwrite an existing row this way if you provide an index that already exists.
+:::
+
+
+
+
+## Adding a column
+
+To add a column, give it a name and assign a value for every row.
+
+```{python}
+#| echo: true
+df["admitted"] = "No"
+print(df)
+```
+
+::: {.callout-note}
+
+A single value is copied to every row. To give each row its own value, use a list with one item per row.
+
+:::
+
+
+
+
+## Joining two DataFrames
+
+We can join two dataframes using the pandas `concat()` method.
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+`df_grass`
+
+```{python}
+#| echo: false
+df_grass = pd.DataFrame({
+  "name": ["bulbasaur", "ivysaur"],
+  "type": ["grass", "grass"],
+  "hp": [45, 60],
+  "attack": [49, 62],
+})
+
+print(df_grass)
+```
+
+`df_fire`
+
+```{python}
+#| echo: false
+df_fire = pd.DataFrame({
+  "name": ["charmander", "charmeleon", "charizard"],
+  "type": ["fire", "fire", "fire"],
+  "hp": [39, 58, 78],
+  "attack": [52, 64, 84]
+})
+
+print(df_fire)
+```
+
+:::
+
+::: {.column width="5%"}
+
+<br><br><br>
+
+➡
+
+:::
+
+::: {.column width="50%"}
+
+`axis=0` joins by adding rows, stacking one DataFrame under the other.
+
+```{python}
+df_pokemon = pd.concat([df_grass, df_fire], axis=0)
+
+print(df_pokemon)
+```
+
+:::
+
+::::
+
+
+
+
+## Joining two DataFrames
+
+In this example, we have entires with duplicate index values. Your own DataFrames will usually have unique indexes, such as `patient_id`, so this problem won't come up.
+
+If it does, add `ignore_index=True` to get a fresh 0, 1, 2... index. You could also reset the index afterwards.
+
+```{python}
+df = pd.concat([df_grass, df_fire], axis=0, ignore_index=True)
+
+print(df)
+```
+
+
+
+
+## Dropping columns
+
+:::: {.columns}
+
+::: {.column width="70%"}
+
+To remove a column, use `.drop()`. Give it a list of column names, and add `axis=1` to say they're columns.
+
+Let's drop the "name" column:
+
+```{python}
+#| echo: true
+df_no_names = df.drop(["name"], axis=1)
+
+print(df_no_names)
+```
+
+:::
+
+::: {.column width="25%"}
+
+<br>
+
+![](gif/no_name.gif)
+
+:::
+
+::::
+
+Notice: We made a **new** DataFrame with the name column dropped, and the original `df` stays unchanged. That's usually what you will want. If we want to remove it from the original DataFrame, we can either assign the above to `df` (overwriting it) or use `inplace=True`.
+
+
+
+
+## Dropping rows
+
+To remove a row, give `.drop()` its index value.
+
+```{python}
+df_no_charmander = df.drop([2])
+
+print(df_no_charmander)
+```
+
+![](gif/charmander_sad.gif)
+
+
+
+
+## Value counts
+
+`.value_counts()` counts how many times each value appears in a column.
+
+It works well for categories, such as the `type` column.
+
+```{python}
+#| echo: true
+print(df_pokemon["type"].value_counts())
+```
