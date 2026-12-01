@@ -86,17 +86,35 @@ And by that, I of course mean the beautiful, glorious, intelligent...
 
 ## Pandas
 
+:::: {.columns}
+
+::: {.column width=70%}
+
+<br>
+
 Pandas is great for working with large tables of data. *(It handles them much better than certain spreadsheet software...)*
 
-It also lets you index your data. Every row gets a label called an index. The default labels are the numbers 0, 1, 2, etc., but you can use names or dates instead. You can then pull out any row by its index.
-
 NumPy and pandas are often used together. NumPy does the maths on your data, and pandas organises and reshapes it.
+
+<br>
 
 As with NumPy, there is a standard alias that everyone uses when importing pandas:
 
 ```{.python}
 import pandas as pd
 ```
+
+:::
+
+::: {.column width=30%}
+
+![](images/numpy_pandas.png)
+
+![](gif/import_numpy.gif)
+
+:::
+
+::::
 
 
 
@@ -110,6 +128,7 @@ Imagine a table in Excel. Only **much** more powerful.
 <br>
 
 ```{python}
+#| echo: false
 import pandas as pd
 
 df = pd.DataFrame({
@@ -124,7 +143,18 @@ print(df)
 
 
 
-## Creating a new DataFrame
+## Creating a pandas DataFrame
+
+
+:::: {.columns}
+
+::: {.column width=30%}
+
+![](gif/panda.gif)
+
+:::
+
+::: {.column width=70%}
 
 There are two ways to make a DataFrame:
 
@@ -138,3 +168,229 @@ It's very easy. Pandas has a function that reads a `.csv` file and puts it into 
 **In one line of code!!**
 
 Don't believe me? Watch this...
+
+:::
+
+::::
+
+
+
+
+## Importing data from `.csv`
+
+:::: {.columns}
+
+::: {.column width=35%}
+
+`input_data.csv`
+
+![](images/input_data.png)
+
+:::
+
+::: {.column width=10%}
+
+<br>
+<br>
+<br>
+<br>
+
+➡
+
+:::
+
+::: {.column width=45%}
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv("data/input_data.csv")
+
+print(df)
+```
+
+:::
+
+::::
+
+<br>
+
+Notice the extra column of numbers on the left? That's the **index**. Pandas adds it automatically, counting up from 0, so every row has a unique label.
+
+
+
+
+## Specifying existing column as index
+
+:::: {.columns}
+
+::: {.column width=5%}
+:::
+
+::: {.column width=60%}
+
+Our data already has a unique identifier, `patient_id`. When we read in the `.csv`, we can tell pandas to use this column as the index instead of creating a new one.
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv("data/input_data.csv", index_col="patient_id")
+
+print(df)
+```
+
+:::
+
+::: {.column width=5%}
+:::
+
+::: {.column .fragment width=30%}
+
+<br>
+
+::: {.callout-warning}
+**Important:** pandas doesn't check that the index values are unique.
+
+If some patients appear more than once, `patient_id` won't uniquely identify a row, and looking up one ID can return several rows.
+
+Check your data before choosing an index column.
+:::
+
+:::
+
+::::
+
+
+
+
+
+## Indexing
+
+In pandas, we can select certain rows and/or columns of data in our DataFrame.
+
+This is known as **indexing**. 
+
+To get one column, put its name in square brackets. Notice the index is always returned too.
+
+```{python}
+print(df["name"])
+```
+
+
+
+
+## Indexing
+
+To get several columns, use a list of names inside the square brackets.
+
+<br>
+
+```{python}
+print(df[["name", "county"]])
+```
+
+
+
+
+## Indexing
+
+To get one row, give its index value to `.loc`.
+
+```{python}
+print(df.loc[24670])
+```
+
+<br>
+
+::: {.fragment}
+
+Provide a list of index values to get multiple rows.
+
+```{python}
+print(df.loc[[24670, 56029]])
+```
+
+:::
+
+
+
+
+## Indexing
+
+You can pick rows and columns together.
+
+Give `.loc` the rows first, then the columns, separated by a comma.
+
+<br>
+
+```{python}
+print(df.loc[[24670, 56029], ["name", "county"]])
+```
+
+
+
+
+## Conditional indexing
+
+We can also select rows in a DataFrame that meet certain criteria by using conditional logic.
+
+::: {.columns}
+
+::: {.column .fragment width=47%}
+
+To retrieve all records where the county is Cornwall:
+
+```{python}
+print(df[df["county"] == "Cornwall"])
+```
+
+:::
+
+::: {.column width=6%}
+:::
+
+::: {.column .fragment width=47%}
+
+To retrieve all records for patients aged 60 and over:
+
+```{python}
+print(df[df["age"] >= 60])
+```
+
+:::
+
+:::
+
+
+
+
+## Conditional indexing
+
+To retrieve all records for patients in Cornwall **AND** aged 60 and over.
+
+<br>
+
+```{python}
+print(df[(df["county"] == "Cornwall") & (df["age"] >= 60)])
+```
+
+<br>
+
+You must use ampersand **&** (not the word "and") here.
+
+
+
+
+## Conditional indexing
+
+To retrieve all records for patients in Cornwall **OR** aged 60 and over.
+
+<br>
+
+```{python}
+print(df[(df["county"] == "Cornwall") | (df["age"] >= 60)])
+```
+
+<br>
+
+You must use pipe **|** (not the word "or") here.
