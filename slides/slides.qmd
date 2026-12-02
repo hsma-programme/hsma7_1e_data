@@ -22,19 +22,19 @@ filters:
 
 <div class="hsma-countdown"></div>
 
-![](images/IMAGE.png){height=250px}
+![](images/cowboy.jpg){height=250px}
 
 ::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 5px 0px;"}
 
-**MODULE**
+**Module 1 "An Invitation to Programming"**
 
-SESSION
+Session 1E: Data wrangling and pandas
 
 [Sammi Rosser - Presenter]{style="color: #7ac943;"}
 
 [Amy Heather - Session content creator]{style="color: #7ac943;"}
 
-[**PUN**]{style="color: #ffe600;"}
+[**This data ain't gonna wrangle itself**]{style="color: #ffe600;"}
 
 :::
 
@@ -934,6 +934,21 @@ print(games.tail(2))
 
 
 
+## Saving data
+
+To save data to a CSV file, we can use the `to_csv` function.
+
+If you don't want to save the index, set `index=False`
+
+<br>
+
+```{.python}
+games.to_csv("games_data.csv", index=False)
+```
+
+
+
+
 # Exercise 1
 
 
@@ -973,3 +988,194 @@ Work together and help each other if you get stuck.
 :::
 
 ::::
+
+
+
+
+# Working with Excel from Python
+
+
+
+
+## `.csv` vs `.xlsx`
+
+::::: {style="font-size: 80%"}
+
+:::: {.columns}
+
+::: {.column}
+
+So far, we have used `.csv` (comma-separated value) files.
+
+These are plain text files. Each line represents a new row, and commas divide the values into columns.
+
+![](images/csv.png){height=300}
+
+:::
+
+::: {.column}
+
+::: {.fragment}
+`.xlsx` (Microsoft Excel Spreadsheet) files hold more than raw values. Multiple sheets, formatting, formulas, charts, data validation, etc.
+:::
+
+<br>
+
+::: {.callout-tip .fragment title="When to use which?"}
+
+**In Python, we default to `.csv`.** It's small, simple, fast, any tool can read it, works well with Git, handles large data well, and keeps raw data separate from analysis.
+
+You might still use `.xlsx` when:
+
+* Importing data that someone gave you in Excel.
+* Saving results for colleagues who work in Excel.
+
+:::
+
+:::
+
+::::
+
+:::::
+
+
+
+
+## Importing data from `.xlsx` files
+
+Pandas has a function for importing `.xlsx` files: `read_excel()`.
+
+This uses another package called `openpyxl` to interact with the excel file. So first, we need to make sure that is installed in our environment by running `pip install openpyxl`.
+
+We can then run:
+
+```{python}
+film = pd.read_excel("data/films.xlsx")
+print(film)
+```
+
+
+
+
+## Reading a specific sheet
+
+By default, `read_excel()` reads only the **first sheet**. Use `sheet_name` to choose another.
+
+```{python}
+et = pd.read_excel("data/films.xlsx", sheet_name="et")
+print(et)
+```
+
+<br>
+
+::: {.fragment}
+
+To read every sheet at once, use `sheet_name=None`. This returns a dictionary, where each key is a sheet name and each value is a DataFrame.
+
+```{python}
+films = pd.read_excel("data/films.xlsx", sheet_name=None)
+print(films.keys())
+```
+
+:::
+
+
+
+
+## Reading messy workbooks
+
+Excel files often have titles, notes or extra columns above or beside a table.
+
+These arguments can help you:
+
+<div style="margin-top: 1em; margin-bottom: 1em;">
+
+| Argument | What it does | Example |
+| - | -- | -- |
+| `skiprows` | Skip rows at the top of the sheet | `skiprows=3` |
+| `header` | Which row holds the column names (starts at 0) | `header=1` |
+| `usecols` | Only read some columns | `usecols="A:C"` or `usecols=["name", "year"]` |
+| `nrows` | Only read this many rows | `nrows=20` |
+
+</div>
+
+
+
+
+## Exporting data to `.xlsx`
+
+We can likewise save data to `.xlsx` using `write_excel()`. As with `to_csv`, we can set `index=False` if we don't want to keep the row index.
+
+```{.python}
+indy.to_excel("datasets.xlsx", index=False)
+```
+
+<br>
+
+::: {.fragment}
+
+If you want to save multiple sheets in a workbook, you'll need to use `ExcelWriter`:
+
+```{.python}
+with pd.ExcelWriter("datasets.xlsx") as writer:
+  indy.to_excel(writer, sheet_name="lost_ark")
+  games.to_excel(writer, sheet_name="games")
+```
+
+:::
+
+<br>
+
+::: {.fragment}
+
+If the workbook already exists, use `mode="a"`
+
+```{.python}
+with pd.ExcelWriter("datasets.xlsx", mode="a") as writer:
+  df.to_excel(writer, sheet_name="pokemon")
+```
+
+:::
+
+
+
+
+## Quick wins with Python for your organisation
+
+:::: {.columns}
+
+::: {.column width="70%"}
+
+<br>
+
+Think about the Excel tasks you repeat every week or month.
+
+<br>
+
+You could **automate a regular report.** Read the latest data, clean it, and save a fresh `.xlsx` with one command.
+
+You could **clean the same mess every time.** Fix column names, dates and blank rows in code, not by hand.
+
+<br>
+
+::: {.callout-note title="Reflection"}
+What is one Excel task you do repeatedly that Python could do for you?
+:::
+
+:::
+
+::: {.column width="3%"}
+:::
+
+::: {.column width="25%"}
+
+![](gif/python.gif)
+
+:::
+
+::::
+
+
+
+
+# Working with SQL from Python
