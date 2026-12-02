@@ -6,25 +6,28 @@
 <script src="slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 <link href="slides_files/libs/quarto-contrib/value-box-styles-1.0.0/value-box.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.38">
+  <meta name="generator" content="quarto-1.11.9">
 
   <title>HSMA Session</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -99,7 +102,7 @@
     code span.vs { color: #abe338; } /* VerbatimString */
     code span.wa { color: #dcc6e0; } /* Warning */
   </style>
-  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-4df01d85d5cf19cc6202400f4f043f84.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-85c9fbf6f7392447b33c857e2094ad8e.css">
   <link rel="stylesheet" href="template/styles.css">
   <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -255,7 +258,7 @@
 <p>NumPy and pandas are often used together. NumPy does the maths on your data, and pandas organises and reshapes it.</p>
 <p><br></p>
 <p>As with NumPy, there is a standard alias that everyone uses when importing pandas:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:30%;">
 <p><img data-src="images/numpy_pandas.png"></p>
 <p><img data-src="gif/import_numpy.gif"></p>
@@ -266,7 +269,7 @@
 <p>One of the most useful structures in pandas is the pandas DataFrame. A DataFrame is like a table with different columns (which can have names) for different data fields, and different rows for each entry in the data.</p>
 <p>Imagine a table in Excel. Only <strong>much</strong> more powerful.</p>
 <p><br></p>
-<div id="880feb7a" class="cell" data-execution_count="1">
+<div id="6c686977" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
 <pre><code>          name                film  year
 0  Marty McFly  Back to the Future  1985
@@ -302,12 +305,12 @@
 <p><br> <br> <br> <br></p>
 <p>➡</p>
 </div><div class="column" style="width:45%;">
-<div id="35874a86" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href=""></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb3-2"><a href=""></a></span>
-<span id="cb3-3"><a href=""></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/input_data.csv"</span>)</span>
-<span id="cb3-4"><a href=""></a></span>
-<span id="cb3-5"><a href=""></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="59ae1afe" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a href="" aria-label="2"></a></span>
+<span id="cb3-3"><a href="" aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/input_data.csv"</span>)</span>
+<span id="cb3-4"><a href="" aria-label="4"></a></span>
+<span id="cb3-5"><a href="" aria-label="5"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    patient_id      name flu_vaccine  age    county
 0        93765  Florence         Yes   84  Somerset
@@ -334,12 +337,12 @@
 
 </div><div class="column" style="width:60%;">
 <p>Our data already has a unique identifier, <code>patient_id</code>. When we read in the <code>.csv</code>, we can tell pandas to use this column as the index instead of creating a new one.</p>
-<div id="8b6a8e29" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href=""></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb5-2"><a href=""></a></span>
-<span id="cb5-3"><a href=""></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/input_data.csv"</span>, index_col<span class="op">=</span><span class="st">"patient_id"</span>)</span>
-<span id="cb5-4"><a href=""></a></span>
-<span id="cb5-5"><a href=""></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="92b7c209" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-2"><a href="" aria-label="2"></a></span>
+<span id="cb5-3"><a href="" aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/input_data.csv"</span>, index_col<span class="op">=</span><span class="st">"patient_id"</span>)</span>
+<span id="cb5-4"><a href="" aria-label="4"></a></span>
+<span id="cb5-5"><a href="" aria-label="5"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name flu_vaccine  age    county
 patient_id                                     
@@ -382,8 +385,8 @@ patient_id
 <p>In pandas, we can select certain rows and/or columns of data in our DataFrame.</p>
 <p>This is known as <strong>indexing</strong>.</p>
 <p>To get one column, put its name in square brackets. Notice the index is always returned too.</p>
-<div id="0dbbadc5" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href=""></a><span class="bu">print</span>(df[<span class="st">"name"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="11ee834f" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[<span class="st">"name"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>patient_id
 93765    Florence
@@ -405,8 +408,8 @@ Name: name, dtype: str</code></pre>
 <h2>Indexing</h2>
 <p>To get several columns, use a list of names inside the square brackets.</p>
 <p><br></p>
-<div id="7514665e" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href=""></a><span class="bu">print</span>(df[[<span class="st">"name"</span>, <span class="st">"county"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="dd4594f5" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[[<span class="st">"name"</span>, <span class="st">"county"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name    county
 patient_id                    
@@ -427,8 +430,8 @@ patient_id
 <section id="indexing-2" class="slide level2">
 <h2>Indexing</h2>
 <p>To get one row, give its index value to <code>.loc</code>.</p>
-<div id="b9e00753" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href=""></a><span class="bu">print</span>(df.loc[<span class="dv">24670</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="7283116f" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df.loc[<span class="dv">24670</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>name            Harriet
 flu_vaccine          No
@@ -440,8 +443,8 @@ Name: 24670, dtype: object</code></pre>
 <p><br></p>
 <div class="fragment">
 <p>Provide a list of index values to get multiple rows.</p>
-<div id="a75dbaaf" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href=""></a><span class="bu">print</span>(df.loc[[<span class="dv">24670</span>, <span class="dv">56029</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d70039f0" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df.loc[[<span class="dv">24670</span>, <span class="dv">56029</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>               name flu_vaccine  age    county
 patient_id                                    
@@ -456,8 +459,8 @@ patient_id
 <p>You can pick rows and columns together.</p>
 <p>Give <code>.loc</code> the rows first, then the columns, separated by a comma.</p>
 <p><br></p>
-<div id="e894d93a" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href=""></a><span class="bu">print</span>(df.loc[[<span class="dv">24670</span>, <span class="dv">56029</span>], [<span class="st">"name"</span>, <span class="st">"county"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d8dd7f80" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df.loc[[<span class="dv">24670</span>, <span class="dv">56029</span>], [<span class="st">"name"</span>, <span class="st">"county"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>               name    county
 patient_id                   
@@ -472,8 +475,8 @@ patient_id
 <div class="columns">
 <div class="column fragment" style="width:47%;">
 <p>To retrieve all records where the county is Cornwall:</p>
-<div id="ad537294" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href=""></a><span class="bu">print</span>(df[df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="1faf8a02" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             name flu_vaccine  age    county
 patient_id                                  
@@ -485,8 +488,8 @@ patient_id
 
 </div><div class="column fragment" style="width:47%;">
 <p>To retrieve all records for patients aged 60 and over:</p>
-<div id="64ef8004" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href=""></a><span class="bu">print</span>(df[df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c553ea54" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name flu_vaccine  age    county
 patient_id                                     
@@ -503,8 +506,8 @@ patient_id
 <h2>Conditional indexing</h2>
 <p>To retrieve all records for patients in Cornwall <strong>AND</strong> aged 60 and over.</p>
 <p><br></p>
-<div id="56e3a341" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href=""></a><span class="bu">print</span>(df[(df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>) <span class="op">&amp;</span> (df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="51b28473" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[(df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>) <span class="op">&amp;</span> (df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             name flu_vaccine  age    county
 patient_id                                  
@@ -518,8 +521,8 @@ patient_id
 <h2>Conditional indexing</h2>
 <p>To retrieve all records for patients in Cornwall <strong>OR</strong> aged 60 and over.</p>
 <p><br></p>
-<div id="bee10ff6" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href=""></a><span class="bu">print</span>(df[(df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>) <span class="op">|</span> (df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fbde7694" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[(df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>) <span class="op">|</span> (df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name flu_vaccine  age    county
 patient_id                                     
@@ -537,10 +540,10 @@ patient_id
 <section id="adding-a-row" class="slide level2">
 <h2>Adding a row</h2>
 <p>To add a row, pick a new index value and give <code>.loc</code> a list with a value for every column.</p>
-<div id="2ee5bff9" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href=""></a>row_to_add <span class="op">=</span> [<span class="st">"Dan"</span>, <span class="st">"Yes"</span>, <span class="dv">42</span>, <span class="st">"Cornwall"</span>]</span>
-<span id="cb25-2"><a href=""></a>df.loc[<span class="dv">12345</span>] <span class="op">=</span> row_to_add</span>
-<span id="cb25-3"><a href=""></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b191ac1a" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="" aria-label="1"></a>row_to_add <span class="op">=</span> [<span class="st">"Dan"</span>, <span class="st">"Yes"</span>, <span class="dv">42</span>, <span class="st">"Cornwall"</span>]</span>
+<span id="cb25-2"><a href="" aria-label="2"></a>df.loc[<span class="dv">12345</span>] <span class="op">=</span> row_to_add</span>
+<span id="cb25-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name flu_vaccine  age    county
 patient_id                                     
@@ -575,9 +578,9 @@ patient_id
 <section id="adding-a-column" class="slide level2">
 <h2>Adding a column</h2>
 <p>To add a column, give it a name and assign a value for every row.</p>
-<div id="846b7f88" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href=""></a>df[<span class="st">"admitted"</span>] <span class="op">=</span> <span class="st">"No"</span></span>
-<span id="cb27-2"><a href=""></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="538a995b" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="" aria-label="1"></a>df[<span class="st">"admitted"</span>] <span class="op">=</span> <span class="st">"No"</span></span>
+<span id="cb27-2"><a href="" aria-label="2"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name flu_vaccine  age    county admitted
 patient_id                                              
@@ -615,7 +618,7 @@ patient_id
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><code>df_grass</code></p>
-<div id="55b77140" class="cell" data-execution_count="15">
+<div id="b9a5dd26" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-stdout">
 <pre><code>        name   type  hp  attack
 0  bulbasaur  grass  45      49
@@ -623,7 +626,7 @@ patient_id
 </div>
 </div>
 <p><code>df_fire</code></p>
-<div id="3dd1bf84" class="cell" data-execution_count="16">
+<div id="c71cdcef" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-stdout">
 <pre><code>         name  type  hp  attack
 0  charmander  fire  39      52
@@ -636,10 +639,10 @@ patient_id
 <p>➡</p>
 </div><div class="column" style="width:50%;">
 <p><code>axis=0</code> joins by adding rows, stacking one DataFrame under the other.</p>
-<div id="6cc6eeae" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href=""></a>df_pokemon <span class="op">=</span> pd.concat([df_grass, df_fire], axis<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb31-2"><a href=""></a></span>
-<span id="cb31-3"><a href=""></a><span class="bu">print</span>(df_pokemon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c4641dd0" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="" aria-label="1"></a>df_pokemon <span class="op">=</span> pd.concat([df_grass, df_fire], axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb31-2"><a href="" aria-label="2"></a></span>
+<span id="cb31-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df_pokemon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         name   type  hp  attack
 0   bulbasaur  grass  45      49
@@ -655,10 +658,10 @@ patient_id
 <h2>Joining two DataFrames</h2>
 <p>In this example, we have entires with duplicate index values. Your own DataFrames will usually have unique indexes, such as <code>patient_id</code>, so this problem won’t come up.</p>
 <p>If it does, add <code>ignore_index=True</code> to get a fresh 0, 1, 2… index. You could also reset the index afterwards.</p>
-<div id="c6643ab4" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href=""></a>df <span class="op">=</span> pd.concat([df_grass, df_fire], axis<span class="op">=</span><span class="dv">0</span>, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb33-2"><a href=""></a></span>
-<span id="cb33-3"><a href=""></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="338be52f" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="" aria-label="1"></a>df <span class="op">=</span> pd.concat([df_grass, df_fire], axis<span class="op">=</span><span class="dv">0</span>, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb33-2"><a href="" aria-label="2"></a></span>
+<span id="cb33-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         name   type  hp  attack
 0   bulbasaur  grass  45      49
@@ -675,10 +678,10 @@ patient_id
 <div class="column" style="width:70%;">
 <p>To remove a column, use <code>.drop()</code>. Give it a list of column names, and add <code>axis=1</code> to say they’re columns.</p>
 <p>Let’s drop the “name” column:</p>
-<div id="8d95478a" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href=""></a>df_no_names <span class="op">=</span> df.drop([<span class="st">"name"</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb35-2"><a href=""></a></span>
-<span id="cb35-3"><a href=""></a><span class="bu">print</span>(df_no_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f9bb2a4c" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="" aria-label="1"></a>df_no_names <span class="op">=</span> df.drop([<span class="st">"name"</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb35-2"><a href="" aria-label="2"></a></span>
+<span id="cb35-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df_no_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    type  hp  attack
 0  grass  45      49
@@ -697,10 +700,10 @@ patient_id
 <section id="dropping-rows" class="slide level2">
 <h2>Dropping rows</h2>
 <p>To remove a row, give <code>.drop()</code> its index value.</p>
-<div id="0c5e1105" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href=""></a>df_no_charmander <span class="op">=</span> df.drop([<span class="dv">2</span>])</span>
-<span id="cb37-2"><a href=""></a></span>
-<span id="cb37-3"><a href=""></a><span class="bu">print</span>(df_no_charmander)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e02eec39" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="" aria-label="1"></a>df_no_charmander <span class="op">=</span> df.drop([<span class="dv">2</span>])</span>
+<span id="cb37-2"><a href="" aria-label="2"></a></span>
+<span id="cb37-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df_no_charmander)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         name   type  hp  attack
 0   bulbasaur  grass  45      49
@@ -718,8 +721,8 @@ patient_id
 <p><br> <br></p>
 <p><code>.value_counts()</code> counts how many times each value appears in a column.</p>
 <p>It works well for categories, such as the <code>type</code> column.</p>
-<div id="71547e99" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href=""></a><span class="bu">print</span>(df[<span class="st">"type"</span>].value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a3713f86" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[<span class="st">"type"</span>].value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>type
 fire     3
@@ -739,15 +742,15 @@ Name: count, dtype: int64</code></pre>
 <div class="columns">
 <div class="column" style="width:60%;">
 <p>Let’s find the average <code>hp</code> for each Pokémon <code>type</code>:</p>
-<div id="13bd68e2" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href=""></a>pivot_hp_by_type <span class="op">=</span> pd.pivot_table(</span>
-<span id="cb41-2"><a href=""></a>  data<span class="op">=</span>df,</span>
-<span id="cb41-3"><a href=""></a>  index<span class="op">=</span><span class="st">"type"</span>,</span>
-<span id="cb41-4"><a href=""></a>  values<span class="op">=</span><span class="st">"hp"</span>,</span>
-<span id="cb41-5"><a href=""></a>  aggfunc<span class="op">=</span><span class="st">"mean"</span></span>
-<span id="cb41-6"><a href=""></a>)</span>
-<span id="cb41-7"><a href=""></a></span>
-<span id="cb41-8"><a href=""></a><span class="bu">print</span>(pivot_hp_by_type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="8bc6d70c" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="" aria-label="1"></a>pivot_hp_by_type <span class="op">=</span> pd.pivot_table(</span>
+<span id="cb41-2"><a href="" aria-label="2"></a>  data<span class="op">=</span>df,</span>
+<span id="cb41-3"><a href="" aria-label="3"></a>  index<span class="op">=</span><span class="st">"type"</span>,</span>
+<span id="cb41-4"><a href="" aria-label="4"></a>  values<span class="op">=</span><span class="st">"hp"</span>,</span>
+<span id="cb41-5"><a href="" aria-label="5"></a>  aggfunc<span class="op">=</span><span class="st">"mean"</span></span>
+<span id="cb41-6"><a href="" aria-label="6"></a>)</span>
+<span id="cb41-7"><a href="" aria-label="7"></a></span>
+<span id="cb41-8"><a href="" aria-label="8"></a><span class="bu">print</span>(pivot_hp_by_type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>              hp
 type            
@@ -783,8 +786,8 @@ grass  52.500000</code></pre>
 <div class="column" style="width:50%;">
 <p>The result is itself a DataFrame, so you can work with it like any other.</p>
 <p>For example, to retrieve the mean for grass Pokémon:</p>
-<div id="5c2ea5ac" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href=""></a><span class="bu">print</span>(pivot_hp_by_type.loc[<span class="st">"grass"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c385610c" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="" aria-label="1"></a><span class="bu">print</span>(pivot_hp_by_type.loc[<span class="st">"grass"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>hp    52.5
 Name: grass, dtype: float64</code></pre>
@@ -792,15 +795,15 @@ Name: grass, dtype: float64</code></pre>
 </div>
 </div><div class="column fragment" style="width:50%;">
 <p>To summarise more than one column, give <code>values</code> a list.</p>
-<div id="57a1b0be" class="cell" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href=""></a>pivot_hp_attack <span class="op">=</span> pd.pivot_table(</span>
-<span id="cb45-2"><a href=""></a>  data<span class="op">=</span>df,</span>
-<span id="cb45-3"><a href=""></a>  index<span class="op">=</span><span class="st">"type"</span>,</span>
-<span id="cb45-4"><a href=""></a>  values<span class="op">=</span>[<span class="st">"hp"</span>, <span class="st">"attack"</span>],</span>
-<span id="cb45-5"><a href=""></a>  aggfunc<span class="op">=</span><span class="st">"mean"</span></span>
-<span id="cb45-6"><a href=""></a>)</span>
-<span id="cb45-7"><a href=""></a></span>
-<span id="cb45-8"><a href=""></a><span class="bu">print</span>(pivot_hp_attack)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="caebfe7f" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="" aria-label="1"></a>pivot_hp_attack <span class="op">=</span> pd.pivot_table(</span>
+<span id="cb45-2"><a href="" aria-label="2"></a>  data<span class="op">=</span>df,</span>
+<span id="cb45-3"><a href="" aria-label="3"></a>  index<span class="op">=</span><span class="st">"type"</span>,</span>
+<span id="cb45-4"><a href="" aria-label="4"></a>  values<span class="op">=</span>[<span class="st">"hp"</span>, <span class="st">"attack"</span>],</span>
+<span id="cb45-5"><a href="" aria-label="5"></a>  aggfunc<span class="op">=</span><span class="st">"mean"</span></span>
+<span id="cb45-6"><a href="" aria-label="6"></a>)</span>
+<span id="cb45-7"><a href="" aria-label="7"></a></span>
+<span id="cb45-8"><a href="" aria-label="8"></a><span class="bu">print</span>(pivot_hp_attack)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          attack         hp
 type                       
@@ -816,8 +819,8 @@ grass  55.500000  52.500000</code></pre>
 <div class="column" style="width:40%;">
 <p>Pandas has a <code>describe()</code> function that allows us to get a quick overview of the numerical data in our DataFrame.</p>
 <p><br></p>
-<div id="6c65cf05" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href=""></a><span class="bu">print</span>(df.describe())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="702ba48c" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df.describe())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>              hp     attack
 count   5.000000   5.000000
@@ -836,8 +839,8 @@ max    78.000000  84.000000</code></pre>
 <p><br> <br></p>
 <p>It’s also easy to find the mean of a column</p>
 <p><br></p>
-<div id="e58ef77c" class="cell" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href=""></a><span class="bu">print</span>(df[<span class="st">"hp"</span>].mean())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="642c9b37" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[<span class="st">"hp"</span>].mean())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>56.0</code></pre>
 </div>
@@ -851,7 +854,7 @@ max    78.000000  84.000000</code></pre>
 <p><br></p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div id="186bcce9" class="cell" data-execution_count="27">
+<div id="16c70dba" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-stdout">
 <pre><code>         name   type  hp  attack
 0   bulbasaur  grass  45      49
@@ -864,10 +867,10 @@ max    78.000000  84.000000</code></pre>
 </div><div class="column" style="width:5%;">
 <p>➡</p>
 </div><div class="column" style="width:55%;">
-<div id="e1f79f40" class="cell" data-execution_count="28">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href=""></a>df[[<span class="st">"hp"</span>, <span class="st">"attack"</span>]] <span class="op">=</span> df[[<span class="st">"hp"</span>, <span class="st">"attack"</span>]].astype(<span class="bu">float</span>)</span>
-<span id="cb52-2"><a href=""></a></span>
-<span id="cb52-3"><a href=""></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f3d84264" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="" aria-label="1"></a>df[[<span class="st">"hp"</span>, <span class="st">"attack"</span>]] <span class="op">=</span> df[[<span class="st">"hp"</span>, <span class="st">"attack"</span>]].astype(<span class="bu">float</span>)</span>
+<span id="cb52-2"><a href="" aria-label="2"></a></span>
+<span id="cb52-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         name   type    hp  attack
 0   bulbasaur  grass  45.0    49.0
@@ -884,7 +887,7 @@ max    78.000000  84.000000</code></pre>
 <p>With pandas, we can easily drop duplicate rows (where all values except the index are identical) using <code>drop_duplicates()</code>.</p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div id="2aaa27f7" class="cell" data-execution_count="29">
+<div id="bfa9f84f" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher
 0               pacman  1980     Namco
@@ -901,10 +904,10 @@ max    78.000000  84.000000</code></pre>
 </div><div class="column" style="width:5%;">
 <p>➡</p>
 </div><div class="column" style="width:55%;">
-<div id="e043696a" class="cell" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href=""></a>games <span class="op">=</span> games.drop_duplicates()</span>
-<span id="cb55-2"><a href=""></a></span>
-<span id="cb55-3"><a href=""></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="54a600cd" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="" aria-label="1"></a>games <span class="op">=</span> games.drop_duplicates()</span>
+<span id="cb55-2"><a href="" aria-label="2"></a></span>
+<span id="cb55-3"><a href="" aria-label="3"></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher
 0               pacman  1980     Namco
@@ -924,7 +927,7 @@ max    78.000000  84.000000</code></pre>
 <p>To do this set <code>keep="last"</code> (which now keeps frogger with index 3).</p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div id="c06cc0a1" class="cell" data-execution_count="31">
+<div id="e85b93bb" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher
 0               pacman  1980     Namco
@@ -941,10 +944,10 @@ max    78.000000  84.000000</code></pre>
 </div><div class="column" style="width:5%;">
 <p>➡</p>
 </div><div class="column" style="width:55%;">
-<div id="5242cf2a" class="cell" data-execution_count="32">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href=""></a>games <span class="op">=</span> games.drop_duplicates(keep<span class="op">=</span><span class="st">"last"</span>)</span>
-<span id="cb58-2"><a href=""></a></span>
-<span id="cb58-3"><a href=""></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f415fb26" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="" aria-label="1"></a>games <span class="op">=</span> games.drop_duplicates(keep<span class="op">=</span><span class="st">"last"</span>)</span>
+<span id="cb58-2"><a href="" aria-label="2"></a></span>
+<span id="cb58-3"><a href="" aria-label="3"></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher
 0               pacman  1980     Namco
@@ -964,7 +967,7 @@ max    78.000000  84.000000</code></pre>
 <p>In this new version of our table, no rows are exact duplicates and <code>drop_duplicates()</code> on its own removes nothing. But if we only care about the first release of each game, we can use <code>subset</code> to say which columns to compare.</p>
 <div class="columns">
 <div class="column" style="width:48%;">
-<div id="ea386aae" class="cell" data-execution_count="33">
+<div id="30812ce5" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher        platform
 0               pacman  1980     Namco          Arcade
@@ -981,10 +984,10 @@ max    78.000000  84.000000</code></pre>
 </div><div class="column" style="width:4%;">
 <p>➡</p>
 </div><div class="column" style="width:48%;">
-<div id="0d64a7b6" class="cell" data-execution_count="34">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href=""></a>games <span class="op">=</span> games.drop_duplicates(subset<span class="op">=</span>[<span class="st">"name"</span>])</span>
-<span id="cb61-2"><a href=""></a></span>
-<span id="cb61-3"><a href=""></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="8da683bf" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="" aria-label="1"></a>games <span class="op">=</span> games.drop_duplicates(subset<span class="op">=</span>[<span class="st">"name"</span>])</span>
+<span id="cb61-2"><a href="" aria-label="2"></a></span>
+<span id="cb61-3"><a href="" aria-label="3"></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher        platform
 0               pacman  1980     Namco          Arcade
@@ -1004,10 +1007,10 @@ max    78.000000  84.000000</code></pre>
 <p>Let’s imagine we want to sort our video games in alphabetical order.</p>
 <p>As we’ve assigned it to <code>games</code>, this will overwrite the original <code>games</code> DataFrame.</p>
 <p><br></p>
-<div id="a15f815a" class="cell" data-execution_count="35">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href=""></a>games <span class="op">=</span> games.sort_values(by<span class="op">=</span>[<span class="st">"name"</span>])</span>
-<span id="cb63-2"><a href=""></a></span>
-<span id="cb63-3"><a href=""></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a6be54f8" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="" aria-label="1"></a>games <span class="op">=</span> games.sort_values(by<span class="op">=</span>[<span class="st">"name"</span>])</span>
+<span id="cb63-2"><a href="" aria-label="2"></a></span>
+<span id="cb63-3"><a href="" aria-label="3"></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher        platform
 4          donkey kong  1981  Nintendo          Arcade
@@ -1022,8 +1025,8 @@ max    78.000000  84.000000</code></pre>
 <section id="previewing-a-dataframe" class="slide level2">
 <h2>Previewing a dataframe</h2>
 <p>We can see the first <em>x</em> number of entires using <code>head()</code>.</p>
-<div id="06c2115a" class="cell" data-execution_count="36">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href=""></a><span class="bu">print</span>(games.head(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="99bc176c" class="cell" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="" aria-label="1"></a><span class="bu">print</span>(games.head(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          name  year publisher platform
 4  donkey kong  1981  Nintendo   Arcade
@@ -1032,8 +1035,8 @@ max    78.000000  84.000000</code></pre>
 </div>
 <p><br></p>
 <p>Or the last x entries using <code>tail()</code>.</p>
-<div id="ee09187b" class="cell" data-execution_count="37">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href=""></a><span class="bu">print</span>(games.tail(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f8572ecf" class="cell" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="" aria-label="1"></a><span class="bu">print</span>(games.tail(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher        platform
 7               tetris  1984  Nintendo  Elektronika 60
@@ -1046,7 +1049,7 @@ max    78.000000  84.000000</code></pre>
 <p>To save data to a CSV file, we can use the <code>to_csv</code> function.</p>
 <p>If you don’t want to save the index, set <code>index=False</code></p>
 <p><br></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href=""></a>games.to_csv(<span class="st">"games_data.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="" aria-label="1"></a>games.to_csv(<span class="st">"games_data.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section></section>
 <section>
 <section id="exercise-1" class="title-slide slide level1 center">
@@ -1091,7 +1094,7 @@ max    78.000000  84.000000</code></pre>
 <p><code>.xlsx</code> (Microsoft Excel Spreadsheet) files hold more than raw values. Multiple sheets, formatting, formulas, charts, data validation, etc.</p>
 </div>
 <p><br></p>
-<div class="fragment" title="When to use which?">
+<div class="fragment">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1119,9 +1122,9 @@ max    78.000000  84.000000</code></pre>
 <p>Pandas has a function for importing <code>.xlsx</code> files: <code>read_excel()</code>.</p>
 <p>This uses another package called <code>openpyxl</code> to interact with the excel file. So first, we need to make sure that is installed in our environment by running <code>pip install openpyxl</code>.</p>
 <p>We can then run:</p>
-<div id="276605e2" class="cell" data-execution_count="38">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href=""></a>film <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>)</span>
-<span id="cb70-2"><a href=""></a><span class="bu">print</span>(film)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="19fe857a" class="cell" data-execution_count="38">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="" aria-label="1"></a>film <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>)</span>
+<span id="cb70-2"><a href="" aria-label="2"></a><span class="bu">print</span>(film)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  character           cast
 0      Indy  Harrison Ford
@@ -1134,9 +1137,9 @@ max    78.000000  84.000000</code></pre>
 <section id="reading-a-specific-sheet" class="slide level2">
 <h2>Reading a specific sheet</h2>
 <p>By default, <code>read_excel()</code> reads only the <strong>first sheet</strong>. Use <code>sheet_name</code> to choose another.</p>
-<div id="1346f4be" class="cell" data-execution_count="39">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href=""></a>et <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>, sheet_name<span class="op">=</span><span class="st">"et"</span>)</span>
-<span id="cb72-2"><a href=""></a><span class="bu">print</span>(et)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6edc99ab" class="cell" data-execution_count="39">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="" aria-label="1"></a>et <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>, sheet_name<span class="op">=</span><span class="st">"et"</span>)</span>
+<span id="cb72-2"><a href="" aria-label="2"></a><span class="bu">print</span>(et)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  character                cast
 0   Elliott        Henry Thomas
@@ -1148,9 +1151,9 @@ max    78.000000  84.000000</code></pre>
 <p><br></p>
 <div class="fragment">
 <p>To read every sheet at once, use <code>sheet_name=None</code>. This returns a dictionary, where each key is a sheet name and each value is a DataFrame.</p>
-<div id="68048edc" class="cell" data-execution_count="40">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href=""></a>films <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>, sheet_name<span class="op">=</span><span class="va">None</span>)</span>
-<span id="cb74-2"><a href=""></a><span class="bu">print</span>(films.keys())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c6e8753d" class="cell" data-execution_count="40">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="" aria-label="1"></a>films <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>, sheet_name<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb74-2"><a href="" aria-label="2"></a><span class="bu">print</span>(films.keys())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>dict_keys(['lost_ark', 'et', 'empire_strikes_back'])</code></pre>
 </div>
@@ -1203,19 +1206,19 @@ max    78.000000  84.000000</code></pre>
 <section id="exporting-data-to-.xlsx" class="slide level2">
 <h2>Exporting data to <code>.xlsx</code></h2>
 <p>We can likewise save data to <code>.xlsx</code> using <code>write_excel()</code>. As with <code>to_csv</code>, we can set <code>index=False</code> if we don’t want to keep the row index.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href=""></a>indy.to_excel(<span class="st">"datasets.xlsx"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="" aria-label="1"></a>indy.to_excel(<span class="st">"datasets.xlsx"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><br></p>
 <div class="fragment">
 <p>If you want to save multiple sheets in a workbook, you’ll need to use <code>ExcelWriter</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href=""></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"datasets.xlsx"</span>) <span class="im">as</span> writer:</span>
-<span id="cb77-2"><a href=""></a>  indy.to_excel(writer, sheet_name<span class="op">=</span><span class="st">"lost_ark"</span>)</span>
-<span id="cb77-3"><a href=""></a>  games.to_excel(writer, sheet_name<span class="op">=</span><span class="st">"games"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="" aria-label="1"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"datasets.xlsx"</span>) <span class="im">as</span> writer:</span>
+<span id="cb77-2"><a href="" aria-label="2"></a>  indy.to_excel(writer, sheet_name<span class="op">=</span><span class="st">"lost_ark"</span>)</span>
+<span id="cb77-3"><a href="" aria-label="3"></a>  games.to_excel(writer, sheet_name<span class="op">=</span><span class="st">"games"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <div class="fragment">
 <p>If the workbook already exists, use <code>mode="a"</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href=""></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"datasets.xlsx"</span>, mode<span class="op">=</span><span class="st">"a"</span>) <span class="im">as</span> writer:</span>
-<span id="cb78-2"><a href=""></a>  df.to_excel(writer, sheet_name<span class="op">=</span><span class="st">"pokemon"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="" aria-label="1"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"datasets.xlsx"</span>, mode<span class="op">=</span><span class="st">"a"</span>) <span class="im">as</span> writer:</span>
+<span id="cb78-2"><a href="" aria-label="2"></a>  df.to_excel(writer, sheet_name<span class="op">=</span><span class="st">"pokemon"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="quick-wins-with-python-for-your-organisation" class="slide level2">
@@ -1228,7 +1231,6 @@ max    78.000000  84.000000</code></pre>
 <p>You could <strong>automate a regular report.</strong> Read the latest data, clean it, and save a fresh <code>.xlsx</code> with one command.</p>
 <p>You could <strong>clean the same mess every time.</strong> Fix column names, dates and blank rows in code, not by hand.</p>
 <p><br></p>
-<div title="Reflection">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1239,7 +1241,6 @@ max    78.000000  84.000000</code></pre>
 </div>
 <div class="callout-content">
 <p>What is one Excel task you do repeatedly that Python could do for you?</p>
-</div>
 </div>
 </div>
 </div>
@@ -1313,22 +1314,22 @@ max    78.000000  84.000000</code></pre>
 <section id="using-sqlite3-to-connect-to-an-sqlite-database" class="slide level2">
 <h2>Using <code>sqlite3</code> to connect to an SQLite database</h2>
 <p>An SQLite database is a single file. To work with it, we open a <strong>connection</strong> to that file.</p>
-<div id="35fb060f" class="cell" data-execution_count="41">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href=""></a><span class="im">import</span> sqlite3</span>
-<span id="cb79-2"><a href=""></a></span>
-<span id="cb79-3"><a href=""></a>conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">"data/Chinook_Sqlite.sqlite"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="82f7822f" class="cell" data-execution_count="41">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="" aria-label="1"></a><span class="im">import</span> sqlite3</span>
+<span id="cb79-2"><a href="" aria-label="2"></a></span>
+<span id="cb79-3"><a href="" aria-label="3"></a>conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">"data/Chinook_Sqlite.sqlite"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <div class="fragment">
 <p>If the file doesn’t exist, <code>sqlite3.connect()</code> quietly creates a new, empty database. If you see no tables, check your file path.</p>
 <p>You can also add some code that double checks it exists first using <code>os</code>.</p>
-<div id="bdc2b6bb" class="cell" data-execution_count="42">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href=""></a><span class="im">import</span> os</span>
-<span id="cb80-2"><a href=""></a><span class="im">import</span> sqlite3</span>
-<span id="cb80-3"><a href=""></a></span>
-<span id="cb80-4"><a href=""></a>db_path <span class="op">=</span> <span class="st">"data/Chinook_Sqldite.sqlite"</span></span>
-<span id="cb80-5"><a href=""></a><span class="cf">if</span> os.path.isfile(db_path):</span>
-<span id="cb80-6"><a href=""></a>  conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(db_path, uri<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f630f9a3" class="cell" data-execution_count="42">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="" aria-label="1"></a><span class="im">import</span> os</span>
+<span id="cb80-2"><a href="" aria-label="2"></a><span class="im">import</span> sqlite3</span>
+<span id="cb80-3"><a href="" aria-label="3"></a></span>
+<span id="cb80-4"><a href="" aria-label="4"></a>db_path <span class="op">=</span> <span class="st">"data/Chinook_Sqldite.sqlite"</span></span>
+<span id="cb80-5"><a href="" aria-label="5"></a><span class="cf">if</span> os.path.isfile(db_path):</span>
+<span id="cb80-6"><a href="" aria-label="6"></a>  conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(db_path, uri<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1336,11 +1337,11 @@ max    78.000000  84.000000</code></pre>
 <h2>Listing the tables</h2>
 <p>Before writing queries, we need to know what is in the database. Every SQLite database has a <code>sqlite_master</code> table that lists its contents.</p>
 <p>We use <code>pd.read_sql()</code> to run a SQL query. It will return the result as a DataFrame.</p>
-<div id="add9c239" class="cell" data-execution_count="43">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href=""></a>tables <span class="op">=</span> pd.read_sql(</span>
-<span id="cb81-2"><a href=""></a>    <span class="st">"SELECT name FROM sqlite_master WHERE type='table'"</span>, conn</span>
-<span id="cb81-3"><a href=""></a>)</span>
-<span id="cb81-4"><a href=""></a><span class="bu">print</span>(tables)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="15b3df78" class="cell" data-execution_count="43">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="" aria-label="1"></a>tables <span class="op">=</span> pd.read_sql(</span>
+<span id="cb81-2"><a href="" aria-label="2"></a>    <span class="st">"SELECT name FROM sqlite_master WHERE type='table'"</span>, conn</span>
+<span id="cb81-3"><a href="" aria-label="3"></a>)</span>
+<span id="cb81-4"><a href="" aria-label="4"></a><span class="bu">print</span>(tables)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             name
 0           Album
@@ -1360,9 +1361,9 @@ max    78.000000  84.000000</code></pre>
 <section id="reading-a-table" class="slide level2">
 <h2>Reading a table</h2>
 <p>Use <code>SELECT * FROM table_name</code> with <code>pd.read_sql()</code> to get every column from a table and return it as a pandas DataFrame. Here we read the <code>Track</code> table.</p>
-<div id="18fc4f24" class="cell" data-execution_count="44">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href=""></a>tracks <span class="op">=</span> pd.read_sql(<span class="st">"SELECT * FROM Track"</span>, conn)</span>
-<span id="cb83-2"><a href=""></a><span class="bu">print</span>(tracks.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d78a2679" class="cell" data-execution_count="44">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="" aria-label="1"></a>tracks <span class="op">=</span> pd.read_sql(<span class="st">"SELECT * FROM Track"</span>, conn)</span>
+<span id="cb83-2"><a href="" aria-label="2"></a><span class="bu">print</span>(tracks.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   TrackId                                     Name  AlbumId  MediaTypeId  \
 0        1  For Those About To Rock (We Salute You)        1            1   
@@ -1390,11 +1391,11 @@ max    78.000000  84.000000</code></pre>
 <section id="writing-data-to-a-database" class="slide level2">
 <h2>Writing data to a database</h2>
 <p>We can save a DataFrame as a new table with <code>to_sql()</code>. For example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb85"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href=""></a>top_tracks <span class="op">=</span> pd.read_sql(</span>
-<span id="cb85-2"><a href=""></a>    <span class="st">"SELECT Name, Composer, UnitPrice FROM Track LIMIT 10"</span>, conn</span>
-<span id="cb85-3"><a href=""></a>)</span>
-<span id="cb85-4"><a href=""></a></span>
-<span id="cb85-5"><a href=""></a>top_tracks.to_sql(<span class="st">"top_tracks"</span>, conn, index<span class="op">=</span><span class="va">False</span>, if_exists<span class="op">=</span><span class="st">"replace"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb85"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="" aria-label="1"></a>top_tracks <span class="op">=</span> pd.read_sql(</span>
+<span id="cb85-2"><a href="" aria-label="2"></a>    <span class="st">"SELECT Name, Composer, UnitPrice FROM Track LIMIT 10"</span>, conn</span>
+<span id="cb85-3"><a href="" aria-label="3"></a>)</span>
+<span id="cb85-4"><a href="" aria-label="4"></a></span>
+<span id="cb85-5"><a href="" aria-label="5"></a>top_tracks.to_sql(<span class="st">"top_tracks"</span>, conn, index<span class="op">=</span><span class="va">False</span>, if_exists<span class="op">=</span><span class="st">"replace"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><br></p>
 <p>If the table is already there, use <code>if_exists</code>:</p>
 <ul>
@@ -1409,8 +1410,8 @@ max    78.000000  84.000000</code></pre>
 <div class="column">
 <p><br><br></p>
 <p>When you’ve finish, close the connection.</p>
-<div id="c320858f" class="cell" data-execution_count="45">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href=""></a>conn.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="7250a707" class="cell" data-execution_count="45">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="" aria-label="1"></a>conn.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <p>This is good practice, especially for databases on a shared server, where connections are limited.</p>
@@ -1455,7 +1456,7 @@ max    78.000000  84.000000</code></pre>
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1825,7 +1826,8 @@ max    78.000000  84.000000</code></pre>
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1834,8 +1836,69 @@ max    78.000000  84.000000</code></pre>
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1849,6 +1912,7 @@ max    78.000000  84.000000</code></pre>
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
@@ -1895,44 +1959,54 @@ max    78.000000  84.000000</code></pre>
               const lineIds = lines.map((line) => {
                 return targetCell + "-" + line;
               })
-              let top = null;
-              let height = null;
-              let parent = null;
+              // Each band is positioned against its own containing block, which is
+              // not the offsetParent of the lines, so place it from client rects.
+              const placeBand = (band, firstEl, lastEl, codeBlock) => {
+                const container = band.offsetParent;
+                if (container === null) {
+                  return;
+                }
+                const containerRect = container.getBoundingClientRect();
+                // Reveal.js scales slides with a transform, so convert client
+                // pixels back to the CSS pixels of the container.
+                const scale = containerRect.height / container.offsetHeight || 1;
+                const firstRect = firstEl.getBoundingClientRect();
+                const lastRect = lastEl.getBoundingClientRect();
+                const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+                const height = (lastRect.bottom - firstRect.top) / scale;
+                band.style.top = top - 2 + "px";
+                band.style.height = height + 4 + "px";
+                if (codeBlock) {
+                  // Without the copy button wrapper, the containing block is wider
+                  // than the code block, so span the code block explicitly.
+                  const blockRect = codeBlock.getBoundingClientRect();
+                  band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+                  band.style.width = blockRect.width / scale + "px";
+                }
+              };
               if (lineIds.length > 0) {
-                  //compute the position of the single el (top and bottom and make a div)
-                  const el = window.document.getElementById(lineIds[0]);
-                  top = el.offsetTop;
-                  height = el.offsetHeight;
-                  parent = el.parentElement.parentElement;
-                if (lineIds.length > 1) {
-                  const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-                  const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-                  height = bottom - top;
+                const el = window.document.getElementById(lineIds[0]);
+                const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+                const parent = el.parentElement.parentElement;
+                // cook up a div (if necessary) and position it
+                let div = window.document.getElementById("code-annotation-line-highlight");
+                if (div === null) {
+                  div = window.document.createElement("div");
+                  div.setAttribute("id", "code-annotation-line-highlight");
+                  div.style.position = 'absolute';
+                  parent.appendChild(div);
                 }
-                if (top !== null && height !== null && parent !== null) {
-                  // cook up a div (if necessary) and position it 
-                  let div = window.document.getElementById("code-annotation-line-highlight");
-                  if (div === null) {
-                    div = window.document.createElement("div");
-                    div.setAttribute("id", "code-annotation-line-highlight");
-                    div.style.position = 'absolute';
-                    parent.appendChild(div);
-                  }
-                  div.style.top = top - 2 + "px";
-                  div.style.height = height + 4 + "px";
-                  div.style.left = 0;
-                  let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-                  if (gutterDiv === null) {
-                    gutterDiv = window.document.createElement("div");
-                    gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                    gutterDiv.style.position = 'absolute';
-                    const codeCell = window.document.getElementById(targetCell);
-                    const gutter = codeCell.querySelector('.code-annotation-gutter');
-                    gutter.appendChild(gutterDiv);
-                  }
-                  gutterDiv.style.top = top - 2 + "px";
-                  gutterDiv.style.height = height + 4 + "px";
+                placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+                let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+                if (gutterDiv === null) {
+                  gutterDiv = window.document.createElement("div");
+                  gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                  gutterDiv.style.position = 'absolute';
+                  const codeCell = window.document.getElementById(targetCell);
+                  const gutter = codeCell.querySelector('.code-annotation-gutter');
+                  gutter.appendChild(gutterDiv);
                 }
+                placeBand(gutterDiv, el, lastEl);
                 selectedAnnoteEl = annoteEl;
               }
             };
@@ -2009,6 +2083,7 @@ max    78.000000  84.000000</code></pre>
                 interactiveBorder: 10,
                 theme: 'light-border',
                 placement: 'right',
+                plugins: [hideOnEscAndFocusOut],
                 popperOptions: {
                   modifiers: [
                   {
