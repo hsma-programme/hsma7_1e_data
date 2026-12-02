@@ -1,6 +1,6 @@
 # HSMA-7 Module 1E: Working with data in Python
 
-**You can view the slides for this module at: TODO**
+**You can view the slides for this module at: <https://hsma-programme.github.io/hsma7_1e_data/>**
 
 ![](slides/template/banner_hq.png)
 
