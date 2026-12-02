@@ -1,0 +1,1413 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"![](template/hsma_logo_tall_tagline_trimmed.png){width=500px}\"\n",
+        "format: revealjs\n",
+        "metadata-files:\n",
+        "  - template/slides.yml\n",
+        "filters:\n",
+        "  - bergam0t/value-box\n",
+        "---\n",
+        "\n",
+        "##\n",
+        "\n",
+        "<audio\n",
+        "  controls\n",
+        "  data-autoplay\n",
+        "  preload=\"auto\"\n",
+        "  src=\"https://github.com/hsma-programme/hsma_assets/raw/refs/heads/main/h6_theme.mp3\">\n",
+        "</audio>\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"55%\"}\n",
+        "\n",
+        "<div class=\"hsma-countdown\"></div>\n",
+        "\n",
+        "![](images/IMAGE.png){height=250px}\n",
+        "\n",
+        "::: {style=\"font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 5px 0px;\"}\n",
+        "\n",
+        "**MODULE**\n",
+        "\n",
+        "SESSION\n",
+        "\n",
+        "[Sammi Rosser - Presenter]{style=\"color: #7ac943;\"}\n",
+        "\n",
+        "[Amy Heather - Session content creator]{style=\"color: #7ac943;\"}\n",
+        "\n",
+        "[**PUN**]{style=\"color: #ffe600;\"}\n",
+        "\n",
+        ":::\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"10%\"}\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"35%\"}\n",
+        "\n",
+        "![](template/nihr_logo_trimmed.png){width=300px}\n",
+        "\n",
+        "![](template/hsma_logo.png){width=200px}\n",
+        "\n",
+        "<br><br><br>\n",
+        "\n",
+        "<iframe\n",
+        "  data-src=\"https://www.youtube.com/embed/AExH1e6SvZA?autoplay=1&mute=1&controls=0&loop=1&playlist=AExH1e6SvZA&enablejsapi=1\"\n",
+        "  data-autoplay\n",
+        "  style=\"display: block; width: 100%; aspect-ratio: 16 / 9; border: 0;\"\n",
+        "  allow=\"autoplay; encrypted-media; fullscreen\"\n",
+        "  allowfullscreen>\n",
+        "</iframe>\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "# Pandas\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Pandas\n",
+        "\n",
+        "Let's talk about pandas.\n",
+        "\n",
+        "![](images/panda2.png){height=250px} ![](images/panda1.png){height=250px}\n",
+        "\n",
+        "And by that, I of course mean the beautiful, glorious, intelligent...\n",
+        "\n",
+        "::: {.fragment}\n",
+        "\n",
+        "...open source Python library that provides powerful data structures and analysis tools.\n",
+        "\n",
+        "*(You can judge the level of geekiness of someone fairly easily by simply making the statement \"I love pandas\" and seeing they reply \"me too, and NumPy!\")*\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Pandas\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"70%\"}\n",
+        "\n",
+        "<br>\n",
+        "\n",
+        "Pandas is great for working with large tables of data. *(It handles them much better than certain spreadsheet software...)*\n",
+        "\n",
+        "NumPy and pandas are often used together. NumPy does the maths on your data, and pandas organises and reshapes it.\n",
+        "\n",
+        "<br>\n",
+        "\n",
+        "As with NumPy, there is a standard alias that everyone uses when importing pandas:\n",
+        "\n",
+        "```{.python}\n",
+        "import pandas as pd\n",
+        "```\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"30%\"}\n",
+        "\n",
+        "![](images/numpy_pandas.png)\n",
+        "\n",
+        "![](gif/import_numpy.gif)\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Pandas DataFrame\n",
+        "\n",
+        "One of the most useful structures in pandas is the pandas DataFrame. A DataFrame is like a table with different columns (which can have names) for different data fields, and different rows for each entry in the data.\n",
+        "\n",
+        "Imagine a table in Excel. Only **much** more powerful.\n",
+        "\n",
+        "<br>"
+      ],
+      "id": "5291af37"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.DataFrame({\n",
+        "    \"name\": [\"Marty McFly\", \"Buttercup\", \"Elliott\"],\n",
+        "    \"film\": [\"Back to the Future\", \"The Princess Bride\", \"ET\"],\n",
+        "    \"year\": [1985, 1987, 1982],\n",
+        "})\n",
+        "\n",
+        "print(df)"
+      ],
+      "id": "0ce28844",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Creating a pandas DataFrame\n",
+        "\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"30%\"}\n",
+        "\n",
+        "![](gif/panda.gif)\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"70%\"}\n",
+        "\n",
+        "There are two ways to make a DataFrame:\n",
+        "\n",
+        "1. Write the contents of the dataframe directly in your Python code.\n",
+        "2. Read it in from a `.csv` file.\n",
+        "\n",
+        "We'll just focus on option 2 as, in real projects, you'll almost always use this way.\n",
+        "\n",
+        "It's very easy. Pandas has a function that reads a `.csv` file and puts it into a DataFrame for you.\n",
+        "\n",
+        "**In one line of code!!**\n",
+        "\n",
+        "Don't believe me? Watch this...\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Importing data from `.csv`\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"35%\"}\n",
+        "\n",
+        "`input_data.csv`\n",
+        "\n",
+        "![](images/input_data.png)\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"10%\"}\n",
+        "\n",
+        "<br>\n",
+        "<br>\n",
+        "<br>\n",
+        "<br>\n",
+        "\n",
+        "➡\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"45%\"}"
+      ],
+      "id": "a00aa461"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv(\"data/input_data.csv\")\n",
+        "\n",
+        "print(df)"
+      ],
+      "id": "ca40e7ef",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "<br>\n",
+        "\n",
+        "Notice the extra column of numbers on the left? That's the **index**. Pandas adds it automatically, counting up from 0, so every row has a unique label.\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Specifying existing column as index\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"5%\"}\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"60%\"}\n",
+        "\n",
+        "Our data already has a unique identifier, `patient_id`. When we read in the `.csv`, we can tell pandas to use this column as the index instead of creating a new one."
+      ],
+      "id": "e73a4e7c"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv(\"data/input_data.csv\", index_col=\"patient_id\")\n",
+        "\n",
+        "print(df)"
+      ],
+      "id": "28955edd",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column width=\"5%\"}\n",
+        ":::\n",
+        "\n",
+        "::: {.column .fragment width=\"30%\"}\n",
+        "\n",
+        "<br>\n",
+        "\n",
+        "::: {.callout-warning}\n",
+        "**Important:** pandas doesn't check that the index values are unique.\n",
+        "\n",
+        "If some patients appear more than once, `patient_id` won't uniquely identify a row, and looking up one ID can return several rows.\n",
+        "\n",
+        "Check your data before choosing an index column.\n",
+        ":::\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Indexing\n",
+        "\n",
+        "In pandas, we can select certain rows and/or columns of data in our DataFrame.\n",
+        "\n",
+        "This is known as **indexing**. \n",
+        "\n",
+        "To get one column, put its name in square brackets. Notice the index is always returned too."
+      ],
+      "id": "18fe2b32"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df[\"name\"])"
+      ],
+      "id": "1a5598b4",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Indexing\n",
+        "\n",
+        "To get several columns, use a list of names inside the square brackets.\n",
+        "\n",
+        "<br>"
+      ],
+      "id": "79e503ce"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df[[\"name\", \"county\"]])"
+      ],
+      "id": "b751b1ca",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Indexing\n",
+        "\n",
+        "To get one row, give its index value to `.loc`."
+      ],
+      "id": "4f4e5dda"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df.loc[24670])"
+      ],
+      "id": "0970b4d3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "<br>\n",
+        "\n",
+        "::: {.fragment}\n",
+        "\n",
+        "Provide a list of index values to get multiple rows."
+      ],
+      "id": "5044980a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df.loc[[24670, 56029]])"
+      ],
+      "id": "ed6a4979",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Indexing\n",
+        "\n",
+        "You can pick rows and columns together.\n",
+        "\n",
+        "Give `.loc` the rows first, then the columns, separated by a comma.\n",
+        "\n",
+        "<br>"
+      ],
+      "id": "99f3ad9c"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df.loc[[24670, 56029], [\"name\", \"county\"]])"
+      ],
+      "id": "32392861",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Conditional indexing\n",
+        "\n",
+        "We can also select rows in a DataFrame that meet certain criteria by using conditional logic.\n",
+        "\n",
+        "::: {.columns}\n",
+        "\n",
+        "::: {.column .fragment width=\"47%\"}\n",
+        "\n",
+        "To retrieve all records where the county is Cornwall:"
+      ],
+      "id": "b9fd3713"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df[df[\"county\"] == \"Cornwall\"])"
+      ],
+      "id": "48c91c76",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column width=\"6%\"}\n",
+        ":::\n",
+        "\n",
+        "::: {.column .fragment width=\"47%\"}\n",
+        "\n",
+        "To retrieve all records for patients aged 60 and over:"
+      ],
+      "id": "08c9082b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df[df[\"age\"] >= 60])"
+      ],
+      "id": "0df6e233",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Conditional indexing\n",
+        "\n",
+        "To retrieve all records for patients in Cornwall **AND** aged 60 and over.\n",
+        "\n",
+        "<br>"
+      ],
+      "id": "550dd9d9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df[(df[\"county\"] == \"Cornwall\") & (df[\"age\"] >= 60)])"
+      ],
+      "id": "045d87d3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "<br>\n",
+        "\n",
+        "You must use ampersand **&** (not the word \"and\") here.\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Conditional indexing\n",
+        "\n",
+        "To retrieve all records for patients in Cornwall **OR** aged 60 and over.\n",
+        "\n",
+        "<br>"
+      ],
+      "id": "3b919970"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df[(df[\"county\"] == \"Cornwall\") | (df[\"age\"] >= 60)])"
+      ],
+      "id": "69c889e5",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "<br>\n",
+        "\n",
+        "You must use pipe **|** (not the word \"or\") here.\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Adding a row\n",
+        "\n",
+        "To add a row, pick a new index value and give `.loc` a list with a value for every column."
+      ],
+      "id": "ab33434d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: true\n",
+        "row_to_add = [\"Dan\", \"Yes\", 42, \"Cornwall\"]\n",
+        "df.loc[12345] = row_to_add\n",
+        "print(df)"
+      ],
+      "id": "90160fcd",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "::: {.callout-warning}\n",
+        "Be careful - you can overwrite an existing row this way if you provide an index that already exists.\n",
+        ":::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Adding a column\n",
+        "\n",
+        "To add a column, give it a name and assign a value for every row."
+      ],
+      "id": "c50c447e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: true\n",
+        "df[\"admitted\"] = \"No\"\n",
+        "print(df)"
+      ],
+      "id": "be89b465",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "::: {.callout-note}\n",
+        "\n",
+        "A single value is copied to every row. To give each row its own value, use a list with one item per row.\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Joining two DataFrames\n",
+        "\n",
+        "We can join two dataframes using the pandas `concat()` method.\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"45%\"}\n",
+        "\n",
+        "`df_grass`"
+      ],
+      "id": "07a5360d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "df_grass = pd.DataFrame({\n",
+        "  \"name\": [\"bulbasaur\", \"ivysaur\"],\n",
+        "  \"type\": [\"grass\", \"grass\"],\n",
+        "  \"hp\": [45, 60],\n",
+        "  \"attack\": [49, 62],\n",
+        "})\n",
+        "\n",
+        "print(df_grass)"
+      ],
+      "id": "9f79608d",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "`df_fire`"
+      ],
+      "id": "40ab134e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "df_fire = pd.DataFrame({\n",
+        "  \"name\": [\"charmander\", \"charmeleon\", \"charizard\"],\n",
+        "  \"type\": [\"fire\", \"fire\", \"fire\"],\n",
+        "  \"hp\": [39, 58, 78],\n",
+        "  \"attack\": [52, 64, 84]\n",
+        "})\n",
+        "\n",
+        "print(df_fire)"
+      ],
+      "id": "139a7ac6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column width=\"5%\"}\n",
+        "\n",
+        "<br><br><br>\n",
+        "\n",
+        "➡\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"50%\"}\n",
+        "\n",
+        "`axis=0` joins by adding rows, stacking one DataFrame under the other."
+      ],
+      "id": "9ad5fb98"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "df_pokemon = pd.concat([df_grass, df_fire], axis=0)\n",
+        "\n",
+        "print(df_pokemon)"
+      ],
+      "id": "e10432aa",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Joining two DataFrames\n",
+        "\n",
+        "In this example, we have entires with duplicate index values. Your own DataFrames will usually have unique indexes, such as `patient_id`, so this problem won't come up.\n",
+        "\n",
+        "If it does, add `ignore_index=True` to get a fresh 0, 1, 2... index. You could also reset the index afterwards."
+      ],
+      "id": "31e2f98a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "df = pd.concat([df_grass, df_fire], axis=0, ignore_index=True)\n",
+        "\n",
+        "print(df)"
+      ],
+      "id": "327bd048",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Dropping columns\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"70%\"}\n",
+        "\n",
+        "To remove a column, use `.drop()`. Give it a list of column names, and add `axis=1` to say they're columns.\n",
+        "\n",
+        "Let's drop the \"name\" column:"
+      ],
+      "id": "c30c7dae"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: true\n",
+        "df_no_names = df.drop([\"name\"], axis=1)\n",
+        "\n",
+        "print(df_no_names)"
+      ],
+      "id": "89f73b12",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column width=\"25%\"}\n",
+        "\n",
+        "<br>\n",
+        "\n",
+        "![](gif/no_name.gif)\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "Notice: We made a **new** DataFrame with the name column dropped, and the original `df` stays unchanged. That's usually what you will want. If we want to remove it from the original DataFrame, we can either assign the above to `df` (overwriting it) or use `inplace=True`.\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Dropping rows\n",
+        "\n",
+        "To remove a row, give `.drop()` its index value."
+      ],
+      "id": "37dfc386"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "df_no_charmander = df.drop([2])\n",
+        "\n",
+        "print(df_no_charmander)"
+      ],
+      "id": "edc55d67",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "![](gif/charmander_sad.gif)\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Value counts\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column}\n",
+        "\n",
+        "<br>\n",
+        "<br>\n",
+        "\n",
+        "`.value_counts()` counts how many times each value appears in a column.\n",
+        "\n",
+        "It works well for categories, such as the `type` column."
+      ],
+      "id": "ab45cc6a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df[\"type\"].value_counts())"
+      ],
+      "id": "9fd2c634",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column width=\"7%\"}\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"35%\"}\n",
+        "\n",
+        "![](images/how_many.jpg)\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Pivot tables\n",
+        "\n",
+        "A pivot table summarises your data. For example, it can give you the average of a column for each category. Pivot tables are quick to make in pandas.\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"60%\"}\n",
+        "\n",
+        "Let's find the average `hp` for each Pokémon `type`:"
+      ],
+      "id": "5872d9f1"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "pivot_hp_by_type = pd.pivot_table(\n",
+        "  data=df,\n",
+        "  index=\"type\",\n",
+        "  values=\"hp\",\n",
+        "  aggfunc=\"mean\"\n",
+        ")\n",
+        "\n",
+        "print(pivot_hp_by_type)"
+      ],
+      "id": "0616bef0",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column .fragment width=\"40%\"}\n",
+        "\n",
+        "::: {.callout-note}\n",
+        "We gave `pd.pivot_table()` four things:\n",
+        "\n",
+        "* `data`: the DataFrame to summarise.\n",
+        "* `index`: the column to gropu by\n",
+        "* `values`: the column we want to summarise\n",
+        "* `aggfunc`: the calculation to run\n",
+        ":::\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Pivot tables\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"50%\"}\n",
+        "\n",
+        "The result is itself a DataFrame, so you can work with it like any other.\n",
+        "\n",
+        "For example, to retrieve the mean for grass Pokémon:"
+      ],
+      "id": "6397ecb1"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(pivot_hp_by_type.loc[\"grass\"])"
+      ],
+      "id": "6334a221",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column .fragment width=\"50%\"}\n",
+        "\n",
+        "To summarise more than one column, give `values` a list."
+      ],
+      "id": "8c164d6c"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "pivot_hp_attack = pd.pivot_table(\n",
+        "  data=df,\n",
+        "  index=\"type\",\n",
+        "  values=[\"hp\", \"attack\"],\n",
+        "  aggfunc=\"mean\"\n",
+        ")\n",
+        "\n",
+        "print(pivot_hp_attack)"
+      ],
+      "id": "b3efa2a0",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Summarising data\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"40%\"}\n",
+        "\n",
+        "Pandas has a `describe()` function that allows us to get a quick overview of the numerical data in our DataFrame.\n",
+        "\n",
+        "<br>"
+      ],
+      "id": "e52bb74e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df.describe())"
+      ],
+      "id": "cac759f4",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column width=\"5%\"}\n",
+        ":::\n",
+        "\n",
+        "::: {.column .fragment width=\"45%\"}\n",
+        "\n",
+        "<br>\n",
+        "<br>\n",
+        "\n",
+        "It's also easy to find the mean of a column\n",
+        "\n",
+        "<br>"
+      ],
+      "id": "8a474e26"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(df[\"hp\"].mean())"
+      ],
+      "id": "6f62c022",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Setting data types\n",
+        "\n",
+        "We can use `astype()` to set the data type of each column.\n",
+        "\n",
+        "For example, we can change \"hp\" and \"attack\" from integers to floats.\n",
+        "\n",
+        "<br>\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"40%\"}"
+      ],
+      "id": "ef8911f6"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "print(df)"
+      ],
+      "id": "0bf3f3ce",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::: {.column width=\"5%\"}\n",
+        "➡\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"55%\"}"
+      ],
+      "id": "6d8a7b6d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "df[[\"hp\", \"attack\"]] = df[[\"hp\", \"attack\"]].astype(float)\n",
+        "\n",
+        "print(df)"
+      ],
+      "id": "a5cf7ccf",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Drop duplicates\n",
+        "\n",
+        "With pandas, we can easily drop duplicate rows (where all values except the index are identical) using `drop_duplicates()`.\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"40%\"}"
+      ],
+      "id": "b32359f8"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "games = pd.DataFrame({\n",
+        "  \"name\": [\"pacman\", \"frogger\", \"frogger\", \"frogger\", \"donkey kong\", \"super mario bros\", \"the legend of zelda\", \"tetris\"],\n",
+        "  \"year\": [1980, 1981, 1981, 1981, 1981, 1985, 1986, 1984],\n",
+        "  \"publisher\": [\"Namco\", \"Sega\", \"Sega\", \"Sega\", \"Nintendo\", \"Nintendo\", \"Nintendo\", \"Nintendo\"],\n",
+        "})\n",
+        "\n",
+        "print(games)"
+      ],
+      "id": "61b395d1",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "🐸🐸🐸\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"5%\"}\n",
+        "➡\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"55%\"}"
+      ],
+      "id": "cfd8f6c8"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "games = games.drop_duplicates()\n",
+        "\n",
+        "print(games)"
+      ],
+      "id": "251d48c3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "🐸\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Drop duplicates\n",
+        "\n",
+        "By default, pandas will keep the first duplicate (frogger with index 1 here). But we may want to keep the last duplicate instead (e.g., if our data related to individual encounters with a service for the same patient - keeping the most recent entry may make the most sense).\n",
+        "\n",
+        "To do this set `keep=\"last\"` (which now keeps frogger with index 3).\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"40%\"}"
+      ],
+      "id": "af303848"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "games = pd.DataFrame({\n",
+        "  \"name\": [\"pacman\", \"frogger\", \"frogger\", \"frogger\", \"donkey kong\", \"super mario bros\", \"the legend of zelda\", \"tetris\"],\n",
+        "  \"year\": [1980, 1981, 1981, 1981, 1981, 1985, 1986, 1984],\n",
+        "  \"publisher\": [\"Namco\", \"Sega\", \"Sega\", \"Sega\", \"Nintendo\", \"Nintendo\", \"Nintendo\", \"Nintendo\"],\n",
+        "})\n",
+        "\n",
+        "print(games)"
+      ],
+      "id": "dc8b10a2",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "🐸🐸🐸\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"5%\"}\n",
+        "➡\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"55%\"}"
+      ],
+      "id": "b1ab5d30"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "games = games.drop_duplicates(keep=\"last\")\n",
+        "\n",
+        "print(games)"
+      ],
+      "id": "899b7df8",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "🐸\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Drop duplicates\n",
+        "\n",
+        "We maybe don't need all values to be the same - just certain one/s.\n",
+        "\n",
+        "In this new version of our table, no rows are exact duplicates and `drop_duplicates()` on its own removes nothing. But if we only care about the first release of each game, we can use `subset` to say which columns to compare.\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"48%\"}"
+      ],
+      "id": "bc97cf15"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "games = pd.DataFrame({\n",
+        "  \"name\": [\"pacman\", \"frogger\", \"frogger\", \"frogger\", \"donkey kong\", \"super mario bros\", \"the legend of zelda\", \"tetris\"],\n",
+        "  \"year\": [1980, 1981, 1982, 1983, 1981, 1985, 1986, 1984],\n",
+        "  \"publisher\": [\"Namco\", \"Sega\", \"Sega\", \"Sega\", \"Nintendo\", \"Nintendo\", \"Nintendo\", \"Nintendo\"],\n",
+        "  \"platform\": [\"Arcade\", \"Arcade\", \"Atari 2600\", \"ColecoVision\", \"Arcade\", \"NES\", \"NES\", \"Elektronika 60\"],\n",
+        "})\n",
+        "\n",
+        "print(games)"
+      ],
+      "id": "0c949b4a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "🐸🐸🐸\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"4%\"}\n",
+        "➡\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"48%\"}"
+      ],
+      "id": "67dd0f59"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "games = games.drop_duplicates(subset=[\"name\"])\n",
+        "\n",
+        "print(games)"
+      ],
+      "id": "a812d538",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "🐸\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Sorting values\n",
+        "\n",
+        "We can sort values easily using `sort_values()`.\n",
+        "\n",
+        "Let's imagine we want to sort our video games in alphabetical order.\n",
+        "\n",
+        "As we've set `inplace=True`, this will change the original DataFrame.\n",
+        "\n",
+        "<br>"
+      ],
+      "id": "db415e44"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "games.sort_values(by=[\"name\"], inplace=True)\n",
+        "\n",
+        "print(games)"
+      ],
+      "id": "7acdf962",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Previewing a dataframe\n",
+        "\n",
+        "We can see the first *x* number of entires using `head()`."
+      ],
+      "id": "a2766d79"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(games.head(2))"
+      ],
+      "id": "30f73470",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "<br>\n",
+        "\n",
+        "Or the last x entries using `tail()`."
+      ],
+      "id": "2d3f1404"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(games.tail(2))"
+      ],
+      "id": "00c38b19",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Exercise 1\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "## Exercise 1\n",
+        "\n",
+        ":::: {.columns}\n",
+        "\n",
+        "::: {.column width=\"45%\"}\n",
+        "\n",
+        "Work in groups on the notebook `exercises/pandas.ipynb`.\n",
+        "\n",
+        "There are 8 short tasks to complete. You will be using the Titanic Dataset from Kaggle. This dataset contains data about passengers on board the Titanic.\n",
+        "\n",
+        "Work together and help each other if you get stuck.\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"5%\"}\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::: {.column width=\"50%\"}\n",
+        "\n",
+        "::: {style=\"display: flex; justify-content: flex-end;\"}\n",
+        "::: {.value-box icon=\"fa-solid fa-clock\" icon-position=\"left\" icon-size=\"2em\" min-height=\"0\" padding=\"0.4rem 1rem\" width=\"350px\"}\n",
+        "35 minutes\n",
+        ":::\n",
+        ":::\n",
+        "\n",
+        ":::\n",
+        "\n",
+        "::::"
+      ],
+      "id": "96d7b4be"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "/home/amyheather/miniforge3/envs/hsma7_1e_slides/share/jupyter/kernels/python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

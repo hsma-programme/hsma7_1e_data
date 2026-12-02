@@ -1,0 +1,1364 @@
+---
+title: "![](template/hsma_logo_tall_tagline_trimmed.png){width=500px}"
+format: revealjs
+metadata-files:
+  - template/slides.yml
+filters:
+  - bergam0t/value-box
+---
+
+##
+
+<audio
+  controls
+  data-autoplay
+  preload="auto"
+  src="https://github.com/hsma-programme/hsma_assets/raw/refs/heads/main/h6_theme.mp3">
+</audio>
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+<div class="hsma-countdown"></div>
+
+![](images/cowboy.jpg){height=250px}
+
+::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 5px 0px;"}
+
+**Module 1 "An Invitation to Programming"**
+
+Session 1E: Data wrangling and pandas
+
+[Sammi Rosser - Presenter]{style="color: #7ac943;"}
+
+[Amy Heather - Session content creator]{style="color: #7ac943;"}
+
+[**This data ain't gonna wrangle itself**]{style="color: #ffe600;"}
+
+:::
+
+:::
+
+::: {.column width="10%"}
+
+:::
+
+::: {.column width="35%"}
+
+![](template/nihr_logo_trimmed.png){width=300px}
+
+![](template/hsma_logo.png){width=200px}
+
+<br><br><br>
+
+<iframe
+  data-src="https://www.youtube.com/embed/AExH1e6SvZA?autoplay=1&mute=1&controls=0&loop=1&playlist=AExH1e6SvZA&enablejsapi=1"
+  data-autoplay
+  style="display: block; width: 100%; aspect-ratio: 16 / 9; border: 0;"
+  allow="autoplay; encrypted-media; fullscreen"
+  allowfullscreen>
+</iframe>
+
+:::
+
+::::
+
+
+
+# Pandas
+
+
+
+
+## Pandas
+
+Let's talk about pandas.
+
+![](images/panda2.png){height=250px} ![](images/panda1.png){height=250px}
+
+And by that, I of course mean the beautiful, glorious, intelligent...
+
+::: {.fragment}
+
+...open source Python library that provides powerful data structures and analysis tools.
+
+*(You can judge the level of geekiness of someone fairly easily by simply making the statement "I love pandas" and seeing they reply "me too, and NumPy!")*
+
+:::
+
+
+
+
+## Pandas
+
+:::: {.columns}
+
+::: {.column width="70%"}
+
+<br>
+
+Pandas is great for working with large tables of data. *(It handles them much better than certain spreadsheet software...)*
+
+NumPy and pandas are often used together. NumPy does the maths on your data, and pandas organises and reshapes it.
+
+<br>
+
+As with NumPy, there is a standard alias that everyone uses when importing pandas:
+
+```{.python}
+import pandas as pd
+```
+
+:::
+
+::: {.column width="30%"}
+
+![](images/numpy_pandas.png)
+
+![](gif/import_numpy.gif)
+
+:::
+
+::::
+
+
+
+
+## Pandas DataFrame
+
+One of the most useful structures in pandas is the pandas DataFrame. A DataFrame is like a table with different columns (which can have names) for different data fields, and different rows for each entry in the data.
+
+Imagine a table in Excel. Only **much** more powerful.
+
+<br>
+
+```{python}
+#| echo: false
+import pandas as pd
+
+df = pd.DataFrame({
+    "name": ["Marty McFly", "Buttercup", "Elliott"],
+    "film": ["Back to the Future", "The Princess Bride", "ET"],
+    "year": [1985, 1987, 1982],
+})
+
+print(df)
+```
+
+
+
+
+## Creating a pandas DataFrame
+
+
+:::: {.columns}
+
+::: {.column width="30%"}
+
+![](gif/panda.gif)
+
+:::
+
+::: {.column width="70%"}
+
+There are two ways to make a DataFrame:
+
+1. Write the contents of the dataframe directly in your Python code.
+2. Read it in from a `.csv` file.
+
+We'll just focus on option 2 as, in real projects, you'll almost always use this way.
+
+It's very easy. Pandas has a function that reads a `.csv` file and puts it into a DataFrame for you.
+
+**In one line of code!!**
+
+Don't believe me? Watch this...
+
+:::
+
+::::
+
+
+
+
+## Importing data from `.csv`
+
+:::: {.columns}
+
+::: {.column width="35%"}
+
+`input_data.csv`
+
+![](images/input_data.png)
+
+:::
+
+::: {.column width="10%"}
+
+<br>
+<br>
+<br>
+<br>
+
+➡
+
+:::
+
+::: {.column width="45%"}
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv("data/input_data.csv")
+
+print(df)
+```
+
+:::
+
+::::
+
+<br>
+
+Notice the extra column of numbers on the left? That's the **index**. Pandas adds it automatically, counting up from 0, so every row has a unique label.
+
+
+
+
+## Specifying existing column as index
+
+:::: {.columns}
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="60%"}
+
+Our data already has a unique identifier, `patient_id`. When we read in the `.csv`, we can tell pandas to use this column as the index instead of creating a new one.
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv("data/input_data.csv", index_col="patient_id")
+
+print(df)
+```
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column .fragment width="30%"}
+
+<br>
+
+::: {.callout-warning}
+**Important:** pandas doesn't check that the index values are unique.
+
+If some patients appear more than once, `patient_id` won't uniquely identify a row, and looking up one ID can return several rows.
+
+Check your data before choosing an index column.
+:::
+
+:::
+
+::::
+
+
+
+
+
+## Indexing
+
+In pandas, we can select certain rows and/or columns of data in our DataFrame.
+
+This is known as **indexing**. 
+
+To get one column, put its name in square brackets. Notice the index is always returned too.
+
+```{python}
+print(df["name"])
+```
+
+
+
+
+## Indexing
+
+To get several columns, use a list of names inside the square brackets.
+
+<br>
+
+```{python}
+print(df[["name", "county"]])
+```
+
+
+
+
+## Indexing
+
+To get one row, give its index value to `.loc`.
+
+```{python}
+print(df.loc[24670])
+```
+
+<br>
+
+::: {.fragment}
+
+Provide a list of index values to get multiple rows.
+
+```{python}
+print(df.loc[[24670, 56029]])
+```
+
+:::
+
+
+
+
+## Indexing
+
+You can pick rows and columns together.
+
+Give `.loc` the rows first, then the columns, separated by a comma.
+
+<br>
+
+```{python}
+print(df.loc[[24670, 56029], ["name", "county"]])
+```
+
+
+
+
+## Conditional indexing
+
+We can also select rows in a DataFrame that meet certain criteria by using conditional logic.
+
+::: {.columns}
+
+::: {.column .fragment width="47%"}
+
+To retrieve all records where the county is Cornwall:
+
+```{python}
+print(df[df["county"] == "Cornwall"])
+```
+
+:::
+
+::: {.column width="6%"}
+:::
+
+::: {.column .fragment width="47%"}
+
+To retrieve all records for patients aged 60 and over:
+
+```{python}
+print(df[df["age"] >= 60])
+```
+
+:::
+
+:::
+
+
+
+
+## Conditional indexing
+
+To retrieve all records for patients in Cornwall **AND** aged 60 and over.
+
+<br>
+
+```{python}
+print(df[(df["county"] == "Cornwall") & (df["age"] >= 60)])
+```
+
+<br>
+
+You must use ampersand **&** (not the word "and") here.
+
+
+
+
+## Conditional indexing
+
+To retrieve all records for patients in Cornwall **OR** aged 60 and over.
+
+<br>
+
+```{python}
+print(df[(df["county"] == "Cornwall") | (df["age"] >= 60)])
+```
+
+<br>
+
+You must use pipe **|** (not the word "or") here.
+
+
+
+
+## Adding a row
+
+To add a row, pick a new index value and give `.loc` a list with a value for every column.
+
+```{python}
+#| echo: true
+row_to_add = ["Dan", "Yes", 42, "Cornwall"]
+df.loc[12345] = row_to_add
+print(df)
+```
+
+::: {.callout-warning}
+Be careful - you can overwrite an existing row this way if you provide an index that already exists.
+:::
+
+
+
+
+## Adding a column
+
+To add a column, give it a name and assign a value for every row.
+
+```{python}
+#| echo: true
+df["admitted"] = "No"
+print(df)
+```
+
+::: {.callout-note}
+
+A single value is copied to every row. To give each row its own value, use a list with one item per row.
+
+:::
+
+
+
+
+## Joining two DataFrames
+
+We can join two dataframes using the pandas `concat()` method.
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+`df_grass`
+
+```{python}
+#| echo: false
+df_grass = pd.DataFrame({
+  "name": ["bulbasaur", "ivysaur"],
+  "type": ["grass", "grass"],
+  "hp": [45, 60],
+  "attack": [49, 62],
+})
+
+print(df_grass)
+```
+
+`df_fire`
+
+```{python}
+#| echo: false
+df_fire = pd.DataFrame({
+  "name": ["charmander", "charmeleon", "charizard"],
+  "type": ["fire", "fire", "fire"],
+  "hp": [39, 58, 78],
+  "attack": [52, 64, 84]
+})
+
+print(df_fire)
+```
+
+:::
+
+::: {.column width="5%"}
+
+<br><br><br>
+
+➡
+
+:::
+
+::: {.column width="50%"}
+
+`axis=0` joins by adding rows, stacking one DataFrame under the other.
+
+```{python}
+df_pokemon = pd.concat([df_grass, df_fire], axis=0)
+
+print(df_pokemon)
+```
+
+:::
+
+::::
+
+
+
+
+## Joining two DataFrames
+
+In this example, we have entires with duplicate index values. Your own DataFrames will usually have unique indexes, such as `patient_id`, so this problem won't come up.
+
+If it does, add `ignore_index=True` to get a fresh 0, 1, 2... index. You could also reset the index afterwards.
+
+```{python}
+df = pd.concat([df_grass, df_fire], axis=0, ignore_index=True)
+
+print(df)
+```
+
+
+
+
+## Dropping columns
+
+:::: {.columns}
+
+::: {.column width="70%"}
+
+To remove a column, use `.drop()`. Give it a list of column names, and add `axis=1` to say they're columns.
+
+Let's drop the "name" column:
+
+```{python}
+#| echo: true
+df_no_names = df.drop(["name"], axis=1)
+
+print(df_no_names)
+```
+
+:::
+
+::: {.column width="25%"}
+
+<br>
+
+![](gif/no_name.gif)
+
+:::
+
+::::
+
+Notice: We made a **new** DataFrame with the name column dropped, and the original `df` stays unchanged. That's usually what you will want. If we want to remove it from the original DataFrame, we need to assign it to the above to `df` (overwriting it).
+
+
+
+
+## Dropping rows
+
+To remove a row, give `.drop()` its index value.
+
+```{python}
+df_no_charmander = df.drop([2])
+
+print(df_no_charmander)
+```
+
+![](gif/charmander_sad.gif)
+
+
+
+
+## Value counts
+
+:::: {.columns}
+
+::: {.column}
+
+<br>
+<br>
+
+`.value_counts()` counts how many times each value appears in a column.
+
+It works well for categories, such as the `type` column.
+
+```{python}
+print(df["type"].value_counts())
+```
+
+
+:::
+
+::: {.column width="7%"}
+:::
+
+::: {.column width="35%"}
+
+![](images/how_many.jpg)
+
+:::
+
+::::
+
+
+
+
+## Pivot tables
+
+A pivot table summarises your data. For example, it can give you the average of a column for each category. Pivot tables are quick to make in pandas.
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Let's find the average `hp` for each Pokémon `type`:
+
+```{python}
+pivot_hp_by_type = pd.pivot_table(
+  data=df,
+  index="type",
+  values="hp",
+  aggfunc="mean"
+)
+
+print(pivot_hp_by_type)
+```
+
+:::
+
+::: {.column .fragment width="40%"}
+
+::: {.callout-note}
+We gave `pd.pivot_table()` four things:
+
+* `data`: the DataFrame to summarise.
+* `index`: the column to gropu by
+* `values`: the column we want to summarise
+* `aggfunc`: the calculation to run
+:::
+
+:::
+
+::::
+
+
+
+
+## Pivot tables
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+The result is itself a DataFrame, so you can work with it like any other.
+
+For example, to retrieve the mean for grass Pokémon:
+
+```{python}
+print(pivot_hp_by_type.loc["grass"])
+```
+
+:::
+
+::: {.column .fragment width="50%"}
+
+To summarise more than one column, give `values` a list.
+
+```{python}
+pivot_hp_attack = pd.pivot_table(
+  data=df,
+  index="type",
+  values=["hp", "attack"],
+  aggfunc="mean"
+)
+
+print(pivot_hp_attack)
+```
+
+:::
+
+::::
+
+
+
+
+## Summarising data
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+Pandas has a `describe()` function that allows us to get a quick overview of the numerical data in our DataFrame.
+
+<br>
+
+```{python}
+print(df.describe())
+```
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column .fragment width="45%"}
+
+<br>
+<br>
+
+It's also easy to find the mean of a column
+
+<br>
+
+```{python}
+print(df["hp"].mean())
+```
+
+:::
+
+::::
+
+
+
+
+## Setting data types
+
+We can use `astype()` to set the data type of each column.
+
+For example, we can change "hp" and "attack" from integers to floats.
+
+<br>
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+```{python}
+#| echo: false
+print(df)
+```
+
+:::
+
+::: {.column width="5%"}
+➡
+:::
+
+::: {.column width="55%"}
+
+```{python}
+df[["hp", "attack"]] = df[["hp", "attack"]].astype(float)
+
+print(df)
+```
+
+:::
+
+::::
+
+
+
+
+## Drop duplicates
+
+With pandas, we can easily drop duplicate rows (where all values except the index are identical) using `drop_duplicates()`.
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+```{python}
+#| echo: false
+games = pd.DataFrame({
+  "name": ["pacman", "frogger", "frogger", "frogger", "donkey kong", "super mario bros", "the legend of zelda", "tetris"],
+  "year": [1980, 1981, 1981, 1981, 1981, 1985, 1986, 1984],
+  "publisher": ["Namco", "Sega", "Sega", "Sega", "Nintendo", "Nintendo", "Nintendo", "Nintendo"],
+})
+
+print(games)
+```
+
+🐸🐸🐸
+
+:::
+
+::: {.column width="5%"}
+➡
+:::
+
+::: {.column width="55%"}
+
+```{python}
+games = games.drop_duplicates()
+
+print(games)
+```
+
+🐸
+
+:::
+
+::::
+
+
+
+
+
+## Drop duplicates
+
+By default, pandas will keep the first duplicate (frogger with index 1 here). But we may want to keep the last duplicate instead (e.g., if our data related to individual encounters with a service for the same patient - keeping the most recent entry may make the most sense).
+
+To do this set `keep="last"` (which now keeps frogger with index 3).
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+```{python}
+#| echo: false
+games = pd.DataFrame({
+  "name": ["pacman", "frogger", "frogger", "frogger", "donkey kong", "super mario bros", "the legend of zelda", "tetris"],
+  "year": [1980, 1981, 1981, 1981, 1981, 1985, 1986, 1984],
+  "publisher": ["Namco", "Sega", "Sega", "Sega", "Nintendo", "Nintendo", "Nintendo", "Nintendo"],
+})
+
+print(games)
+```
+
+🐸🐸🐸
+
+:::
+
+::: {.column width="5%"}
+➡
+:::
+
+::: {.column width="55%"}
+
+```{python}
+games = games.drop_duplicates(keep="last")
+
+print(games)
+```
+
+🐸
+
+:::
+
+::::
+
+
+
+
+## Drop duplicates
+
+We maybe don't need all values to be the same - just certain one/s.
+
+In this new version of our table, no rows are exact duplicates and `drop_duplicates()` on its own removes nothing. But if we only care about the first release of each game, we can use `subset` to say which columns to compare.
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+```{python}
+#| echo: false
+games = pd.DataFrame({
+  "name": ["pacman", "frogger", "frogger", "frogger", "donkey kong", "super mario bros", "the legend of zelda", "tetris"],
+  "year": [1980, 1981, 1982, 1983, 1981, 1985, 1986, 1984],
+  "publisher": ["Namco", "Sega", "Sega", "Sega", "Nintendo", "Nintendo", "Nintendo", "Nintendo"],
+  "platform": ["Arcade", "Arcade", "Atari 2600", "ColecoVision", "Arcade", "NES", "NES", "Elektronika 60"],
+})
+
+print(games)
+```
+
+🐸🐸🐸
+
+:::
+
+::: {.column width="4%"}
+➡
+:::
+
+::: {.column width="48%"}
+
+```{python}
+games = games.drop_duplicates(subset=["name"])
+
+print(games)
+```
+
+🐸
+
+:::
+
+::::
+
+
+
+
+## Sorting values
+
+We can sort values easily using `sort_values()`.
+
+Let's imagine we want to sort our video games in alphabetical order.
+
+As we've assigned it to `games`, this will overwrite the original `games` DataFrame.
+
+<br>
+
+```{python}
+games = games.sort_values(by=["name"])
+
+print(games)
+```
+
+
+
+
+## Previewing a dataframe
+
+We can see the first *x* number of entires using `head()`.
+
+```{python}
+print(games.head(2))
+```
+
+<br>
+
+Or the last x entries using `tail()`.
+
+```{python}
+print(games.tail(2))
+```
+
+
+
+
+## Saving data
+
+To save data to a CSV file, we can use the `to_csv` function.
+
+If you don't want to save the index, set `index=False`
+
+<br>
+
+```{.python}
+games.to_csv("games_data.csv", index=False)
+```
+
+
+
+
+# Exercise 1
+
+
+
+
+## Exercise 1
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+Work in groups on the notebook `exercises/pandas.ipynb`.
+
+There are 8 short tasks to complete.
+
+<br>
+
+You will be using the Titanic Dataset from Kaggle. This dataset contains data about passengers on board the Titanic.
+
+Work together and help each other if you get stuck.
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="45%"}
+
+::: {style="display: flex; justify-content: flex-end;"}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
+35 minutes
+:::
+:::
+
+![](images/titanic.jpg)
+
+:::
+
+::::
+
+
+
+
+# Working with Excel from Python
+
+
+
+
+## `.csv` vs `.xlsx`
+
+::::: {style="font-size: 80%"}
+
+:::: {.columns}
+
+::: {.column}
+
+So far, we have used `.csv` (comma-separated value) files.
+
+These are plain text files. Each line represents a new row, and commas divide the values into columns.
+
+![](images/csv.png){height=300}
+
+:::
+
+::: {.column}
+
+::: {.fragment}
+`.xlsx` (Microsoft Excel Spreadsheet) files hold more than raw values. Multiple sheets, formatting, formulas, charts, data validation, etc.
+:::
+
+<br>
+
+::: {.callout-tip .fragment title="When to use which?"}
+
+**In Python, we default to `.csv`.** It's small, simple, fast, any tool can read it, works well with Git, handles large data well, and keeps raw data separate from analysis.
+
+You might still use `.xlsx` when:
+
+* Importing data that someone gave you in Excel.
+* Saving results for colleagues who work in Excel.
+
+:::
+
+:::
+
+::::
+
+:::::
+
+
+
+
+## Importing data from `.xlsx` files
+
+Pandas has a function for importing `.xlsx` files: `read_excel()`.
+
+This uses another package called `openpyxl` to interact with the excel file. So first, we need to make sure that is installed in our environment by running `pip install openpyxl`.
+
+We can then run:
+
+```{python}
+film = pd.read_excel("data/films.xlsx")
+print(film)
+```
+
+
+
+
+## Reading a specific sheet
+
+By default, `read_excel()` reads only the **first sheet**. Use `sheet_name` to choose another.
+
+```{python}
+et = pd.read_excel("data/films.xlsx", sheet_name="et")
+print(et)
+```
+
+<br>
+
+::: {.fragment}
+
+To read every sheet at once, use `sheet_name=None`. This returns a dictionary, where each key is a sheet name and each value is a DataFrame.
+
+```{python}
+films = pd.read_excel("data/films.xlsx", sheet_name=None)
+print(films.keys())
+```
+
+:::
+
+
+
+
+## Reading messy workbooks
+
+Excel files often have titles, notes or extra columns above or beside a table.
+
+These arguments can help you:
+
+<div style="margin-top: 1em; margin-bottom: 1em;">
+
+| Argument | What it does | Example |
+| - | -- | -- |
+| `skiprows` | Skip rows at the top of the sheet | `skiprows=3` |
+| `header` | Which row holds the column names (starts at 0) | `header=1` |
+| `usecols` | Only read some columns | `usecols="A:C"` or `usecols=["name", "year"]` |
+| `nrows` | Only read this many rows | `nrows=20` |
+
+</div>
+
+
+
+
+## Exporting data to `.xlsx`
+
+We can likewise save data to `.xlsx` using `write_excel()`. As with `to_csv`, we can set `index=False` if we don't want to keep the row index.
+
+```{.python}
+indy.to_excel("datasets.xlsx", index=False)
+```
+
+<br>
+
+::: {.fragment}
+
+If you want to save multiple sheets in a workbook, you'll need to use `ExcelWriter`:
+
+```{.python}
+with pd.ExcelWriter("datasets.xlsx") as writer:
+  indy.to_excel(writer, sheet_name="lost_ark")
+  games.to_excel(writer, sheet_name="games")
+```
+
+:::
+
+<br>
+
+::: {.fragment}
+
+If the workbook already exists, use `mode="a"`
+
+```{.python}
+with pd.ExcelWriter("datasets.xlsx", mode="a") as writer:
+  df.to_excel(writer, sheet_name="pokemon")
+```
+
+:::
+
+
+
+
+## Quick wins with Python for your organisation
+
+:::: {.columns}
+
+::: {.column width="70%"}
+
+<br>
+
+Think about the Excel tasks you repeat every week or month.
+
+<br>
+
+You could **automate a regular report.** Read the latest data, clean it, and save a fresh `.xlsx` with one command.
+
+You could **clean the same mess every time.** Fix column names, dates and blank rows in code, not by hand.
+
+<br>
+
+::: {.callout-note title="Reflection"}
+What is one Excel task you do repeatedly that Python could do for you?
+:::
+
+:::
+
+::: {.column width="3%"}
+:::
+
+::: {.column width="25%"}
+
+![](gif/python.gif)
+
+:::
+
+::::
+
+
+
+
+# Working with SQL databases from Python
+
+
+
+
+## Why work with SQL from Python?
+
+In the NHS, data is often stored in databases.
+
+It may be exported to `.csv` or `.xlsx` first, and then analysed.
+
+<br>
+
+However, you can also connect **directly** to a SQL database from Python. Benefits are:
+
+**Reproducible:** Query is part of your code, so everything is in one place and runs with one command as a reproducible analytical pipeline.
+
+**Less room for error:** No manual exports.
+
+
+
+
+## Python SQL packages
+
+There are Python packages for working with different SQL databases:
+
+<div style="margin-top: 1em; margin-bottom: 2em;">
+
+| Database | Package |
+| - | - |
+| SQLite | `sqlite3` |
+| MySQL | `mysql-connector-python`
+| PostgreSQL | `psycopg3` |
+
+</div>
+
+We will use SQLite as our example. You can read about the other options at <https://realpython.com/python-sql-libraries/>.
+
+
+
+
+## SQLite
+
+:::: {.columns}
+
+::: {.column width="30%"}
+
+<br>
+
+`sqlite3` can connect with an SQLite database.
+
+You don't need to install anything as it comes by default with Python.
+
+<br>
+
+For this demonstration, we will use the [Chinook database](https://github.com/lerocha/chinook-database) which has tables on artists, albums, tracks, customers and invoices.
+
+:::
+
+::: {.column width="70%"}
+
+![Chinook database - image from <https://github.com/lerocha/chinook-database>](images/chinook.png)
+
+:::
+
+::::
+
+
+
+
+
+## Using `sqlite3` to connect to an SQLite database
+
+An SQLite database is a single file. To work with it, we open a **connection** to that file.
+
+```{python}
+import sqlite3
+
+conn = sqlite3.connect("data/Chinook_Sqlite.sqlite")
+```
+
+<br>
+
+::: {.fragment}
+
+If the file doesn't exist, `sqlite3.connect()` quietly creates a new, empty database. If you see no tables, check your file path.
+
+You can also add some code that double checks it exists first using `os`.
+
+```{python}
+import os
+import sqlite3
+
+db_path = "data/Chinook_Sqldite.sqlite"
+if os.path.isfile(db_path):
+  conn = sqlite3.connect(db_path, uri=True)
+```
+
+:::
+
+
+
+
+## Listing the tables
+
+Before writing queries, we need to know what is in the database. Every SQLite database has a `sqlite_master` table that lists its contents.
+
+We use `pd.read_sql()` to run a SQL query. It will return the result as a DataFrame.
+
+```{python}
+tables = pd.read_sql(
+    "SELECT name FROM sqlite_master WHERE type='table'", conn
+)
+print(tables)
+```
+
+
+
+
+## Reading a table
+
+Use `SELECT * FROM table_name` with `pd.read_sql()` to get every column from a table and return it as a pandas DataFrame. Here we read the `Track` table.
+
+```{python}
+tracks = pd.read_sql("SELECT * FROM Track", conn)
+print(tracks.head())
+```
+
+
+
+
+## Writing data to a database
+
+We can save a DataFrame as a new table with `to_sql()`. For example:
+
+
+```{.python}
+top_tracks = pd.read_sql(
+    "SELECT Name, Composer, UnitPrice FROM Track LIMIT 10", conn
+)
+
+top_tracks.to_sql("top_tracks", conn, index=False, if_exists="replace")
+```
+
+<br>
+
+If the table is already there, use `if_exists`:
+
+* `"fail"` (default): raises an error
+* `"replace"`: drops the table and creates it again
+* `"append"`: adds the rows to the existing table
+
+
+
+
+## Closing the connection
+
+::: {.columns}
+
+::: {.column}
+
+<br><br>
+
+When you've finish, close the connection.
+
+```{python}
+conn.close()
+```
+
+<br>
+
+This is good practice, especially for databases on a shared server, where connections are limited.
+
+:::
+
+::: {.column}
+
+![](gif/bye.gif)
+
+:::
+
+:::
+
+
