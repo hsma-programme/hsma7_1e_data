@@ -1178,4 +1178,187 @@ What is one Excel task you do repeatedly that Python could do for you?
 
 
 
-# Working with SQL from Python
+# Working with SQL databases from Python
+
+
+
+
+## Why work with SQL from Python?
+
+In the NHS, data is often stored in databases.
+
+It may be exported to `.csv` or `.xlsx` first, and then analysed.
+
+<br>
+
+However, you can also connect **directly** to a SQL database from Python. Benefits are:
+
+**Reproducible:** Query is part of your code, so everything is in one place and runs with one command as a reproducible analytical pipeline.
+
+**Less room for error:** No manual exports.
+
+
+
+
+## Python SQL packages
+
+There are Python packages for working with different SQL databases:
+
+<div style="margin-top: 1em; margin-bottom: 2em;">
+
+| Database | Package |
+| - | - |
+| SQLite | `sqlite3` |
+| MySQL | `mysql-connector-python`
+| PostgreSQL | `psycopg3` |
+
+</div>
+
+We will use SQLite as our example. You can read about the other options at <https://realpython.com/python-sql-libraries/>.
+
+
+
+
+## SQLite
+
+:::: {.columns}
+
+::: {.column width="30%"}
+
+<br>
+
+`sqlite3` can connect with an SQLite database.
+
+You don't need to install anything as it comes by default with Python.
+
+<br>
+
+For this demonstration, we will use the [Chinook database](https://github.com/lerocha/chinook-database) which has tables on artists, albums, tracks, customers and invoices.
+
+:::
+
+::: {.column width="70%"}
+
+![Chinook database - image from <https://github.com/lerocha/chinook-database>](images/chinook.png)
+
+:::
+
+::::
+
+
+
+
+
+## Using `sqlite3` to connect to an SQLite database
+
+An SQLite database is a single file. To work with it, we open a **connection** to that file.
+
+```{python}
+import sqlite3
+
+conn = sqlite3.connect("data/Chinook_Sqlite.sqlite")
+```
+
+<br>
+
+::: {.fragment}
+
+If the file doesn't exist, `sqlite3.connect()` quietly creates a new, empty database. If you see no tables, check your file path.
+
+You can also add some code that double checks it exists first using `os`.
+
+```{python}
+import os
+import sqlite3
+
+db_path = "data/Chinook_Sqldite.sqlite"
+if os.path.isfile(db_path):
+  conn = sqlite3.connect(db_path, uri=True)
+```
+
+:::
+
+
+
+
+## Listing the tables
+
+Before writing queries, we need to know what is in the database. Every SQLite database has a `sqlite_master` table that lists its contents.
+
+We use `pd.read_sql()` to run a SQL query. It will return the result as a DataFrame.
+
+```{python}
+tables = pd.read_sql(
+    "SELECT name FROM sqlite_master WHERE type='table'", conn
+)
+print(tables)
+```
+
+
+
+
+## Reading a table
+
+Use `SELECT * FROM table_name` with `pd.read_sql()` to get every column from a table and return it as a pandas DataFrame. Here we read the `Track` table.
+
+```{python}
+tracks = pd.read_sql("SELECT * FROM Track", conn)
+print(tracks.head())
+```
+
+
+
+
+## Writing data to a database
+
+We can save a DataFrame as a new table with `to_sql()`. For example:
+
+
+```{.python}
+top_tracks = pd.read_sql(
+    "SELECT Name, Composer, UnitPrice FROM Track LIMIT 10", conn
+)
+
+top_tracks.to_sql("top_tracks", conn, index=False, if_exists="replace")
+```
+
+<br>
+
+If the table is already there, use `if_exists`:
+
+* `"fail"` (default): raises an error
+* `"replace"`: drops the table and creates it again
+* `"append"`: adds the rows to the existing table
+
+
+
+
+## Closing the connection
+
+::: {.columns}
+
+::: {.column}
+
+<br><br>
+
+When you've finish, close the connection.
+
+```{python}
+conn.close()
+```
+
+<br>
+
+This is good practice, especially for databases on a shared server, where connections are limited.
+
+:::
+
+::: {.column}
+
+![](gif/bye.gif)
+
+:::
+
+:::
+
+
