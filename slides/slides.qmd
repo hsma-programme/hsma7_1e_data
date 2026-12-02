@@ -548,7 +548,7 @@ print(df_no_names)
 
 ::::
 
-Notice: We made a **new** DataFrame with the name column dropped, and the original `df` stays unchanged. That's usually what you will want. If we want to remove it from the original DataFrame, we can either assign the above to `df` (overwriting it) or use `inplace=True`.
+Notice: We made a **new** DataFrame with the name column dropped, and the original `df` stays unchanged. That's usually what you will want. If we want to remove it from the original DataFrame, we need to assign it to the above to `df` (overwriting it).
 
 
 
@@ -902,12 +902,12 @@ We can sort values easily using `sort_values()`.
 
 Let's imagine we want to sort our video games in alphabetical order.
 
-As we've set `inplace=True`, this will change the original DataFrame.
+As we've assigned it to `games`, this will overwrite the original `games` DataFrame.
 
 <br>
 
 ```{python}
-games.sort_values(by=["name"], inplace=True)
+games = games.sort_values(by=["name"])
 
 print(games)
 ```
@@ -943,31 +943,32 @@ print(games.tail(2))
 
 :::: {.columns}
 
-::: {.column width="45%"}
+::: {.column width="50%"}
 
-TODO
+Work in groups on the notebook `exercises/pandas.ipynb`.
+
+There are 8 short tasks to complete.
+
+<br>
+
+You will be using the Titanic Dataset from Kaggle. This dataset contains data about passengers on board the Titanic.
+
+Work together and help each other if you get stuck.
 
 :::
 
 ::: {.column width="5%"}
-
 :::
 
-::: {.column width="50%"}
+::: {.column width="45%"}
 
 ::: {style="display: flex; justify-content: flex-end;"}
 ::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
-?? minutes + ?? minute break
+35 minutes
 :::
 :::
 
-::: {style="font-size: 80%"}
-
-> **Extensions**
-> 
-> * TODO
-
-:::
+![](images/titanic.jpg)
 
 :::
 
