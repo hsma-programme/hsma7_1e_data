@@ -1,0 +1,12 @@
+patient_id,name,flu_vaccine,age,county,appointment_date
+93765,Florence,Yes,84,Somerset,2025-10-06
+47213,Margaret,Yes,76,Dorset,2025-10-07
+30981,Tariq,No,35,Devon,2025-10-14
+72456,Priya,Yes,58,Somerset,2025-10-15
+18834,Colin,No,64,Cornwall,2025-10-21
+56029,Aoife,Yes,31,Devon,2025-10-22
+91347,Winston,Yes,81,Dorset,2025-11-03
+24670,Harriet,No,22,Somerset,2025-11-05
+68105,Dev,Yes,49,Cornwall,2025-11-12
+39582,Beryl,Yes,89,Devon,2025-11-18
+81726,Callum,No,38,Dorset,2025-11-25

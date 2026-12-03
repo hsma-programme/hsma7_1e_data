@@ -2112,7 +2112,215 @@ This is good practice, especially for databases on a shared server, where connec
 
 ## Defensive programming
 
-TODO
+:::: {.columns}
+
+::: {.column width="60%"}
+
+<br>
+
+Defensive programming involves building checks and safeguards into your code.
+
+These might catch problems like incorrect data formats, unexpected data ranges, or wrong data structures.
+
+<br>
+
+By adding these checks early, you make your code more robust and its behaviour more predictable. This can save time later by reducing debugging effort and avoiding the need to redo analyses because of errors that were only discovered after the fact.
+
+:::
+
+::: {.column width="40%"}
+
+![](images/monty_python.png)
+
+:::
+
+::::
+
+
+
+
+## Checking our data
+
+Let's have a go at using defensive programming while writing a function to import our dataset.
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+```{python}
+def import_flu_data(file_path):
+  """Import and check our flu data.
+
+  Parameters
+  ----------
+  file_path : str | Path
+    Path to the CSV file.
+
+  Returns
+  -------
+  pd.DataFrame
+  """
+  data = pd.read_csv(file_path)
+  return data
+```
+
+:::
+
+::: {.column width="60%"}
+
+::: {.fragment}
+
+Right now, it works fine. But what if the file is wrong in some way? Right now, nothing would warn us.
+
+```{python}
+flu = import_flu_data("data/flu_data.csv")
+print(flu)
+```
+
+:::
+
+:::
+
+::::
+
+
+
+
+## Check 1: Are the expected columns there?
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| code-line-numbers: "15-17"
+def import_flu_data(file_path):
+  """Import and check our flu data.
+
+  Parameters
+  ----------
+  file_path : str | Path
+    Path to the CSV file.
+
+  Returns
+  -------
+  pd.DataFrame
+  """
+  data = pd.read_csv(file_path)
+
+  expected = ["patient_id", "name", "flu_vaccine", "age", "county", "appointment_date"]
+  missing = set(expected) - set(data.columns)
+  assert not missing, f"Missing columns: {missing}"
+
+  return data
+```
+
+:::
+
+::: {.column width="50%"}
+
+For this check, we will use **`assert`**.
+
+`assert` tests whether a condition is `True`. If it is, the code carries on. If it isn't, Python stops and raises an `AssertionError` with the message we give it.
+
+<br>
+
+We define the columns we expect, then compare them to the columns that are present.
+
+If any are missing, the function stops with an error and a message telling us which ones.
+
+:::
+
+::::
+
+
+
+
+## Check 1: Are the expected columns there?
+
+Running on data with missing columns:
+
+```{python}
+#| error: true
+flu = import_flu_data("data/flu_data_missing_col.csv")
+print(flu)
+```
+
+
+
+
+## Check 2: Converting dates
+
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| code-line-numbers: "21-29"
+import warnings
+
+def import_flu_data(file_path):
+  """Import and check our flu data.
+
+  Parameters
+  ----------
+  file_path : str | Path
+    Path to the CSV file.
+
+  Returns
+  -------
+  pd.DataFrame
+  """
+  data = pd.read_csv(file_path)
+
+  expected = ["patient_id", "name", "flu_vaccine", "age", "county", "appointment_date"]
+  missing = set(expected) - set(data.columns)
+  assert not missing, f"Missing columns: {missing}"
+
+  try:
+    data["appointment_date"] = pd.to_datetime(
+      data["appointment_date"], format="%Y-%m-%d"
+    )
+  except ValueError:
+    warnings.warn("Dates not in YYYY-MM-DD format, trying DD/MM/YYYY.")
+    data["appointment_date"] = pd.to_datetime(
+      data["appointment_date"], format="%d/%m/%Y"
+    )
+
+  return data
+```
+
+:::
+
+::: {.column width="50%"}
+
+For this check, we will use **`try`** and **`except`**.
+
+We expect dates as `YYYY-MM-DD`, so we **try** to convert them that way first.
+
+<br>
+
+If that fails with a `ValueError`, we **except** it by warning the user and trying again with the UK format, `DD/MM/YYYY`.
+
+If neither format works, the second conversion raises its own error, so bad dates are still caught.
+
+:::
+
+::::
+
+
+
+
+## Check 2: Converting dates
+
+Running on data with UK dates:
+
+```{python}
+#| warning: true
+flu = import_flu_data("data/flu_data_ukdates.csv")
+print(flu)
+```
 
 
 
@@ -2299,6 +2507,10 @@ When you run `ruff check --fix`, it will fix problems in the code (e.g., unused 
 ::: {.column width="55%"}
 
 TODO: Provide with data that should work and shouldn't work. They have to write a function that imports the good data fine but returns an error for the bad data.
+
+missing values
+misspelt columns
+expect data dtype
 
 :::
 
