@@ -949,6 +949,42 @@ games.to_csv("games_data.csv", index=False)
 
 
 
+# Jupyter Notebook
+
+
+
+
+## Jupyter Notebook
+
+Our first pandas exercise will be using an `.ipynb` file, known as a Jupyter Notebook.
+
+They allow you to combine code and text in one document.
+
+It looks like this.
+
+TODO
+
+
+
+
+## Jupyter Nobteook
+
+Python code cells
+runs from top to bottom
+etc.
+
+TODO
+
+
+
+
+## Markdown
+
+TODO
+
+
+
+
 # Exercise 1
 
 
@@ -992,22 +1028,108 @@ Work together and help each other if you get stuck.
 
 
 
-# Working with Excel from Python
+# Excel
 
 
 
 
-## `.csv` vs `.xlsx`
+## The reality of data life (in many organisations)
 
-::::: {style="font-size: 80%"}
+:::: {.columns}
+
+::: {.column width="40%"}
+
+<br><br>
+
+So far, we've been using CSV files, Python and Jupyter Notebooks.
+
+<br>
+
+However, your colleagues, managers and data suppliers probably work in **Excel**.
+
+They may not use Python at all.
+
+:::
+
+::: {.column width="60%"}
+
+![](images/clippy.png)
+
+:::
+
+::::
+
+
+
+
+
+
+
+
+
+## What can you do?
+
+![](images/change_text.png)
+
+
+
+
+## Which way around?
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/excel_meme.png)
+
+:::
+
+::: {.column width="50%"}
+
+<br><br>
+
+Meet your organisation where it is.
+
+<br>
+
+If you can **read from** and **write to** Excel, then:
+
+* You can use the data people already send you.
+* You can give them results in a format they can open straight away.
+* Nobody has to learn a new tool before you show it's useful.
+
+:::
+
+::::
+
+
+
+
+## Fancy vs practical
+
+This is exactly what Zella King and co did with their ED modelling. Putting the output of something complex - an XGBoost model prediction - into a format that works for their users.
+
+<div style="margin-top: -1em; margin-bottom: -1.5em;">
+
+![](images/ehr.png){height=450}
+
+</div>
+
+::: {style="font-size: 70%"}
+<https://www.youtube.com/watch?v=ha_zckz3_rU>
+:::
+
+
+
+## What's the difference? `.csv` vs `.xlsx`
 
 :::: {.columns}
 
 ::: {.column}
 
-So far, we have used `.csv` (comma-separated value) files.
-
-These are plain text files. Each line represents a new row, and commas divide the values into columns.
+::: {style="font-size: 80%"}
+`.csv` (comma-separated value) files are plain text files. Each line represents a new row, and commas divide the values into columns.
+:::
 
 ![](images/csv.png){height=300}
 
@@ -1015,7 +1137,7 @@ These are plain text files. Each line represents a new row, and commas divide th
 
 ::: {.column}
 
-::: {.fragment}
+::: {.fragment style="font-size: 80%"}
 `.xlsx` (Microsoft Excel Spreadsheet) files hold more than raw values. Multiple sheets, formatting, formulas, charts, data validation, etc.
 :::
 
@@ -1035,8 +1157,6 @@ You might still use `.xlsx` when:
 :::
 
 ::::
-
-:::::
 
 
 
@@ -1104,7 +1224,7 @@ These arguments can help you:
 
 ## Exporting data to `.xlsx`
 
-We can likewise save data to `.xlsx` using `write_excel()`. As with `to_csv`, we can set `index=False` if we don't want to keep the row index.
+We can likewise save data to `.xlsx` using `to_excel()`. As with `to_csv`, we can set `index=False` if we don't want to keep the row index.
 
 ```{.python}
 indy.to_excel("datasets.xlsx", index=False)
@@ -1124,21 +1244,108 @@ with pd.ExcelWriter("datasets.xlsx") as writer:
 
 :::
 
-<br>
 
-::: {.fragment}
+
+
+## Appending to an existing workbook
 
 If the workbook already exists, use `mode="a"`
 
 ```{.python}
-with pd.ExcelWriter("datasets.xlsx", mode="a") as writer:
+with pd.ExcelWriter("datasets.xlsx", mode="a", if_sheet_exists="replace") as writer:
   df.to_excel(writer, sheet_name="pokemon")
 ```
 
+<br>
+
+If the sheet is already there, use `if_sheet_exists`:
+
+* `"error"` (default): raises an error.
+* `"new"`: write to a newly named sheet.
+* `"replace"`: delete the existing sheet's content and write new data.
+* `"overlay"`: write onto the existing sheet without clearing it.
+
+
+
+
+## xlsxwriter
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+<br>
+
+While pandas is great for simple imports and exports, you can get more extensive excel features using the `xlsxwriter` package.
+
+::: {.callout}
+You can use it to create spredsheets with:
+
+* Formatted text
+* Merged cells
+* Defined ranges
+* Charts
+* Filters
+* Conditional formatting
+* Textboxes
+* And more!
 :::
 
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 70%"}
+Detailed docs at <https://xlsxwriter.readthedocs.io/>
+:::
+
+![](images/xlsxwriter.png)
+
+:::
+
+::::
 
 
+
+
+## Setting up a spreadsheet
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python}
+{{< include ../code_examples/xlsxwriter/0_hello_excel.py >}}
+```
+
+![](images/0_hello_excel.png)
+
+:::
+
+::: {.column width="50%"}
+
+You can generate a brand new workbook with the `xlsxwriter.Workbook()` command, passing in the name you want for the file. 
+
+We add a sheet using `workbook.add_worksheet()`
+
+We could specify a name here - if we don't, it defaults to "Sheet1"
+
+We then use `worksheet.write()` to add in text or numbers. 
+
+The first argument is the cell reference, and the second is the contents.
+
+Finally, we close the workbook.
+
+:::
+
+::::
+
+
+
+
+
+
+## Adding and formatting values manually
 
 ## Quick wins with Python for your organisation
 
@@ -1324,11 +1531,7 @@ top_tracks.to_sql("top_tracks", conn, index=False, if_exists="replace")
 
 <br>
 
-If the table is already there, use `if_exists`:
-
-* `"fail"` (default): raises an error
-* `"replace"`: drops the table and creates it again
-* `"append"`: adds the rows to the existing table
+Similar to with `if_sheet_exists` with `to_excel`, here we can use `if_exists` (setting to "fail", "replace", "append" or "delete_rows") to set what to do if the table already exists.
 
 
 
@@ -1362,3 +1565,41 @@ This is good practice, especially for databases on a shared server, where connec
 :::
 
 
+
+
+# Exercise 2
+
+
+
+
+## Exercise 2
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+TODO
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="45%"}
+
+::: {style="display: flex; justify-content: flex-end;"}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
+?? minutes
+:::
+:::
+
+TODO
+
+:::
+
+::::
+
+
+
+
+# Good Python etiquette
