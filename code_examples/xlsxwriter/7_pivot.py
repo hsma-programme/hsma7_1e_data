@@ -112,35 +112,35 @@ with pd.ExcelWriter("7_pivot.xlsx", engine="xlsxwriter") as writer:
     worksheet.insert_chart(1, 6, chart)
 
     ####################
-    # Add in a 'pivot table'
+    # Add in a pivot table
     ####################
-    # Unfortunately xlsxwriter doesn't have a dedicated method
-    # for creating a true Excel pivot table, so we have to think how to do
-    # this ourselves.
-
-    # First let's think of what we want
-    # We want a row per category of merchandise
-
     start_position = len(hsma_store_items_df) + 5
 
-    bold = workbook.add_format({"bold": True})
+    worksheet.add_pivot_table(
+        start_position,
+        0,
+        {
+            # [sheet, first_row, first_col, last_row, last_col], incl. header row
+            "source": ["HSMA Store", 0, 0, max_row, max_col - 1],
+            "rows": ["Category"],
+            "values": [
+                {
+                    "field": "Total",
+                    "function": "sum",
+                    "name": "Stock Value Summary",
+                    "num_format": "#,##0.00",
+                },
+                {
+                    "field": "Item",
+                    "function": "count",
+                    "name": "Products in Category",
+                },
+            ],
+            "style": "Pivot Style Medium 4",
+            "layout": "tabular",
+            "row_grand_totals": False,
+            "column_grand_totals": True,
+        },
+    )
 
-    worksheet.write(start_position, 0, "Category", bold)
-
-    worksheet.write(start_position, 1, "Stock Value Summary", bold)
-
-    worksheet.write(start_position, 2, "Products in Category", bold)
-
-    for i, category in enumerate(hsma_store_items_df["Category"].unique()):
-        worksheet.write(start_position + 1 + i, 0, category)
-
-        formula_sumif = f'=SUMIF(B2:B{len(hsma_store_items_df) + 1}, "{category}", E2:E{len(hsma_store_items_df) + 1})'
-
-        worksheet.write_formula(start_position + 1 + i, 1, formula_sumif)
-
-        formula_countif = f'=COUNTIF(B2:B{len(hsma_store_items_df) + 1}, "{category}")'
-
-        worksheet.write_formula(start_position + 1 + i, 2, formula_countif)
-
-    # Autofit
     worksheet.autofit()

@@ -9,7 +9,6 @@ hsma_store_items_df = pd.DataFrame(
 )
 
 with pd.ExcelWriter("4_table_format.xlsx", engine="xlsxwriter") as writer:
-
     hsma_store_items_df.to_excel(
         writer, sheet_name="HSMA Store", index=False, startrow=1, header=False
     )

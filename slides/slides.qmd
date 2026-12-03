@@ -24,7 +24,7 @@ filters:
 
 ![](images/cowboy.jpg){height=250px}
 
-::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 5px 0px;"}
+::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 1px 0px;"}
 
 **Module 1 "An Invitation to Programming"**
 
@@ -32,7 +32,7 @@ Session 1E: Data wrangling and pandas
 
 [Sammi Rosser - Presenter]{style="color: #7ac943;"}
 
-[Amy Heather - Session content creator]{style="color: #7ac943;"}
+[*Slides created by Amy Heather, including content adapted from<br>HSMA-6 slides by Dan Chalk and Sammi Rosser*]{style="color: #497828;"}
 
 [**This data ain't gonna wrangle itself**]{style="color: #ffe600;"}
 
@@ -1655,21 +1655,136 @@ Excel charts can be built-in, allowing for spreadsheets that respond to user cha
 
 ## Charts
 
-TODO
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="61-69"}
+{{< include ../code_examples/xlsxwriter/6_charts_with_tables.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+<br>
+
+With `add_chart()`, we define the kind of chart we want.
+
+<br>
+
+We then pass in the required information with `chart.add_series()`
+
+:::
+
+::::
 
 
 
 
-## Automatic column widths
+## Charts
 
-TODO
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="70-84"}
+{{< include ../code_examples/xlsxwriter/6_charts_with_tables.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+<br>
+
+We set up the name and formatting of the axis titles and chart title.
+
+<br>
+
+Finally, we add it to the worksheet using `insert_chart()`, defining the position of the upper-left corner as a cell reference.
+
+:::
+
+::::
 
 
 
 
 ## Pivot tables
 
-TODO (updated recently).
+You will often find yourself needing a table that summarises some information from another table. In November 2026, xlsxwriter introduced support for worksheet pivot tables via the `add_pivot_table()` method.
+
+![](gif/pivot_table.gif)
+
+
+
+
+## Pivot tables
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="117-145"}
+{{< include ../code_examples/xlsxwriter/7_pivot.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+We set the `start_position` where the pivot table will start as a few rows below our table.
+
+We then use `add_pivot_table()`...
+
+::: {style="font-size:85%;"}
+* `source` - the data to summarise
+* `resources: ["Category"]` - gives one pivot row per category
+* `values` - the numbers shown for each category
+* `style` - colour theme
+* `layout: "tabular"` - table appearance
+* `row_grand_totals: False` - hides this
+* `column_grand_totals: True` - adds this
+:::
+
+:::
+
+::::
+
+
+
+
+## Automatic column widths
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="146"}
+{{< include ../code_examples/xlsxwriter/7_pivot.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+
+<br><br>
+
+`autofit()` is a lovely little function that makes everything look neater by automatically adjusting the column widths.
+
+:::
+
+::::
 
 
 
@@ -1717,6 +1832,41 @@ What is one Excel task you do repeatedly that Python could do for you?
 ::: {.column width="25%"}
 
 ![](gif/python.gif)
+
+:::
+
+::::
+
+
+
+
+# Exercise 2
+
+
+
+
+## Exercise 2
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+TODO
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="45%"}
+
+::: {style="display: flex; justify-content: flex-end;"}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
+?? minutes
+:::
+:::
+
+TODO
 
 :::
 
@@ -1907,12 +2057,22 @@ This is good practice, especially for databases on a shared server, where connec
 
 
 
-# Exercise 2
+# Good Python etiquette
 
 
 
 
-## Exercise 2
+## PEP8
+
+
+
+
+# Exercise 3
+
+
+
+
+## Exercise 3
 
 :::: {.columns}
 
@@ -1938,8 +2098,3 @@ TODO
 :::
 
 ::::
-
-
-
-
-# Good Python etiquette
