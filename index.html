@@ -269,7 +269,7 @@
 <p>One of the most useful structures in pandas is the pandas DataFrame. A DataFrame is like a table with different columns (which can have names) for different data fields, and different rows for each entry in the data.</p>
 <p>Imagine a table in Excel. Only <strong>much</strong> more powerful.</p>
 <p><br></p>
-<div id="a3409934" class="cell" data-execution_count="1">
+<div id="7bfbeab3" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
 <pre><code>          name                film  year
 0  Marty McFly  Back to the Future  1985
@@ -305,7 +305,7 @@
 <p><br> <br> <br> <br></p>
 <p>➡</p>
 </div><div class="column" style="width:45%;">
-<div id="50d4a7d0" class="cell" data-execution_count="2">
+<div id="494373b2" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb3-2"><a href="" aria-label="2"></a></span>
 <span id="cb3-3"><a href="" aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/input_data.csv"</span>)</span>
@@ -337,7 +337,7 @@
 
 </div><div class="column" style="width:60%;">
 <p>Our data already has a unique identifier, <code>patient_id</code>. When we read in the <code>.csv</code>, we can tell pandas to use this column as the index instead of creating a new one.</p>
-<div id="8dadf98a" class="cell" data-execution_count="3">
+<div id="716382a4" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb5-2"><a href="" aria-label="2"></a></span>
 <span id="cb5-3"><a href="" aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/input_data.csv"</span>, index_col<span class="op">=</span><span class="st">"patient_id"</span>)</span>
@@ -385,7 +385,7 @@ patient_id
 <p>In pandas, we can select certain rows and/or columns of data in our DataFrame.</p>
 <p>This is known as <strong>indexing</strong>.</p>
 <p>To get one column, put its name in square brackets. Notice the index is always returned too.</p>
-<div id="d305f102" class="cell" data-execution_count="4">
+<div id="a303a657" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[<span class="st">"name"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>patient_id
@@ -408,7 +408,7 @@ Name: name, dtype: str</code></pre>
 <h2>Indexing</h2>
 <p>To get several columns, use a list of names inside the square brackets.</p>
 <p><br></p>
-<div id="51d8bf67" class="cell" data-execution_count="5">
+<div id="50830728" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[[<span class="st">"name"</span>, <span class="st">"county"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name    county
@@ -430,7 +430,7 @@ patient_id
 <section id="indexing-2" class="slide level2">
 <h2>Indexing</h2>
 <p>To get one row, give its index value to <code>.loc</code>.</p>
-<div id="386703f1" class="cell" data-execution_count="6">
+<div id="ef9d4ed3" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df.loc[<span class="dv">24670</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>name            Harriet
@@ -443,7 +443,7 @@ Name: 24670, dtype: object</code></pre>
 <p><br></p>
 <div class="fragment">
 <p>Provide a list of index values to get multiple rows.</p>
-<div id="8fd50a98" class="cell" data-execution_count="7">
+<div id="76269563" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df.loc[[<span class="dv">24670</span>, <span class="dv">56029</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>               name flu_vaccine  age    county
@@ -459,7 +459,7 @@ patient_id
 <p>You can pick rows and columns together.</p>
 <p>Give <code>.loc</code> the rows first, then the columns, separated by a comma.</p>
 <p><br></p>
-<div id="7f3cd819" class="cell" data-execution_count="8">
+<div id="b3c6192f" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df.loc[[<span class="dv">24670</span>, <span class="dv">56029</span>], [<span class="st">"name"</span>, <span class="st">"county"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>               name    county
@@ -475,7 +475,7 @@ patient_id
 <div class="columns">
 <div class="column fragment" style="width:47%;">
 <p>To retrieve all records where the county is Cornwall:</p>
-<div id="d9faec4a" class="cell" data-execution_count="9">
+<div id="57a2d228" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             name flu_vaccine  age    county
@@ -488,7 +488,7 @@ patient_id
 
 </div><div class="column fragment" style="width:47%;">
 <p>To retrieve all records for patients aged 60 and over:</p>
-<div id="8db2b7f2" class="cell" data-execution_count="10">
+<div id="86dca70d" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name flu_vaccine  age    county
@@ -506,7 +506,7 @@ patient_id
 <h2>Conditional indexing</h2>
 <p>To retrieve all records for patients in Cornwall <strong>AND</strong> aged 60 and over.</p>
 <p><br></p>
-<div id="f40e077f" class="cell" data-execution_count="11">
+<div id="3354fd7e" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[(df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>) <span class="op">&amp;</span> (df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             name flu_vaccine  age    county
@@ -521,7 +521,7 @@ patient_id
 <h2>Conditional indexing</h2>
 <p>To retrieve all records for patients in Cornwall <strong>OR</strong> aged 60 and over.</p>
 <p><br></p>
-<div id="9d32d2a4" class="cell" data-execution_count="12">
+<div id="f3057b46" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[(df[<span class="st">"county"</span>] <span class="op">==</span> <span class="st">"Cornwall"</span>) <span class="op">|</span> (df[<span class="st">"age"</span>] <span class="op">&gt;=</span> <span class="dv">60</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                name flu_vaccine  age    county
@@ -540,7 +540,7 @@ patient_id
 <section id="adding-a-row" class="slide level2">
 <h2>Adding a row</h2>
 <p>To add a row, pick a new index value and give <code>.loc</code> a list with a value for every column.</p>
-<div id="23c3b155" class="cell" data-execution_count="13">
+<div id="876fa1a8" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="" aria-label="1"></a>row_to_add <span class="op">=</span> [<span class="st">"Dan"</span>, <span class="st">"Yes"</span>, <span class="dv">42</span>, <span class="st">"Cornwall"</span>]</span>
 <span id="cb25-2"><a href="" aria-label="2"></a>df.loc[<span class="dv">12345</span>] <span class="op">=</span> row_to_add</span>
 <span id="cb25-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -578,7 +578,7 @@ patient_id
 <section id="adding-a-column" class="slide level2">
 <h2>Adding a column</h2>
 <p>To add a column, give it a name and assign a value for every row.</p>
-<div id="74acfd3e" class="cell" data-execution_count="14">
+<div id="3ca7804c" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="" aria-label="1"></a>df[<span class="st">"admitted"</span>] <span class="op">=</span> <span class="st">"No"</span></span>
 <span id="cb27-2"><a href="" aria-label="2"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -618,7 +618,7 @@ patient_id
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><code>df_grass</code></p>
-<div id="44ae469c" class="cell" data-execution_count="15">
+<div id="1aad66e0" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-stdout">
 <pre><code>        name   type  hp  attack
 0  bulbasaur  grass  45      49
@@ -626,7 +626,7 @@ patient_id
 </div>
 </div>
 <p><code>df_fire</code></p>
-<div id="da0b9c27" class="cell" data-execution_count="16">
+<div id="e2145f6c" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-stdout">
 <pre><code>         name  type  hp  attack
 0  charmander  fire  39      52
@@ -639,7 +639,7 @@ patient_id
 <p>➡</p>
 </div><div class="column" style="width:50%;">
 <p><code>axis=0</code> joins by adding rows, stacking one DataFrame under the other.</p>
-<div id="c34d4e1d" class="cell" data-execution_count="17">
+<div id="6157fc85" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="" aria-label="1"></a>df_pokemon <span class="op">=</span> pd.concat([df_grass, df_fire], axis<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb31-2"><a href="" aria-label="2"></a></span>
 <span id="cb31-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df_pokemon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -658,7 +658,7 @@ patient_id
 <h2>Joining two DataFrames</h2>
 <p>In this example, we have entires with duplicate index values. Your own DataFrames will usually have unique indexes, such as <code>patient_id</code>, so this problem won’t come up.</p>
 <p>If it does, add <code>ignore_index=True</code> to get a fresh 0, 1, 2… index. You could also reset the index afterwards.</p>
-<div id="b2559d53" class="cell" data-execution_count="18">
+<div id="c6bfe1b1" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="" aria-label="1"></a>df <span class="op">=</span> pd.concat([df_grass, df_fire], axis<span class="op">=</span><span class="dv">0</span>, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb33-2"><a href="" aria-label="2"></a></span>
 <span id="cb33-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -678,7 +678,7 @@ patient_id
 <div class="column" style="width:70%;">
 <p>To remove a column, use <code>.drop()</code>. Give it a list of column names, and add <code>axis=1</code> to say they’re columns.</p>
 <p>Let’s drop the “name” column:</p>
-<div id="66282e17" class="cell" data-execution_count="19">
+<div id="8e4cabaf" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="" aria-label="1"></a>df_no_names <span class="op">=</span> df.drop([<span class="st">"name"</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb35-2"><a href="" aria-label="2"></a></span>
 <span id="cb35-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df_no_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -700,7 +700,7 @@ patient_id
 <section id="dropping-rows" class="slide level2">
 <h2>Dropping rows</h2>
 <p>To remove a row, give <code>.drop()</code> its index value.</p>
-<div id="9b2733a7" class="cell" data-execution_count="20">
+<div id="e7ec9390" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="" aria-label="1"></a>df_no_charmander <span class="op">=</span> df.drop([<span class="dv">2</span>])</span>
 <span id="cb37-2"><a href="" aria-label="2"></a></span>
 <span id="cb37-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df_no_charmander)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -721,7 +721,7 @@ patient_id
 <p><br> <br></p>
 <p><code>.value_counts()</code> counts how many times each value appears in a column.</p>
 <p>It works well for categories, such as the <code>type</code> column.</p>
-<div id="526e1c80" class="cell" data-execution_count="21">
+<div id="2ec696f3" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[<span class="st">"type"</span>].value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>type
@@ -742,7 +742,7 @@ Name: count, dtype: int64</code></pre>
 <div class="columns">
 <div class="column" style="width:60%;">
 <p>Let’s find the average <code>hp</code> for each Pokémon <code>type</code>:</p>
-<div id="a9e5a5de" class="cell" data-execution_count="22">
+<div id="14707d2d" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="" aria-label="1"></a>pivot_hp_by_type <span class="op">=</span> pd.pivot_table(</span>
 <span id="cb41-2"><a href="" aria-label="2"></a>  data<span class="op">=</span>df,</span>
 <span id="cb41-3"><a href="" aria-label="3"></a>  index<span class="op">=</span><span class="st">"type"</span>,</span>
@@ -786,7 +786,7 @@ grass  52.500000</code></pre>
 <div class="column" style="width:50%;">
 <p>The result is itself a DataFrame, so you can work with it like any other.</p>
 <p>For example, to retrieve the mean for grass Pokémon:</p>
-<div id="679bdde9" class="cell" data-execution_count="23">
+<div id="949645e9" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="" aria-label="1"></a><span class="bu">print</span>(pivot_hp_by_type.loc[<span class="st">"grass"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>hp    52.5
@@ -795,7 +795,7 @@ Name: grass, dtype: float64</code></pre>
 </div>
 </div><div class="column fragment" style="width:50%;">
 <p>To summarise more than one column, give <code>values</code> a list.</p>
-<div id="1bad964d" class="cell" data-execution_count="24">
+<div id="1a5bc610" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="" aria-label="1"></a>pivot_hp_attack <span class="op">=</span> pd.pivot_table(</span>
 <span id="cb45-2"><a href="" aria-label="2"></a>  data<span class="op">=</span>df,</span>
 <span id="cb45-3"><a href="" aria-label="3"></a>  index<span class="op">=</span><span class="st">"type"</span>,</span>
@@ -819,7 +819,7 @@ grass  55.500000  52.500000</code></pre>
 <div class="column" style="width:40%;">
 <p>Pandas has a <code>describe()</code> function that allows us to get a quick overview of the numerical data in our DataFrame.</p>
 <p><br></p>
-<div id="e4f2b016" class="cell" data-execution_count="25">
+<div id="9f271178" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df.describe())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>              hp     attack
@@ -839,7 +839,7 @@ max    78.000000  84.000000</code></pre>
 <p><br> <br></p>
 <p>It’s also easy to find the mean of a column</p>
 <p><br></p>
-<div id="df433f0d" class="cell" data-execution_count="26">
+<div id="343721ce" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df[<span class="st">"hp"</span>].mean())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>56.0</code></pre>
@@ -854,7 +854,7 @@ max    78.000000  84.000000</code></pre>
 <p><br></p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div id="09ed936a" class="cell" data-execution_count="27">
+<div id="d8c33e48" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-stdout">
 <pre><code>         name   type  hp  attack
 0   bulbasaur  grass  45      49
@@ -867,7 +867,7 @@ max    78.000000  84.000000</code></pre>
 </div><div class="column" style="width:5%;">
 <p>➡</p>
 </div><div class="column" style="width:55%;">
-<div id="834dd3fa" class="cell" data-execution_count="28">
+<div id="966b318c" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="" aria-label="1"></a>df[[<span class="st">"hp"</span>, <span class="st">"attack"</span>]] <span class="op">=</span> df[[<span class="st">"hp"</span>, <span class="st">"attack"</span>]].astype(<span class="bu">float</span>)</span>
 <span id="cb52-2"><a href="" aria-label="2"></a></span>
 <span id="cb52-3"><a href="" aria-label="3"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -887,7 +887,7 @@ max    78.000000  84.000000</code></pre>
 <p>With pandas, we can easily drop duplicate rows (where all values except the index are identical) using <code>drop_duplicates()</code>.</p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div id="be9639da" class="cell" data-execution_count="29">
+<div id="7285d66e" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher
 0               pacman  1980     Namco
@@ -904,7 +904,7 @@ max    78.000000  84.000000</code></pre>
 </div><div class="column" style="width:5%;">
 <p>➡</p>
 </div><div class="column" style="width:55%;">
-<div id="196adeca" class="cell" data-execution_count="30">
+<div id="f6c43b11" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="" aria-label="1"></a>games <span class="op">=</span> games.drop_duplicates()</span>
 <span id="cb55-2"><a href="" aria-label="2"></a></span>
 <span id="cb55-3"><a href="" aria-label="3"></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -927,7 +927,7 @@ max    78.000000  84.000000</code></pre>
 <p>To do this set <code>keep="last"</code> (which now keeps frogger with index 3).</p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div id="2b874029" class="cell" data-execution_count="31">
+<div id="eed911d8" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher
 0               pacman  1980     Namco
@@ -944,7 +944,7 @@ max    78.000000  84.000000</code></pre>
 </div><div class="column" style="width:5%;">
 <p>➡</p>
 </div><div class="column" style="width:55%;">
-<div id="ba97146b" class="cell" data-execution_count="32">
+<div id="14c35b30" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="" aria-label="1"></a>games <span class="op">=</span> games.drop_duplicates(keep<span class="op">=</span><span class="st">"last"</span>)</span>
 <span id="cb58-2"><a href="" aria-label="2"></a></span>
 <span id="cb58-3"><a href="" aria-label="3"></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -967,7 +967,7 @@ max    78.000000  84.000000</code></pre>
 <p>In this new version of our table, no rows are exact duplicates and <code>drop_duplicates()</code> on its own removes nothing. But if we only care about the first release of each game, we can use <code>subset</code> to say which columns to compare.</p>
 <div class="columns">
 <div class="column" style="width:48%;">
-<div id="9a85a96b" class="cell" data-execution_count="33">
+<div id="3fd89563" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher        platform
 0               pacman  1980     Namco          Arcade
@@ -984,7 +984,7 @@ max    78.000000  84.000000</code></pre>
 </div><div class="column" style="width:4%;">
 <p>➡</p>
 </div><div class="column" style="width:48%;">
-<div id="d3087b50" class="cell" data-execution_count="34">
+<div id="c778d274" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="" aria-label="1"></a>games <span class="op">=</span> games.drop_duplicates(subset<span class="op">=</span>[<span class="st">"name"</span>])</span>
 <span id="cb61-2"><a href="" aria-label="2"></a></span>
 <span id="cb61-3"><a href="" aria-label="3"></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1007,7 +1007,7 @@ max    78.000000  84.000000</code></pre>
 <p>Let’s imagine we want to sort our video games in alphabetical order.</p>
 <p>As we’ve assigned it to <code>games</code>, this will overwrite the original <code>games</code> DataFrame.</p>
 <p><br></p>
-<div id="021d08ce" class="cell" data-execution_count="35">
+<div id="8774c548" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="" aria-label="1"></a>games <span class="op">=</span> games.sort_values(by<span class="op">=</span>[<span class="st">"name"</span>])</span>
 <span id="cb63-2"><a href="" aria-label="2"></a></span>
 <span id="cb63-3"><a href="" aria-label="3"></a><span class="bu">print</span>(games)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1025,7 +1025,7 @@ max    78.000000  84.000000</code></pre>
 <section id="previewing-a-dataframe" class="slide level2">
 <h2>Previewing a dataframe</h2>
 <p>We can see the first <em>x</em> number of entires using <code>head()</code>.</p>
-<div id="5677bcaf" class="cell" data-execution_count="36">
+<div id="3f0fa2f4" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="" aria-label="1"></a><span class="bu">print</span>(games.head(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          name  year publisher platform
@@ -1035,7 +1035,7 @@ max    78.000000  84.000000</code></pre>
 </div>
 <p><br></p>
 <p>Or the last x entries using <code>tail()</code>.</p>
-<div id="2bc1e0b5" class="cell" data-execution_count="37">
+<div id="a0282ad6" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="" aria-label="1"></a><span class="bu">print</span>(games.tail(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  name  year publisher        platform
@@ -1186,7 +1186,7 @@ max    78.000000  84.000000</code></pre>
 <p>Pandas has a function for importing <code>.xlsx</code> files: <code>read_excel()</code>.</p>
 <p>This uses another package called <code>openpyxl</code> to interact with the excel file. So first, we need to make sure that is installed in our environment by running <code>pip install openpyxl</code>.</p>
 <p>We can then run:</p>
-<div id="a8b111b6" class="cell" data-execution_count="38">
+<div id="f44d0e7a" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="" aria-label="1"></a>film <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>)</span>
 <span id="cb70-2"><a href="" aria-label="2"></a><span class="bu">print</span>(film)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1201,7 +1201,7 @@ max    78.000000  84.000000</code></pre>
 <section id="reading-a-specific-sheet" class="slide level2">
 <h2>Reading a specific sheet</h2>
 <p>By default, <code>read_excel()</code> reads only the <strong>first sheet</strong>. Use <code>sheet_name</code> to choose another.</p>
-<div id="fb561761" class="cell" data-execution_count="39">
+<div id="b961ce20" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="" aria-label="1"></a>et <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>, sheet_name<span class="op">=</span><span class="st">"et"</span>)</span>
 <span id="cb72-2"><a href="" aria-label="2"></a><span class="bu">print</span>(et)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1215,7 +1215,7 @@ max    78.000000  84.000000</code></pre>
 <p><br></p>
 <div class="fragment">
 <p>To read every sheet at once, use <code>sheet_name=None</code>. This returns a dictionary, where each key is a sheet name and each value is a DataFrame.</p>
-<div id="6a03159e" class="cell" data-execution_count="40">
+<div id="39f369be" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="" aria-label="1"></a>films <span class="op">=</span> pd.read_excel(<span class="st">"data/films.xlsx"</span>, sheet_name<span class="op">=</span><span class="va">None</span>)</span>
 <span id="cb74-2"><a href="" aria-label="2"></a><span class="bu">print</span>(films.keys())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1325,8 +1325,8 @@ max    78.000000  84.000000</code></pre>
 </section>
 <section id="setting-up-a-spreadsheet" class="slide level2">
 <h2>Setting up a spreadsheet</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
+<div class="columns" style="display:flex; align-items:flex-start;">
+<div class="column" style="width:55%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="" aria-label="1"></a><span class="im">import</span> xlsxwriter</span>
 <span id="cb79-2"><a href="" aria-label="2"></a></span>
 <span id="cb79-3"><a href="" aria-label="3"></a><span class="co"># Create an new Excel file</span></span>
@@ -1340,18 +1340,604 @@ max    78.000000  84.000000</code></pre>
 <span id="cb79-11"><a href="" aria-label="11"></a></span>
 <span id="cb79-12"><a href="" aria-label="12"></a><span class="co"># Close down the workbook</span></span>
 <span id="cb79-13"><a href="" aria-label="13"></a>workbook.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><img data-src="images/0_hello_excel.png"></p>
-</div><div class="column" style="width:50%;">
-<p>You can generate a brand new workbook with the <code>xlsxwriter.Workbook()</code> command, passing in the name you want for the file.</p>
-<p>We add a sheet using <code>workbook.add_worksheet()</code></p>
-<p>We could specify a name here - if we don’t, it defaults to “Sheet1”</p>
-<p>We then use <code>worksheet.write()</code> to add in text or numbers.</p>
-<p>The first argument is the cell reference, and the second is the contents.</p>
-<p>Finally, we close the workbook.</p>
+</div><div class="column" style="width:45%;">
+<div style="margin-top:-1em;">
+<p><img data-src="images/0_hello_excel.png" height="300"></p>
+</div>
 </div></div>
+<p><code>xlsxwriter.Workbook()</code> creates the file. Add a sheet with <code>workbook.add_worksheet()</code> (named “Sheet1” unless you pass a name).</p>
+<p>Use <code>worksheet.write()</code> to put text or numbers in a cell.</p>
+<p><code>close()</code> saves the file.</p>
 </section>
 <section id="adding-and-formatting-values-manually" class="slide level2">
 <h2>Adding and formatting values manually</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80" data-code-line-numbers="8-17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="" aria-label="1"></a><span class="im">import</span> xlsxwriter</span>
+<span id="cb80-2"><a href="" aria-label="2"></a></span>
+<span id="cb80-3"><a href="" aria-label="3"></a><span class="co"># Create an new Excel file</span></span>
+<span id="cb80-4"><a href="" aria-label="4"></a>workbook <span class="op">=</span> xlsxwriter.Workbook(<span class="st">"1_simple_output.xlsx"</span>)</span>
+<span id="cb80-5"><a href="" aria-label="5"></a><span class="co"># Add a worksheet</span></span>
+<span id="cb80-6"><a href="" aria-label="6"></a>worksheet <span class="op">=</span> workbook.add_worksheet(<span class="st">"HSMA Store"</span>)</span>
+<span id="cb80-7"><a href="" aria-label="7"></a></span>
+<span id="cb80-8"><a href="" aria-label="8"></a><span class="co"># Add a bold format</span></span>
+<span id="cb80-9"><a href="" aria-label="9"></a>bold <span class="op">=</span> workbook.add_format({<span class="st">"bold"</span>: <span class="va">True</span>})</span>
+<span id="cb80-10"><a href="" aria-label="10"></a></span>
+<span id="cb80-11"><a href="" aria-label="11"></a><span class="co"># Add a currency format</span></span>
+<span id="cb80-12"><a href="" aria-label="12"></a>currency_format <span class="op">=</span> workbook.add_format({<span class="st">"num_format"</span>: <span class="st">"£#,##0.00"</span>})</span>
+<span id="cb80-13"><a href="" aria-label="13"></a></span>
+<span id="cb80-14"><a href="" aria-label="14"></a><span class="co"># Text with formatting</span></span>
+<span id="cb80-15"><a href="" aria-label="15"></a>worksheet.write(<span class="st">"A1"</span>, <span class="st">"Item"</span>, bold)</span>
+<span id="cb80-16"><a href="" aria-label="16"></a>worksheet.write(<span class="st">"B1"</span>, <span class="st">"Units"</span>, bold)</span>
+<span id="cb80-17"><a href="" aria-label="17"></a>worksheet.write(<span class="st">"C1"</span>, <span class="st">"Unit Cost"</span>, bold)</span>
+<span id="cb80-18"><a href="" aria-label="18"></a></span>
+<span id="cb80-19"><a href="" aria-label="19"></a><span class="co"># Write some entries with row/column notation</span></span>
+<span id="cb80-20"><a href="" aria-label="20"></a><span class="co"># in the format worksheet.write(row, column, value)</span></span>
+<span id="cb80-21"><a href="" aria-label="21"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">0</span>, <span class="st">"HSMA T-Shirts"</span>)</span>
+<span id="cb80-22"><a href="" aria-label="22"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">500</span>)</span>
+<span id="cb80-23"><a href="" aria-label="23"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">11.99</span>, currency_format)</span>
+<span id="cb80-24"><a href="" aria-label="24"></a></span>
+<span id="cb80-25"><a href="" aria-label="25"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">0</span>, <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>)</span>
+<span id="cb80-26"><a href="" aria-label="26"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3000</span>)</span>
+<span id="cb80-27"><a href="" aria-label="27"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">2</span>, <span class="fl">0.30</span>, currency_format)</span>
+<span id="cb80-28"><a href="" aria-label="28"></a></span>
+<span id="cb80-29"><a href="" aria-label="29"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">0</span>, <span class="st">"HSMA Cat Bowls"</span>)</span>
+<span id="cb80-30"><a href="" aria-label="30"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">10</span>)</span>
+<span id="cb80-31"><a href="" aria-label="31"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">15</span>, currency_format)</span>
+<span id="cb80-32"><a href="" aria-label="32"></a></span>
+<span id="cb80-33"><a href="" aria-label="33"></a>workbook.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p>Define a format with <code>.add_format()</code>. We can use this for simple formatting like bold or italic, or to add in a specific numeric/date format.</p>
+<p>To apply that form, pass it as the thrid argument in our <code>.write()</code> method.</p>
+<p><br></p>
+<p><img data-src="images/1_simple_output.png"></p>
+</div></div>
+</section>
+<section id="adding-and-formatting-values-manually-1" class="slide level2">
+<h2>Adding and formatting values manually</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81" data-code-line-numbers="19-31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="" aria-label="1"></a><span class="im">import</span> xlsxwriter</span>
+<span id="cb81-2"><a href="" aria-label="2"></a></span>
+<span id="cb81-3"><a href="" aria-label="3"></a><span class="co"># Create an new Excel file</span></span>
+<span id="cb81-4"><a href="" aria-label="4"></a>workbook <span class="op">=</span> xlsxwriter.Workbook(<span class="st">"1_simple_output.xlsx"</span>)</span>
+<span id="cb81-5"><a href="" aria-label="5"></a><span class="co"># Add a worksheet</span></span>
+<span id="cb81-6"><a href="" aria-label="6"></a>worksheet <span class="op">=</span> workbook.add_worksheet(<span class="st">"HSMA Store"</span>)</span>
+<span id="cb81-7"><a href="" aria-label="7"></a></span>
+<span id="cb81-8"><a href="" aria-label="8"></a><span class="co"># Add a bold format</span></span>
+<span id="cb81-9"><a href="" aria-label="9"></a>bold <span class="op">=</span> workbook.add_format({<span class="st">"bold"</span>: <span class="va">True</span>})</span>
+<span id="cb81-10"><a href="" aria-label="10"></a></span>
+<span id="cb81-11"><a href="" aria-label="11"></a><span class="co"># Add a currency format</span></span>
+<span id="cb81-12"><a href="" aria-label="12"></a>currency_format <span class="op">=</span> workbook.add_format({<span class="st">"num_format"</span>: <span class="st">"£#,##0.00"</span>})</span>
+<span id="cb81-13"><a href="" aria-label="13"></a></span>
+<span id="cb81-14"><a href="" aria-label="14"></a><span class="co"># Text with formatting</span></span>
+<span id="cb81-15"><a href="" aria-label="15"></a>worksheet.write(<span class="st">"A1"</span>, <span class="st">"Item"</span>, bold)</span>
+<span id="cb81-16"><a href="" aria-label="16"></a>worksheet.write(<span class="st">"B1"</span>, <span class="st">"Units"</span>, bold)</span>
+<span id="cb81-17"><a href="" aria-label="17"></a>worksheet.write(<span class="st">"C1"</span>, <span class="st">"Unit Cost"</span>, bold)</span>
+<span id="cb81-18"><a href="" aria-label="18"></a></span>
+<span id="cb81-19"><a href="" aria-label="19"></a><span class="co"># Write some entries with row/column notation</span></span>
+<span id="cb81-20"><a href="" aria-label="20"></a><span class="co"># in the format worksheet.write(row, column, value)</span></span>
+<span id="cb81-21"><a href="" aria-label="21"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">0</span>, <span class="st">"HSMA T-Shirts"</span>)</span>
+<span id="cb81-22"><a href="" aria-label="22"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">500</span>)</span>
+<span id="cb81-23"><a href="" aria-label="23"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">11.99</span>, currency_format)</span>
+<span id="cb81-24"><a href="" aria-label="24"></a></span>
+<span id="cb81-25"><a href="" aria-label="25"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">0</span>, <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>)</span>
+<span id="cb81-26"><a href="" aria-label="26"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3000</span>)</span>
+<span id="cb81-27"><a href="" aria-label="27"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">2</span>, <span class="fl">0.30</span>, currency_format)</span>
+<span id="cb81-28"><a href="" aria-label="28"></a></span>
+<span id="cb81-29"><a href="" aria-label="29"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">0</span>, <span class="st">"HSMA Cat Bowls"</span>)</span>
+<span id="cb81-30"><a href="" aria-label="30"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">10</span>)</span>
+<span id="cb81-31"><a href="" aria-label="31"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">15</span>, currency_format)</span>
+<span id="cb81-32"><a href="" aria-label="32"></a></span>
+<span id="cb81-33"><a href="" aria-label="33"></a>workbook.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p>We can also pass the row and column as numeric values to <code>.write()</code>, instead of using cell references.</p>
+<p><img data-src="images/1_simple_output2.png"></p>
+</div></div>
+</section>
+<section id="formulas" class="slide level2">
+<h2>Formulas</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82" data-code-line-numbers="18,25,30,35,37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="" aria-label="1"></a><span class="im">import</span> xlsxwriter</span>
+<span id="cb82-2"><a href="" aria-label="2"></a></span>
+<span id="cb82-3"><a href="" aria-label="3"></a><span class="co"># Create an new Excel file</span></span>
+<span id="cb82-4"><a href="" aria-label="4"></a>workbook <span class="op">=</span> xlsxwriter.Workbook(<span class="st">"2_basic_formula.xlsx"</span>)</span>
+<span id="cb82-5"><a href="" aria-label="5"></a><span class="co"># Add a worksheet</span></span>
+<span id="cb82-6"><a href="" aria-label="6"></a>worksheet <span class="op">=</span> workbook.add_worksheet(<span class="st">"HSMA Store"</span>)</span>
+<span id="cb82-7"><a href="" aria-label="7"></a></span>
+<span id="cb82-8"><a href="" aria-label="8"></a><span class="co"># Add a bold format</span></span>
+<span id="cb82-9"><a href="" aria-label="9"></a>bold <span class="op">=</span> workbook.add_format({<span class="st">"bold"</span>: <span class="va">True</span>})</span>
+<span id="cb82-10"><a href="" aria-label="10"></a></span>
+<span id="cb82-11"><a href="" aria-label="11"></a><span class="co"># Add a currency format</span></span>
+<span id="cb82-12"><a href="" aria-label="12"></a>currency_format <span class="op">=</span> workbook.add_format({<span class="st">"num_format"</span>: <span class="st">"£#,##0.00"</span>})</span>
+<span id="cb82-13"><a href="" aria-label="13"></a></span>
+<span id="cb82-14"><a href="" aria-label="14"></a><span class="co"># Text with formatting</span></span>
+<span id="cb82-15"><a href="" aria-label="15"></a>worksheet.write(<span class="st">"A1"</span>, <span class="st">"Item"</span>, bold)</span>
+<span id="cb82-16"><a href="" aria-label="16"></a>worksheet.write(<span class="st">"B1"</span>, <span class="st">"Units"</span>, bold)</span>
+<span id="cb82-17"><a href="" aria-label="17"></a>worksheet.write(<span class="st">"C1"</span>, <span class="st">"Unit Cost"</span>, bold)</span>
+<span id="cb82-18"><a href="" aria-label="18"></a>worksheet.write(<span class="st">"D1"</span>, <span class="st">"Total Cost"</span>, bold)</span>
+<span id="cb82-19"><a href="" aria-label="19"></a></span>
+<span id="cb82-20"><a href="" aria-label="20"></a><span class="co"># Write some entries with row/column notation</span></span>
+<span id="cb82-21"><a href="" aria-label="21"></a><span class="co"># in the format worksheet.write(row, column, value)</span></span>
+<span id="cb82-22"><a href="" aria-label="22"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">0</span>, <span class="st">"HSMA T-Shirts"</span>)</span>
+<span id="cb82-23"><a href="" aria-label="23"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">500</span>)</span>
+<span id="cb82-24"><a href="" aria-label="24"></a>worksheet.write(<span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">11.99</span>, currency_format)</span>
+<span id="cb82-25"><a href="" aria-label="25"></a>worksheet.write_formula(<span class="dv">1</span>, <span class="dv">3</span>, <span class="st">"=B2*C2"</span>, currency_format)</span>
+<span id="cb82-26"><a href="" aria-label="26"></a></span>
+<span id="cb82-27"><a href="" aria-label="27"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">0</span>, <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>)</span>
+<span id="cb82-28"><a href="" aria-label="28"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3000</span>)</span>
+<span id="cb82-29"><a href="" aria-label="29"></a>worksheet.write(<span class="dv">2</span>, <span class="dv">2</span>, <span class="fl">0.30</span>, currency_format)</span>
+<span id="cb82-30"><a href="" aria-label="30"></a>worksheet.write_formula(<span class="dv">2</span>, <span class="dv">3</span>, <span class="st">"=B3*C3"</span>, currency_format)</span>
+<span id="cb82-31"><a href="" aria-label="31"></a></span>
+<span id="cb82-32"><a href="" aria-label="32"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">0</span>, <span class="st">"HSMA Cat Bowls"</span>)</span>
+<span id="cb82-33"><a href="" aria-label="33"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">10</span>)</span>
+<span id="cb82-34"><a href="" aria-label="34"></a>worksheet.write(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">15</span>, currency_format)</span>
+<span id="cb82-35"><a href="" aria-label="35"></a>worksheet.write_formula(<span class="dv">3</span>, <span class="dv">3</span>, <span class="st">"=B4*C4"</span>, currency_format)</span>
+<span id="cb82-36"><a href="" aria-label="36"></a></span>
+<span id="cb82-37"><a href="" aria-label="37"></a>worksheet.write_formula(<span class="dv">4</span>, <span class="dv">3</span>, <span class="st">"=SUM(D2:D4)"</span>, currency_format)</span>
+<span id="cb82-38"><a href="" aria-label="38"></a></span>
+<span id="cb82-39"><a href="" aria-label="39"></a>workbook.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p>By using the <code>.write_formula</code> method, we can start to add in cells that respond to the changes within the spreadsheet.</p>
+<p>Often this is more work than just doing the calculation in Python, but it is valuable as it allows the end users to adjust the spreadsheet as required.</p>
+<p><img data-src="images/2_basic_formula.png"></p>
+</div></div>
+</section>
+<section id="working-with-dataframes" class="slide level2">
+<h2>Working with DataFrames</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83" data-code-line-numbers="11,17-19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb83-2"><a href="" aria-label="2"></a></span>
+<span id="cb83-3"><a href="" aria-label="3"></a>hsma_store_items_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb83-4"><a href="" aria-label="4"></a>    [</span>
+<span id="cb83-5"><a href="" aria-label="5"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA T-Shirts"</span>, <span class="st">"Units"</span>: <span class="dv">500</span>, <span class="st">"Unit Cost"</span>: <span class="fl">11.99</span>},</span>
+<span id="cb83-6"><a href="" aria-label="6"></a>        {<span class="st">"Item"</span>: <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>, <span class="st">"Units"</span>: <span class="dv">3000</span>, <span class="st">"Unit Cost"</span>: <span class="fl">0.30</span>},</span>
+<span id="cb83-7"><a href="" aria-label="7"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA Cat Bowls"</span>, <span class="st">"Units"</span>: <span class="dv">10</span>, <span class="st">"Unit Cost"</span>: <span class="dv">15</span>},</span>
+<span id="cb83-8"><a href="" aria-label="8"></a>    ]</span>
+<span id="cb83-9"><a href="" aria-label="9"></a>)</span>
+<span id="cb83-10"><a href="" aria-label="10"></a></span>
+<span id="cb83-11"><a href="" aria-label="11"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"4_table_format.xlsx"</span>, engine<span class="op">=</span><span class="st">"xlsxwriter"</span>) <span class="im">as</span> writer:</span>
+<span id="cb83-12"><a href="" aria-label="12"></a></span>
+<span id="cb83-13"><a href="" aria-label="13"></a>    hsma_store_items_df.to_excel(</span>
+<span id="cb83-14"><a href="" aria-label="14"></a>        writer, sheet_name<span class="op">=</span><span class="st">"HSMA Store"</span>, index<span class="op">=</span><span class="va">False</span>, startrow<span class="op">=</span><span class="dv">1</span>, header<span class="op">=</span><span class="va">False</span></span>
+<span id="cb83-15"><a href="" aria-label="15"></a>    )</span>
+<span id="cb83-16"><a href="" aria-label="16"></a></span>
+<span id="cb83-17"><a href="" aria-label="17"></a>    <span class="co"># Get the xlsxwriter workbook and worksheet objects.</span></span>
+<span id="cb83-18"><a href="" aria-label="18"></a>    workbook <span class="op">=</span> writer.book</span>
+<span id="cb83-19"><a href="" aria-label="19"></a>    worksheet <span class="op">=</span> writer.sheets[<span class="st">"HSMA Store"</span>]</span>
+<span id="cb83-20"><a href="" aria-label="20"></a></span>
+<span id="cb83-21"><a href="" aria-label="21"></a>    max_row, max_col <span class="op">=</span> hsma_store_items_df.shape</span>
+<span id="cb83-22"><a href="" aria-label="22"></a></span>
+<span id="cb83-23"><a href="" aria-label="23"></a>    <span class="co"># Create a list of column headers, to use in add_table().</span></span>
+<span id="cb83-24"><a href="" aria-label="24"></a>    column_settings <span class="op">=</span> [{<span class="st">"header"</span>: column} <span class="cf">for</span> column <span class="kw">in</span> hsma_store_items_df.columns]</span>
+<span id="cb83-25"><a href="" aria-label="25"></a></span>
+<span id="cb83-26"><a href="" aria-label="26"></a>    <span class="co"># Add the Excel table structure. Pandas will add the data.</span></span>
+<span id="cb83-27"><a href="" aria-label="27"></a>    worksheet.add_table(</span>
+<span id="cb83-28"><a href="" aria-label="28"></a>        <span class="dv">0</span>,</span>
+<span id="cb83-29"><a href="" aria-label="29"></a>        <span class="dv">0</span>,</span>
+<span id="cb83-30"><a href="" aria-label="30"></a>        max_row,</span>
+<span id="cb83-31"><a href="" aria-label="31"></a>        max_col <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb83-32"><a href="" aria-label="32"></a>        {</span>
+<span id="cb83-33"><a href="" aria-label="33"></a>            <span class="st">"columns"</span>: column_settings,</span>
+<span id="cb83-34"><a href="" aria-label="34"></a>            <span class="st">"name"</span>: <span class="st">"Stock"</span>,</span>
+<span id="cb83-35"><a href="" aria-label="35"></a>            <span class="st">"style"</span>: <span class="st">"Table Style Medium 9"</span>,</span>
+<span id="cb83-36"><a href="" aria-label="36"></a>            <span class="st">"banded_rows"</span>: <span class="va">False</span>,</span>
+<span id="cb83-37"><a href="" aria-label="37"></a>            <span class="st">"first_column"</span>: <span class="va">True</span>,</span>
+<span id="cb83-38"><a href="" aria-label="38"></a>        },</span>
+<span id="cb83-39"><a href="" aria-label="39"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p>We can use xlsxwriter together with pandas <code>ExcelWriter</code> and <code>to_excel()</code>.</p>
+<p><br></p>
+<p>When we save this dataframe with <code>ExcelWriter</code>, we set <code>engine="xlsxwriter"</code>.</p>
+<p><br></p>
+<p>To modify further, we then grab the workbook and worksheet objects from the writer.</p>
+</div></div>
+</section>
+<section id="working-with-dataframes-1" class="slide level2">
+<h2>Working with DataFrames</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84" data-code-line-numbers="21-24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb84-2"><a href="" aria-label="2"></a></span>
+<span id="cb84-3"><a href="" aria-label="3"></a>hsma_store_items_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb84-4"><a href="" aria-label="4"></a>    [</span>
+<span id="cb84-5"><a href="" aria-label="5"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA T-Shirts"</span>, <span class="st">"Units"</span>: <span class="dv">500</span>, <span class="st">"Unit Cost"</span>: <span class="fl">11.99</span>},</span>
+<span id="cb84-6"><a href="" aria-label="6"></a>        {<span class="st">"Item"</span>: <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>, <span class="st">"Units"</span>: <span class="dv">3000</span>, <span class="st">"Unit Cost"</span>: <span class="fl">0.30</span>},</span>
+<span id="cb84-7"><a href="" aria-label="7"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA Cat Bowls"</span>, <span class="st">"Units"</span>: <span class="dv">10</span>, <span class="st">"Unit Cost"</span>: <span class="dv">15</span>},</span>
+<span id="cb84-8"><a href="" aria-label="8"></a>    ]</span>
+<span id="cb84-9"><a href="" aria-label="9"></a>)</span>
+<span id="cb84-10"><a href="" aria-label="10"></a></span>
+<span id="cb84-11"><a href="" aria-label="11"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"4_table_format.xlsx"</span>, engine<span class="op">=</span><span class="st">"xlsxwriter"</span>) <span class="im">as</span> writer:</span>
+<span id="cb84-12"><a href="" aria-label="12"></a></span>
+<span id="cb84-13"><a href="" aria-label="13"></a>    hsma_store_items_df.to_excel(</span>
+<span id="cb84-14"><a href="" aria-label="14"></a>        writer, sheet_name<span class="op">=</span><span class="st">"HSMA Store"</span>, index<span class="op">=</span><span class="va">False</span>, startrow<span class="op">=</span><span class="dv">1</span>, header<span class="op">=</span><span class="va">False</span></span>
+<span id="cb84-15"><a href="" aria-label="15"></a>    )</span>
+<span id="cb84-16"><a href="" aria-label="16"></a></span>
+<span id="cb84-17"><a href="" aria-label="17"></a>    <span class="co"># Get the xlsxwriter workbook and worksheet objects.</span></span>
+<span id="cb84-18"><a href="" aria-label="18"></a>    workbook <span class="op">=</span> writer.book</span>
+<span id="cb84-19"><a href="" aria-label="19"></a>    worksheet <span class="op">=</span> writer.sheets[<span class="st">"HSMA Store"</span>]</span>
+<span id="cb84-20"><a href="" aria-label="20"></a></span>
+<span id="cb84-21"><a href="" aria-label="21"></a>    max_row, max_col <span class="op">=</span> hsma_store_items_df.shape</span>
+<span id="cb84-22"><a href="" aria-label="22"></a></span>
+<span id="cb84-23"><a href="" aria-label="23"></a>    <span class="co"># Create a list of column headers, to use in add_table().</span></span>
+<span id="cb84-24"><a href="" aria-label="24"></a>    column_settings <span class="op">=</span> [{<span class="st">"header"</span>: column} <span class="cf">for</span> column <span class="kw">in</span> hsma_store_items_df.columns]</span>
+<span id="cb84-25"><a href="" aria-label="25"></a></span>
+<span id="cb84-26"><a href="" aria-label="26"></a>    <span class="co"># Add the Excel table structure. Pandas will add the data.</span></span>
+<span id="cb84-27"><a href="" aria-label="27"></a>    worksheet.add_table(</span>
+<span id="cb84-28"><a href="" aria-label="28"></a>        <span class="dv">0</span>,</span>
+<span id="cb84-29"><a href="" aria-label="29"></a>        <span class="dv">0</span>,</span>
+<span id="cb84-30"><a href="" aria-label="30"></a>        max_row,</span>
+<span id="cb84-31"><a href="" aria-label="31"></a>        max_col <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb84-32"><a href="" aria-label="32"></a>        {</span>
+<span id="cb84-33"><a href="" aria-label="33"></a>            <span class="st">"columns"</span>: column_settings,</span>
+<span id="cb84-34"><a href="" aria-label="34"></a>            <span class="st">"name"</span>: <span class="st">"Stock"</span>,</span>
+<span id="cb84-35"><a href="" aria-label="35"></a>            <span class="st">"style"</span>: <span class="st">"Table Style Medium 9"</span>,</span>
+<span id="cb84-36"><a href="" aria-label="36"></a>            <span class="st">"banded_rows"</span>: <span class="va">False</span>,</span>
+<span id="cb84-37"><a href="" aria-label="37"></a>            <span class="st">"first_column"</span>: <span class="va">True</span>,</span>
+<span id="cb84-38"><a href="" aria-label="38"></a>        },</span>
+<span id="cb84-39"><a href="" aria-label="39"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p><br><br></p>
+<p>We store the dimensions of our dataframe to help us define the extent of the table.</p>
+<p><br></p>
+<p>We then need to make a list of dictionaries defining the column names for our table.</p>
+</div></div>
+</section>
+<section id="working-with-dataframes-2" class="slide level2">
+<h2>Working with DataFrames</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb85" data-code-line-numbers="26-39"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb85-2"><a href="" aria-label="2"></a></span>
+<span id="cb85-3"><a href="" aria-label="3"></a>hsma_store_items_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb85-4"><a href="" aria-label="4"></a>    [</span>
+<span id="cb85-5"><a href="" aria-label="5"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA T-Shirts"</span>, <span class="st">"Units"</span>: <span class="dv">500</span>, <span class="st">"Unit Cost"</span>: <span class="fl">11.99</span>},</span>
+<span id="cb85-6"><a href="" aria-label="6"></a>        {<span class="st">"Item"</span>: <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>, <span class="st">"Units"</span>: <span class="dv">3000</span>, <span class="st">"Unit Cost"</span>: <span class="fl">0.30</span>},</span>
+<span id="cb85-7"><a href="" aria-label="7"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA Cat Bowls"</span>, <span class="st">"Units"</span>: <span class="dv">10</span>, <span class="st">"Unit Cost"</span>: <span class="dv">15</span>},</span>
+<span id="cb85-8"><a href="" aria-label="8"></a>    ]</span>
+<span id="cb85-9"><a href="" aria-label="9"></a>)</span>
+<span id="cb85-10"><a href="" aria-label="10"></a></span>
+<span id="cb85-11"><a href="" aria-label="11"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"4_table_format.xlsx"</span>, engine<span class="op">=</span><span class="st">"xlsxwriter"</span>) <span class="im">as</span> writer:</span>
+<span id="cb85-12"><a href="" aria-label="12"></a></span>
+<span id="cb85-13"><a href="" aria-label="13"></a>    hsma_store_items_df.to_excel(</span>
+<span id="cb85-14"><a href="" aria-label="14"></a>        writer, sheet_name<span class="op">=</span><span class="st">"HSMA Store"</span>, index<span class="op">=</span><span class="va">False</span>, startrow<span class="op">=</span><span class="dv">1</span>, header<span class="op">=</span><span class="va">False</span></span>
+<span id="cb85-15"><a href="" aria-label="15"></a>    )</span>
+<span id="cb85-16"><a href="" aria-label="16"></a></span>
+<span id="cb85-17"><a href="" aria-label="17"></a>    <span class="co"># Get the xlsxwriter workbook and worksheet objects.</span></span>
+<span id="cb85-18"><a href="" aria-label="18"></a>    workbook <span class="op">=</span> writer.book</span>
+<span id="cb85-19"><a href="" aria-label="19"></a>    worksheet <span class="op">=</span> writer.sheets[<span class="st">"HSMA Store"</span>]</span>
+<span id="cb85-20"><a href="" aria-label="20"></a></span>
+<span id="cb85-21"><a href="" aria-label="21"></a>    max_row, max_col <span class="op">=</span> hsma_store_items_df.shape</span>
+<span id="cb85-22"><a href="" aria-label="22"></a></span>
+<span id="cb85-23"><a href="" aria-label="23"></a>    <span class="co"># Create a list of column headers, to use in add_table().</span></span>
+<span id="cb85-24"><a href="" aria-label="24"></a>    column_settings <span class="op">=</span> [{<span class="st">"header"</span>: column} <span class="cf">for</span> column <span class="kw">in</span> hsma_store_items_df.columns]</span>
+<span id="cb85-25"><a href="" aria-label="25"></a></span>
+<span id="cb85-26"><a href="" aria-label="26"></a>    <span class="co"># Add the Excel table structure. Pandas will add the data.</span></span>
+<span id="cb85-27"><a href="" aria-label="27"></a>    worksheet.add_table(</span>
+<span id="cb85-28"><a href="" aria-label="28"></a>        <span class="dv">0</span>,</span>
+<span id="cb85-29"><a href="" aria-label="29"></a>        <span class="dv">0</span>,</span>
+<span id="cb85-30"><a href="" aria-label="30"></a>        max_row,</span>
+<span id="cb85-31"><a href="" aria-label="31"></a>        max_col <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb85-32"><a href="" aria-label="32"></a>        {</span>
+<span id="cb85-33"><a href="" aria-label="33"></a>            <span class="st">"columns"</span>: column_settings,</span>
+<span id="cb85-34"><a href="" aria-label="34"></a>            <span class="st">"name"</span>: <span class="st">"Stock"</span>,</span>
+<span id="cb85-35"><a href="" aria-label="35"></a>            <span class="st">"style"</span>: <span class="st">"Table Style Medium 9"</span>,</span>
+<span id="cb85-36"><a href="" aria-label="36"></a>            <span class="st">"banded_rows"</span>: <span class="va">False</span>,</span>
+<span id="cb85-37"><a href="" aria-label="37"></a>            <span class="st">"first_column"</span>: <span class="va">True</span>,</span>
+<span id="cb85-38"><a href="" aria-label="38"></a>        },</span>
+<span id="cb85-39"><a href="" aria-label="39"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<div style="font-size:90%;">
+<p>Finally we add a table specifying:</p>
+<ul>
+<li>The row and column of the upper-left point of the table</li>
+<li>The extent of the table in rows and columns</li>
+<li>Additional optional parameters including:
+<ul>
+<li>Column settings</li>
+<li>Table name</li>
+<li>Style details</li>
+<li>Whether to stripe rows</li>
+<li>Whether to style first column differently</li>
+</ul></li>
+</ul>
+</div>
+</div></div>
+</section>
+<section id="working-with-dataframes-3" class="slide level2">
+<h2>Working with DataFrames</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb86" data-code-line-numbers="26-39"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb86-2"><a href="" aria-label="2"></a></span>
+<span id="cb86-3"><a href="" aria-label="3"></a>hsma_store_items_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb86-4"><a href="" aria-label="4"></a>    [</span>
+<span id="cb86-5"><a href="" aria-label="5"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA T-Shirts"</span>, <span class="st">"Units"</span>: <span class="dv">500</span>, <span class="st">"Unit Cost"</span>: <span class="fl">11.99</span>},</span>
+<span id="cb86-6"><a href="" aria-label="6"></a>        {<span class="st">"Item"</span>: <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>, <span class="st">"Units"</span>: <span class="dv">3000</span>, <span class="st">"Unit Cost"</span>: <span class="fl">0.30</span>},</span>
+<span id="cb86-7"><a href="" aria-label="7"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA Cat Bowls"</span>, <span class="st">"Units"</span>: <span class="dv">10</span>, <span class="st">"Unit Cost"</span>: <span class="dv">15</span>},</span>
+<span id="cb86-8"><a href="" aria-label="8"></a>    ]</span>
+<span id="cb86-9"><a href="" aria-label="9"></a>)</span>
+<span id="cb86-10"><a href="" aria-label="10"></a></span>
+<span id="cb86-11"><a href="" aria-label="11"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"4_table_format.xlsx"</span>, engine<span class="op">=</span><span class="st">"xlsxwriter"</span>) <span class="im">as</span> writer:</span>
+<span id="cb86-12"><a href="" aria-label="12"></a></span>
+<span id="cb86-13"><a href="" aria-label="13"></a>    hsma_store_items_df.to_excel(</span>
+<span id="cb86-14"><a href="" aria-label="14"></a>        writer, sheet_name<span class="op">=</span><span class="st">"HSMA Store"</span>, index<span class="op">=</span><span class="va">False</span>, startrow<span class="op">=</span><span class="dv">1</span>, header<span class="op">=</span><span class="va">False</span></span>
+<span id="cb86-15"><a href="" aria-label="15"></a>    )</span>
+<span id="cb86-16"><a href="" aria-label="16"></a></span>
+<span id="cb86-17"><a href="" aria-label="17"></a>    <span class="co"># Get the xlsxwriter workbook and worksheet objects.</span></span>
+<span id="cb86-18"><a href="" aria-label="18"></a>    workbook <span class="op">=</span> writer.book</span>
+<span id="cb86-19"><a href="" aria-label="19"></a>    worksheet <span class="op">=</span> writer.sheets[<span class="st">"HSMA Store"</span>]</span>
+<span id="cb86-20"><a href="" aria-label="20"></a></span>
+<span id="cb86-21"><a href="" aria-label="21"></a>    max_row, max_col <span class="op">=</span> hsma_store_items_df.shape</span>
+<span id="cb86-22"><a href="" aria-label="22"></a></span>
+<span id="cb86-23"><a href="" aria-label="23"></a>    <span class="co"># Create a list of column headers, to use in add_table().</span></span>
+<span id="cb86-24"><a href="" aria-label="24"></a>    column_settings <span class="op">=</span> [{<span class="st">"header"</span>: column} <span class="cf">for</span> column <span class="kw">in</span> hsma_store_items_df.columns]</span>
+<span id="cb86-25"><a href="" aria-label="25"></a></span>
+<span id="cb86-26"><a href="" aria-label="26"></a>    <span class="co"># Add the Excel table structure. Pandas will add the data.</span></span>
+<span id="cb86-27"><a href="" aria-label="27"></a>    worksheet.add_table(</span>
+<span id="cb86-28"><a href="" aria-label="28"></a>        <span class="dv">0</span>,</span>
+<span id="cb86-29"><a href="" aria-label="29"></a>        <span class="dv">0</span>,</span>
+<span id="cb86-30"><a href="" aria-label="30"></a>        max_row,</span>
+<span id="cb86-31"><a href="" aria-label="31"></a>        max_col <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb86-32"><a href="" aria-label="32"></a>        {</span>
+<span id="cb86-33"><a href="" aria-label="33"></a>            <span class="st">"columns"</span>: column_settings,</span>
+<span id="cb86-34"><a href="" aria-label="34"></a>            <span class="st">"name"</span>: <span class="st">"Stock"</span>,</span>
+<span id="cb86-35"><a href="" aria-label="35"></a>            <span class="st">"style"</span>: <span class="st">"Table Style Medium 9"</span>,</span>
+<span id="cb86-36"><a href="" aria-label="36"></a>            <span class="st">"banded_rows"</span>: <span class="va">False</span>,</span>
+<span id="cb86-37"><a href="" aria-label="37"></a>            <span class="st">"first_column"</span>: <span class="va">True</span>,</span>
+<span id="cb86-38"><a href="" aria-label="38"></a>        },</span>
+<span id="cb86-39"><a href="" aria-label="39"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p><br></p>
+<p>Outcome:</p>
+<p><img data-src="images/4_table_format.png"></p>
+</div></div>
+</section>
+<section id="formulas-with-tables" class="slide level2">
+<h2>Formulas with tables</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb87" data-code-line-numbers="21,27-28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb87-2"><a href="" aria-label="2"></a></span>
+<span id="cb87-3"><a href="" aria-label="3"></a>hsma_store_items_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb87-4"><a href="" aria-label="4"></a>    [</span>
+<span id="cb87-5"><a href="" aria-label="5"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA T-Shirts"</span>, <span class="st">"Units"</span>: <span class="dv">500</span>, <span class="st">"Unit Cost"</span>: <span class="fl">11.99</span>},</span>
+<span id="cb87-6"><a href="" aria-label="6"></a>        {<span class="st">"Item"</span>: <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>, <span class="st">"Units"</span>: <span class="dv">3000</span>, <span class="st">"Unit Cost"</span>: <span class="fl">0.30</span>},</span>
+<span id="cb87-7"><a href="" aria-label="7"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA Cat Bowls"</span>, <span class="st">"Units"</span>: <span class="dv">10</span>, <span class="st">"Unit Cost"</span>: <span class="dv">15</span>},</span>
+<span id="cb87-8"><a href="" aria-label="8"></a>    ]</span>
+<span id="cb87-9"><a href="" aria-label="9"></a>)</span>
+<span id="cb87-10"><a href="" aria-label="10"></a></span>
+<span id="cb87-11"><a href="" aria-label="11"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"5_formula_with_tables.xlsx"</span>, engine<span class="op">=</span><span class="st">"xlsxwriter"</span>) <span class="im">as</span> writer:</span>
+<span id="cb87-12"><a href="" aria-label="12"></a>    hsma_store_items_df.to_excel(</span>
+<span id="cb87-13"><a href="" aria-label="13"></a>        writer, sheet_name<span class="op">=</span><span class="st">"HSMA Store"</span>, index<span class="op">=</span><span class="va">False</span>, startrow<span class="op">=</span><span class="dv">1</span>, header<span class="op">=</span><span class="va">False</span></span>
+<span id="cb87-14"><a href="" aria-label="14"></a>    )</span>
+<span id="cb87-15"><a href="" aria-label="15"></a></span>
+<span id="cb87-16"><a href="" aria-label="16"></a>    <span class="co"># Get the xlsxwriter workbook and worksheet objects.</span></span>
+<span id="cb87-17"><a href="" aria-label="17"></a>    workbook <span class="op">=</span> writer.book</span>
+<span id="cb87-18"><a href="" aria-label="18"></a>    worksheet <span class="op">=</span> writer.sheets[<span class="st">"HSMA Store"</span>]</span>
+<span id="cb87-19"><a href="" aria-label="19"></a></span>
+<span id="cb87-20"><a href="" aria-label="20"></a>    max_row, max_col <span class="op">=</span> hsma_store_items_df.shape</span>
+<span id="cb87-21"><a href="" aria-label="21"></a>    col_names <span class="op">=</span> hsma_store_items_df.columns.tolist()</span>
+<span id="cb87-22"><a href="" aria-label="22"></a></span>
+<span id="cb87-23"><a href="" aria-label="23"></a>    <span class="co">####################</span></span>
+<span id="cb87-24"><a href="" aria-label="24"></a>    <span class="co"># Add in a formula #</span></span>
+<span id="cb87-25"><a href="" aria-label="25"></a>    <span class="co">####################</span></span>
+<span id="cb87-26"><a href="" aria-label="26"></a></span>
+<span id="cb87-27"><a href="" aria-label="27"></a>    <span class="co"># Add the Total column header</span></span>
+<span id="cb87-28"><a href="" aria-label="28"></a>    worksheet.write(<span class="dv">0</span>, max_col, <span class="st">"Total"</span>)</span>
+<span id="cb87-29"><a href="" aria-label="29"></a></span>
+<span id="cb87-30"><a href="" aria-label="30"></a>    <span class="co"># Add the formula for each row in the Total column</span></span>
+<span id="cb87-31"><a href="" aria-label="31"></a>    <span class="cf">for</span> row <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, max_row <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb87-32"><a href="" aria-label="32"></a>        formula <span class="op">=</span> <span class="ss">f"=B</span><span class="sc">{</span>row <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">*C</span><span class="sc">{</span>row <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb87-33"><a href="" aria-label="33"></a>        worksheet.write_formula(row, max_col, formula)</span>
+<span id="cb87-34"><a href="" aria-label="34"></a></span>
+<span id="cb87-35"><a href="" aria-label="35"></a>    max_col <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb87-36"><a href="" aria-label="36"></a></span>
+<span id="cb87-37"><a href="" aria-label="37"></a>    col_names.append(<span class="st">"Total"</span>)</span>
+<span id="cb87-38"><a href="" aria-label="38"></a></span>
+<span id="cb87-39"><a href="" aria-label="39"></a>    <span class="co"># Create a list of column headers, to use in add_table().</span></span>
+<span id="cb87-40"><a href="" aria-label="40"></a>    column_settings <span class="op">=</span> [{<span class="st">"header"</span>: column} <span class="cf">for</span> column <span class="kw">in</span> col_names]</span>
+<span id="cb87-41"><a href="" aria-label="41"></a></span>
+<span id="cb87-42"><a href="" aria-label="42"></a>    <span class="co"># Add the Excel table structure. Pandas will add the data.</span></span>
+<span id="cb87-43"><a href="" aria-label="43"></a>    worksheet.add_table(</span>
+<span id="cb87-44"><a href="" aria-label="44"></a>        <span class="dv">0</span>,</span>
+<span id="cb87-45"><a href="" aria-label="45"></a>        <span class="dv">0</span>,</span>
+<span id="cb87-46"><a href="" aria-label="46"></a>        max_row,</span>
+<span id="cb87-47"><a href="" aria-label="47"></a>        max_col <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb87-48"><a href="" aria-label="48"></a>        {</span>
+<span id="cb87-49"><a href="" aria-label="49"></a>            <span class="st">"columns"</span>: column_settings,</span>
+<span id="cb87-50"><a href="" aria-label="50"></a>            <span class="st">"name"</span>: <span class="st">"Stock"</span>,</span>
+<span id="cb87-51"><a href="" aria-label="51"></a>            <span class="st">"style"</span>: <span class="st">"Table Style Medium 9"</span>,</span>
+<span id="cb87-52"><a href="" aria-label="52"></a>            <span class="st">"banded_rows"</span>: <span class="va">False</span>,</span>
+<span id="cb87-53"><a href="" aria-label="53"></a>            <span class="st">"first_column"</span>: <span class="va">True</span>,</span>
+<span id="cb87-54"><a href="" aria-label="54"></a>        },</span>
+<span id="cb87-55"><a href="" aria-label="55"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p><br></p>
+<p>What if we want to add a formula column to the table?</p>
+<p><br></p>
+<p>Let’s write out dataframe as before, but now add in a step recording the column names of our dataframes as <code>col_names</code>.</p>
+<p><br></p>
+<p>Then we add a <code>"Total"</code> column using <code>.write()</code></p>
+</div></div>
+</section>
+<section id="formulas-with-tables-1" class="slide level2">
+<h2>Formulas with tables</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88" data-code-line-numbers="30-37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb88-2"><a href="" aria-label="2"></a></span>
+<span id="cb88-3"><a href="" aria-label="3"></a>hsma_store_items_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb88-4"><a href="" aria-label="4"></a>    [</span>
+<span id="cb88-5"><a href="" aria-label="5"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA T-Shirts"</span>, <span class="st">"Units"</span>: <span class="dv">500</span>, <span class="st">"Unit Cost"</span>: <span class="fl">11.99</span>},</span>
+<span id="cb88-6"><a href="" aria-label="6"></a>        {<span class="st">"Item"</span>: <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>, <span class="st">"Units"</span>: <span class="dv">3000</span>, <span class="st">"Unit Cost"</span>: <span class="fl">0.30</span>},</span>
+<span id="cb88-7"><a href="" aria-label="7"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA Cat Bowls"</span>, <span class="st">"Units"</span>: <span class="dv">10</span>, <span class="st">"Unit Cost"</span>: <span class="dv">15</span>},</span>
+<span id="cb88-8"><a href="" aria-label="8"></a>    ]</span>
+<span id="cb88-9"><a href="" aria-label="9"></a>)</span>
+<span id="cb88-10"><a href="" aria-label="10"></a></span>
+<span id="cb88-11"><a href="" aria-label="11"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"5_formula_with_tables.xlsx"</span>, engine<span class="op">=</span><span class="st">"xlsxwriter"</span>) <span class="im">as</span> writer:</span>
+<span id="cb88-12"><a href="" aria-label="12"></a>    hsma_store_items_df.to_excel(</span>
+<span id="cb88-13"><a href="" aria-label="13"></a>        writer, sheet_name<span class="op">=</span><span class="st">"HSMA Store"</span>, index<span class="op">=</span><span class="va">False</span>, startrow<span class="op">=</span><span class="dv">1</span>, header<span class="op">=</span><span class="va">False</span></span>
+<span id="cb88-14"><a href="" aria-label="14"></a>    )</span>
+<span id="cb88-15"><a href="" aria-label="15"></a></span>
+<span id="cb88-16"><a href="" aria-label="16"></a>    <span class="co"># Get the xlsxwriter workbook and worksheet objects.</span></span>
+<span id="cb88-17"><a href="" aria-label="17"></a>    workbook <span class="op">=</span> writer.book</span>
+<span id="cb88-18"><a href="" aria-label="18"></a>    worksheet <span class="op">=</span> writer.sheets[<span class="st">"HSMA Store"</span>]</span>
+<span id="cb88-19"><a href="" aria-label="19"></a></span>
+<span id="cb88-20"><a href="" aria-label="20"></a>    max_row, max_col <span class="op">=</span> hsma_store_items_df.shape</span>
+<span id="cb88-21"><a href="" aria-label="21"></a>    col_names <span class="op">=</span> hsma_store_items_df.columns.tolist()</span>
+<span id="cb88-22"><a href="" aria-label="22"></a></span>
+<span id="cb88-23"><a href="" aria-label="23"></a>    <span class="co">####################</span></span>
+<span id="cb88-24"><a href="" aria-label="24"></a>    <span class="co"># Add in a formula #</span></span>
+<span id="cb88-25"><a href="" aria-label="25"></a>    <span class="co">####################</span></span>
+<span id="cb88-26"><a href="" aria-label="26"></a></span>
+<span id="cb88-27"><a href="" aria-label="27"></a>    <span class="co"># Add the Total column header</span></span>
+<span id="cb88-28"><a href="" aria-label="28"></a>    worksheet.write(<span class="dv">0</span>, max_col, <span class="st">"Total"</span>)</span>
+<span id="cb88-29"><a href="" aria-label="29"></a></span>
+<span id="cb88-30"><a href="" aria-label="30"></a>    <span class="co"># Add the formula for each row in the Total column</span></span>
+<span id="cb88-31"><a href="" aria-label="31"></a>    <span class="cf">for</span> row <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, max_row <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb88-32"><a href="" aria-label="32"></a>        formula <span class="op">=</span> <span class="ss">f"=B</span><span class="sc">{</span>row <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">*C</span><span class="sc">{</span>row <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb88-33"><a href="" aria-label="33"></a>        worksheet.write_formula(row, max_col, formula)</span>
+<span id="cb88-34"><a href="" aria-label="34"></a></span>
+<span id="cb88-35"><a href="" aria-label="35"></a>    max_col <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb88-36"><a href="" aria-label="36"></a></span>
+<span id="cb88-37"><a href="" aria-label="37"></a>    col_names.append(<span class="st">"Total"</span>)</span>
+<span id="cb88-38"><a href="" aria-label="38"></a></span>
+<span id="cb88-39"><a href="" aria-label="39"></a>    <span class="co"># Create a list of column headers, to use in add_table().</span></span>
+<span id="cb88-40"><a href="" aria-label="40"></a>    column_settings <span class="op">=</span> [{<span class="st">"header"</span>: column} <span class="cf">for</span> column <span class="kw">in</span> col_names]</span>
+<span id="cb88-41"><a href="" aria-label="41"></a></span>
+<span id="cb88-42"><a href="" aria-label="42"></a>    <span class="co"># Add the Excel table structure. Pandas will add the data.</span></span>
+<span id="cb88-43"><a href="" aria-label="43"></a>    worksheet.add_table(</span>
+<span id="cb88-44"><a href="" aria-label="44"></a>        <span class="dv">0</span>,</span>
+<span id="cb88-45"><a href="" aria-label="45"></a>        <span class="dv">0</span>,</span>
+<span id="cb88-46"><a href="" aria-label="46"></a>        max_row,</span>
+<span id="cb88-47"><a href="" aria-label="47"></a>        max_col <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb88-48"><a href="" aria-label="48"></a>        {</span>
+<span id="cb88-49"><a href="" aria-label="49"></a>            <span class="st">"columns"</span>: column_settings,</span>
+<span id="cb88-50"><a href="" aria-label="50"></a>            <span class="st">"name"</span>: <span class="st">"Stock"</span>,</span>
+<span id="cb88-51"><a href="" aria-label="51"></a>            <span class="st">"style"</span>: <span class="st">"Table Style Medium 9"</span>,</span>
+<span id="cb88-52"><a href="" aria-label="52"></a>            <span class="st">"banded_rows"</span>: <span class="va">False</span>,</span>
+<span id="cb88-53"><a href="" aria-label="53"></a>            <span class="st">"first_column"</span>: <span class="va">True</span>,</span>
+<span id="cb88-54"><a href="" aria-label="54"></a>        },</span>
+<span id="cb88-55"><a href="" aria-label="55"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p><br></p>
+<p>We can then iterate through the rows, placing a formula in each with <code>write_formula()</code>.</p>
+<p><br></p>
+<p>We have to add 1 to the count of columns in our dataframe (<code>max_col</code>), and add the new column to our <code>col_names</code> list.</p>
+</div></div>
+</section>
+<section id="formulas-with-tables-2" class="slide level2">
+<h2>Formulas with tables</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size:90%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89" data-code-line-numbers="39-55"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="" aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb89-2"><a href="" aria-label="2"></a></span>
+<span id="cb89-3"><a href="" aria-label="3"></a>hsma_store_items_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb89-4"><a href="" aria-label="4"></a>    [</span>
+<span id="cb89-5"><a href="" aria-label="5"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA T-Shirts"</span>, <span class="st">"Units"</span>: <span class="dv">500</span>, <span class="st">"Unit Cost"</span>: <span class="fl">11.99</span>},</span>
+<span id="cb89-6"><a href="" aria-label="6"></a>        {<span class="st">"Item"</span>: <span class="st">"I &lt;3 HSMA Bumper Stickers"</span>, <span class="st">"Units"</span>: <span class="dv">3000</span>, <span class="st">"Unit Cost"</span>: <span class="fl">0.30</span>},</span>
+<span id="cb89-7"><a href="" aria-label="7"></a>        {<span class="st">"Item"</span>: <span class="st">"HSMA Cat Bowls"</span>, <span class="st">"Units"</span>: <span class="dv">10</span>, <span class="st">"Unit Cost"</span>: <span class="dv">15</span>},</span>
+<span id="cb89-8"><a href="" aria-label="8"></a>    ]</span>
+<span id="cb89-9"><a href="" aria-label="9"></a>)</span>
+<span id="cb89-10"><a href="" aria-label="10"></a></span>
+<span id="cb89-11"><a href="" aria-label="11"></a><span class="cf">with</span> pd.ExcelWriter(<span class="st">"5_formula_with_tables.xlsx"</span>, engine<span class="op">=</span><span class="st">"xlsxwriter"</span>) <span class="im">as</span> writer:</span>
+<span id="cb89-12"><a href="" aria-label="12"></a>    hsma_store_items_df.to_excel(</span>
+<span id="cb89-13"><a href="" aria-label="13"></a>        writer, sheet_name<span class="op">=</span><span class="st">"HSMA Store"</span>, index<span class="op">=</span><span class="va">False</span>, startrow<span class="op">=</span><span class="dv">1</span>, header<span class="op">=</span><span class="va">False</span></span>
+<span id="cb89-14"><a href="" aria-label="14"></a>    )</span>
+<span id="cb89-15"><a href="" aria-label="15"></a></span>
+<span id="cb89-16"><a href="" aria-label="16"></a>    <span class="co"># Get the xlsxwriter workbook and worksheet objects.</span></span>
+<span id="cb89-17"><a href="" aria-label="17"></a>    workbook <span class="op">=</span> writer.book</span>
+<span id="cb89-18"><a href="" aria-label="18"></a>    worksheet <span class="op">=</span> writer.sheets[<span class="st">"HSMA Store"</span>]</span>
+<span id="cb89-19"><a href="" aria-label="19"></a></span>
+<span id="cb89-20"><a href="" aria-label="20"></a>    max_row, max_col <span class="op">=</span> hsma_store_items_df.shape</span>
+<span id="cb89-21"><a href="" aria-label="21"></a>    col_names <span class="op">=</span> hsma_store_items_df.columns.tolist()</span>
+<span id="cb89-22"><a href="" aria-label="22"></a></span>
+<span id="cb89-23"><a href="" aria-label="23"></a>    <span class="co">####################</span></span>
+<span id="cb89-24"><a href="" aria-label="24"></a>    <span class="co"># Add in a formula #</span></span>
+<span id="cb89-25"><a href="" aria-label="25"></a>    <span class="co">####################</span></span>
+<span id="cb89-26"><a href="" aria-label="26"></a></span>
+<span id="cb89-27"><a href="" aria-label="27"></a>    <span class="co"># Add the Total column header</span></span>
+<span id="cb89-28"><a href="" aria-label="28"></a>    worksheet.write(<span class="dv">0</span>, max_col, <span class="st">"Total"</span>)</span>
+<span id="cb89-29"><a href="" aria-label="29"></a></span>
+<span id="cb89-30"><a href="" aria-label="30"></a>    <span class="co"># Add the formula for each row in the Total column</span></span>
+<span id="cb89-31"><a href="" aria-label="31"></a>    <span class="cf">for</span> row <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, max_row <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb89-32"><a href="" aria-label="32"></a>        formula <span class="op">=</span> <span class="ss">f"=B</span><span class="sc">{</span>row <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">*C</span><span class="sc">{</span>row <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb89-33"><a href="" aria-label="33"></a>        worksheet.write_formula(row, max_col, formula)</span>
+<span id="cb89-34"><a href="" aria-label="34"></a></span>
+<span id="cb89-35"><a href="" aria-label="35"></a>    max_col <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb89-36"><a href="" aria-label="36"></a></span>
+<span id="cb89-37"><a href="" aria-label="37"></a>    col_names.append(<span class="st">"Total"</span>)</span>
+<span id="cb89-38"><a href="" aria-label="38"></a></span>
+<span id="cb89-39"><a href="" aria-label="39"></a>    <span class="co"># Create a list of column headers, to use in add_table().</span></span>
+<span id="cb89-40"><a href="" aria-label="40"></a>    column_settings <span class="op">=</span> [{<span class="st">"header"</span>: column} <span class="cf">for</span> column <span class="kw">in</span> col_names]</span>
+<span id="cb89-41"><a href="" aria-label="41"></a></span>
+<span id="cb89-42"><a href="" aria-label="42"></a>    <span class="co"># Add the Excel table structure. Pandas will add the data.</span></span>
+<span id="cb89-43"><a href="" aria-label="43"></a>    worksheet.add_table(</span>
+<span id="cb89-44"><a href="" aria-label="44"></a>        <span class="dv">0</span>,</span>
+<span id="cb89-45"><a href="" aria-label="45"></a>        <span class="dv">0</span>,</span>
+<span id="cb89-46"><a href="" aria-label="46"></a>        max_row,</span>
+<span id="cb89-47"><a href="" aria-label="47"></a>        max_col <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb89-48"><a href="" aria-label="48"></a>        {</span>
+<span id="cb89-49"><a href="" aria-label="49"></a>            <span class="st">"columns"</span>: column_settings,</span>
+<span id="cb89-50"><a href="" aria-label="50"></a>            <span class="st">"name"</span>: <span class="st">"Stock"</span>,</span>
+<span id="cb89-51"><a href="" aria-label="51"></a>            <span class="st">"style"</span>: <span class="st">"Table Style Medium 9"</span>,</span>
+<span id="cb89-52"><a href="" aria-label="52"></a>            <span class="st">"banded_rows"</span>: <span class="va">False</span>,</span>
+<span id="cb89-53"><a href="" aria-label="53"></a>            <span class="st">"first_column"</span>: <span class="va">True</span>,</span>
+<span id="cb89-54"><a href="" aria-label="54"></a>        },</span>
+<span id="cb89-55"><a href="" aria-label="55"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<p>Our formula column is now part of the table:</p>
+<p><img data-src="images/5_formulas_with_tables.png"></p>
+</div></div>
+</section>
+<section id="charts" class="slide level2">
+<h2>Charts</h2>
+<p>Excel charts can be built-in, allowing for spreadsheets that respond to user changes.</p>
+<p><img data-src="gif/charts.gif"></p>
+</section>
+<section id="charts-1" class="slide level2">
+<h2>Charts</h2>
+<p>TODO</p>
+</section>
+<section id="automatic-column-widths" class="slide level2">
+<h2>Automatic column widths</h2>
+<p>TODO</p>
+</section>
+<section id="pivot-tables-2" class="slide level2">
+<h2>Pivot tables</h2>
+<p>TODO (updated recently).</p>
+</section>
+<section id="the-risk" class="slide level2">
+<h2>The risk</h2>
+<div style="margin-top: -1em; margin-bottom: -1.5em;">
+<p><img data-src="images/automate1.png"></p>
+</div>
+<div class="fragment">
+<p><img data-src="images/automate2.png"></p>
+</div>
 </section>
 <section id="quick-wins-with-python-for-your-organisation" class="slide level2">
 <h2>Quick wins with Python for your organisation</h2>
@@ -1446,22 +2032,22 @@ max    78.000000  84.000000</code></pre>
 <section id="using-sqlite3-to-connect-to-an-sqlite-database" class="slide level2">
 <h2>Using <code>sqlite3</code> to connect to an SQLite database</h2>
 <p>An SQLite database is a single file. To work with it, we open a <strong>connection</strong> to that file.</p>
-<div id="b2fe9656" class="cell" data-execution_count="41">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="" aria-label="1"></a><span class="im">import</span> sqlite3</span>
-<span id="cb80-2"><a href="" aria-label="2"></a></span>
-<span id="cb80-3"><a href="" aria-label="3"></a>conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">"data/Chinook_Sqlite.sqlite"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f6386203" class="cell" data-execution_count="41">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb90-1"><a href="" aria-label="1"></a><span class="im">import</span> sqlite3</span>
+<span id="cb90-2"><a href="" aria-label="2"></a></span>
+<span id="cb90-3"><a href="" aria-label="3"></a>conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">"data/Chinook_Sqlite.sqlite"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <div class="fragment">
 <p>If the file doesn’t exist, <code>sqlite3.connect()</code> quietly creates a new, empty database. If you see no tables, check your file path.</p>
 <p>You can also add some code that double checks it exists first using <code>os</code>.</p>
-<div id="6bccfad3" class="cell" data-execution_count="42">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="" aria-label="1"></a><span class="im">import</span> os</span>
-<span id="cb81-2"><a href="" aria-label="2"></a><span class="im">import</span> sqlite3</span>
-<span id="cb81-3"><a href="" aria-label="3"></a></span>
-<span id="cb81-4"><a href="" aria-label="4"></a>db_path <span class="op">=</span> <span class="st">"data/Chinook_Sqldite.sqlite"</span></span>
-<span id="cb81-5"><a href="" aria-label="5"></a><span class="cf">if</span> os.path.isfile(db_path):</span>
-<span id="cb81-6"><a href="" aria-label="6"></a>  conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(db_path, uri<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e933273e" class="cell" data-execution_count="42">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="" aria-label="1"></a><span class="im">import</span> os</span>
+<span id="cb91-2"><a href="" aria-label="2"></a><span class="im">import</span> sqlite3</span>
+<span id="cb91-3"><a href="" aria-label="3"></a></span>
+<span id="cb91-4"><a href="" aria-label="4"></a>db_path <span class="op">=</span> <span class="st">"data/Chinook_Sqldite.sqlite"</span></span>
+<span id="cb91-5"><a href="" aria-label="5"></a><span class="cf">if</span> os.path.isfile(db_path):</span>
+<span id="cb91-6"><a href="" aria-label="6"></a>  conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(db_path, uri<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1469,11 +2055,11 @@ max    78.000000  84.000000</code></pre>
 <h2>Listing the tables</h2>
 <p>Before writing queries, we need to know what is in the database. Every SQLite database has a <code>sqlite_master</code> table that lists its contents.</p>
 <p>We use <code>pd.read_sql()</code> to run a SQL query. It will return the result as a DataFrame.</p>
-<div id="5849468c" class="cell" data-execution_count="43">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="" aria-label="1"></a>tables <span class="op">=</span> pd.read_sql(</span>
-<span id="cb82-2"><a href="" aria-label="2"></a>    <span class="st">"SELECT name FROM sqlite_master WHERE type='table'"</span>, conn</span>
-<span id="cb82-3"><a href="" aria-label="3"></a>)</span>
-<span id="cb82-4"><a href="" aria-label="4"></a><span class="bu">print</span>(tables)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b6d89f60" class="cell" data-execution_count="43">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="" aria-label="1"></a>tables <span class="op">=</span> pd.read_sql(</span>
+<span id="cb92-2"><a href="" aria-label="2"></a>    <span class="st">"SELECT name FROM sqlite_master WHERE type='table'"</span>, conn</span>
+<span id="cb92-3"><a href="" aria-label="3"></a>)</span>
+<span id="cb92-4"><a href="" aria-label="4"></a><span class="bu">print</span>(tables)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             name
 0           Album
@@ -1493,9 +2079,9 @@ max    78.000000  84.000000</code></pre>
 <section id="reading-a-table" class="slide level2">
 <h2>Reading a table</h2>
 <p>Use <code>SELECT * FROM table_name</code> with <code>pd.read_sql()</code> to get every column from a table and return it as a pandas DataFrame. Here we read the <code>Track</code> table.</p>
-<div id="1fb7cca6" class="cell" data-execution_count="44">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="" aria-label="1"></a>tracks <span class="op">=</span> pd.read_sql(<span class="st">"SELECT * FROM Track"</span>, conn)</span>
-<span id="cb84-2"><a href="" aria-label="2"></a><span class="bu">print</span>(tracks.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="917e7a9f" class="cell" data-execution_count="44">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="" aria-label="1"></a>tracks <span class="op">=</span> pd.read_sql(<span class="st">"SELECT * FROM Track"</span>, conn)</span>
+<span id="cb94-2"><a href="" aria-label="2"></a><span class="bu">print</span>(tracks.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   TrackId                                     Name  AlbumId  MediaTypeId  \
 0        1  For Those About To Rock (We Salute You)        1            1   
@@ -1523,11 +2109,11 @@ max    78.000000  84.000000</code></pre>
 <section id="writing-data-to-a-database" class="slide level2">
 <h2>Writing data to a database</h2>
 <p>We can save a DataFrame as a new table with <code>to_sql()</code>. For example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb86"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="" aria-label="1"></a>top_tracks <span class="op">=</span> pd.read_sql(</span>
-<span id="cb86-2"><a href="" aria-label="2"></a>    <span class="st">"SELECT Name, Composer, UnitPrice FROM Track LIMIT 10"</span>, conn</span>
-<span id="cb86-3"><a href="" aria-label="3"></a>)</span>
-<span id="cb86-4"><a href="" aria-label="4"></a></span>
-<span id="cb86-5"><a href="" aria-label="5"></a>top_tracks.to_sql(<span class="st">"top_tracks"</span>, conn, index<span class="op">=</span><span class="va">False</span>, if_exists<span class="op">=</span><span class="st">"replace"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb96"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb96-1"><a href="" aria-label="1"></a>top_tracks <span class="op">=</span> pd.read_sql(</span>
+<span id="cb96-2"><a href="" aria-label="2"></a>    <span class="st">"SELECT Name, Composer, UnitPrice FROM Track LIMIT 10"</span>, conn</span>
+<span id="cb96-3"><a href="" aria-label="3"></a>)</span>
+<span id="cb96-4"><a href="" aria-label="4"></a></span>
+<span id="cb96-5"><a href="" aria-label="5"></a>top_tracks.to_sql(<span class="st">"top_tracks"</span>, conn, index<span class="op">=</span><span class="va">False</span>, if_exists<span class="op">=</span><span class="st">"replace"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><br></p>
 <p>Similar to with <code>if_sheet_exists</code> with <code>to_excel</code>, here we can use <code>if_exists</code> (setting to “fail”, “replace”, “append” or “delete_rows”) to set what to do if the table already exists.</p>
 </section>
@@ -1537,8 +2123,8 @@ max    78.000000  84.000000</code></pre>
 <div class="column">
 <p><br><br></p>
 <p>When you’ve finish, close the connection.</p>
-<div id="a4a1d167" class="cell" data-execution_count="45">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="" aria-label="1"></a>conn.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a65b1e0e" class="cell" data-execution_count="45">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="" aria-label="1"></a>conn.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <p>This is good practice, especially for databases on a shared server, where connections are limited.</p>
