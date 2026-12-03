@@ -1883,16 +1883,22 @@ What is one Excel task you do repeatedly that Python could do for you?
 
 :::: {.columns}
 
-::: {.column width="50%"}
+::: {.column width="55%"}
 
-TODO
+::: {style="font-size:90%;"}
+You've been provided some data (`bed_state_input_data`) and an accompanying excel report (`Sample Bed State Report.xlsx`) relating to the current bed capacity in a mental health hospital.
+
+Can you write a Python script that will generate the excel report from the provided data? We've given you some code to get you started in `bed_state_report.py`.
+
+Because of data quality and flow issues, the data used to populate the report isn't always completely up-to-date. The team want to be able to adjust the occupancy for the individual wards and have it update - so you'll need to embed some formulas in there too
+:::
 
 :::
 
 ::: {.column width="5%"}
 :::
 
-::: {.column width="45%"}
+::: {.column width="40%"}
 
 ::: {style="display: flex; justify-content: flex-end;"}
 ::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
@@ -1900,7 +1906,15 @@ TODO
 :::
 :::
 
-TODO
+::: {.callout-note title="Extension"}
+
+If you finish this, you could try and add in some of the extra features from `Sample Bed State Report - BONUS.xlsx`.
+
+* Try looking up how to add conditional formatting 
+* Try adding in additional formulas
+* You could also try adding a chart reflecting the number of available beds
+
+:::
 
 :::
 
