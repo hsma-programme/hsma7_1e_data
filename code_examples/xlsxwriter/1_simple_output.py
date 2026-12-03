@@ -9,7 +9,7 @@ worksheet = workbook.add_worksheet("HSMA Store")
 bold = workbook.add_format({"bold": True})
 
 # Add a currency format
-currency_format = workbook.add_format({'num_format': '£#,##0.00'})
+currency_format = workbook.add_format({"num_format": "£#,##0.00"})
 
 # Text with formatting
 worksheet.write("A1", "Item", bold)
