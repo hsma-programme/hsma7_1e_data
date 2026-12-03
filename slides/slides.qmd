@@ -1310,31 +1310,54 @@ Detailed docs at <https://xlsxwriter.readthedocs.io/>
 
 ## Setting up a spreadsheet
 
-:::: {.columns}
+:::: {.columns style="display:flex; align-items:flex-start;"}
 
-::: {.column width="50%"}
-
+::: {.column width="55%"}
 ```{.python}
 {{< include ../code_examples/xlsxwriter/0_hello_excel.py >}}
 ```
+:::
 
-![](images/0_hello_excel.png)
+::: {.column width="45%"}
+::: {style="margin-top:-1em;"}
+![](images/0_hello_excel.png){height=300}
+:::
+:::
+
+::::
+
+`xlsxwriter.Workbook()` creates the file. Add a sheet with `workbook.add_worksheet()` (named "Sheet1" unless you pass a name).
+
+Use `worksheet.write()` to put text or numbers in a cell.
+
+`close()` saves the file.
+
+
+
+
+## Adding and formatting values manually
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="8-17"}
+{{< include ../code_examples/xlsxwriter/1_simple_output.py >}}
+```
+:::
 
 :::
 
-::: {.column width="50%"}
+::: {.column width="45%"}
 
-You can generate a brand new workbook with the `xlsxwriter.Workbook()` command, passing in the name you want for the file. 
+Define a format with `.add_format()`. We can use this for simple formatting like bold or italic, or to add in a specific numeric/date format.
 
-We add a sheet using `workbook.add_worksheet()`
+To apply that form, pass it as the thrid argument in our `.write()` method.
 
-We could specify a name here - if we don't, it defaults to "Sheet1"
+<br>
 
-We then use `worksheet.write()` to add in text or numbers. 
-
-The first argument is the cell reference, and the second is the contents.
-
-Finally, we close the workbook.
+![](images/1_simple_output.png)
 
 :::
 
@@ -1343,9 +1366,326 @@ Finally, we close the workbook.
 
 
 
-
-
 ## Adding and formatting values manually
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="19-31"}
+{{< include ../code_examples/xlsxwriter/1_simple_output.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+We can also pass the row and column as numeric values to `.write()`, instead of using cell references.
+
+![](images/1_simple_output2.png)
+
+:::
+
+::::
+
+
+
+
+## Formulas
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="18,25,30,35,37"}
+{{< include ../code_examples/xlsxwriter/2_basic_formula.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+By using the `.write_formula` method, we can start to add in cells that respond to the changes within the spreadsheet.
+
+Often this is more work than just doing the calculation in Python, but it is valuable as it allows the end users to adjust the spreadsheet as required.
+
+![](images/2_basic_formula.png)
+
+:::
+
+::::
+
+
+
+
+## Working with DataFrames
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="11,17-19"}
+{{< include ../code_examples/xlsxwriter/4_table_format.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+We can use xlsxwriter together with pandas `ExcelWriter` and `to_excel()`.
+
+<br>
+
+When we save this dataframe with `ExcelWriter`, we set `engine="xlsxwriter"`.
+
+<br>
+
+To modify further, we then grab the workbook and worksheet objects from the writer.
+
+:::
+
+::::
+
+
+
+
+## Working with DataFrames
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="21-24"}
+{{< include ../code_examples/xlsxwriter/4_table_format.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+<br><br>
+
+We store the dimensions of our dataframe to help us define the extent of the table.
+
+<br>
+
+We then need to make a list of dictionaries defining the column names for our table.
+
+:::
+
+::::
+
+
+
+
+## Working with DataFrames
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="26-39"}
+{{< include ../code_examples/xlsxwriter/4_table_format.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+::: {style="font-size:90%;"}
+Finally we add a table specifying:
+
+* The row and column of the upper-left point of the table
+* The extent of the table in rows and columns
+* Additional optional parameters including:
+  * Column settings
+  * Table name
+  * Style details
+  * Whether to stripe rows
+  * Whether to style first column differently
+:::
+
+:::
+
+::::
+
+
+
+
+## Working with DataFrames
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="26-39"}
+{{< include ../code_examples/xlsxwriter/4_table_format.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+<br>
+
+Outcome:
+
+![](images/4_table_format.png)
+
+:::
+
+::::
+
+
+
+
+## Formulas with tables
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="21,27-28"}
+{{< include ../code_examples/xlsxwriter/5_formulas_with_tables.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+<br>
+
+What if we want to add a formula column to the table?
+
+<br>
+
+Let's write out dataframe as before, but now add in a step recording the column names of our dataframes as `col_names`.
+
+<br>
+
+Then we add a `"Total"` column using `.write()`
+
+:::
+
+::::
+
+
+
+
+## Formulas with tables
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="30-37"}
+{{< include ../code_examples/xlsxwriter/5_formulas_with_tables.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+<br>
+
+We can then iterate through the rows, placing a formula in each with `write_formula()`.
+
+<br>
+
+We have to add 1 to the count of columns in our dataframe (`max_col`), and add the new column to our `col_names` list.
+
+:::
+
+::::
+
+
+
+
+## Formulas with tables
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {style="font-size:90%;"}
+```{.python code-line-numbers="39-55"}
+{{< include ../code_examples/xlsxwriter/5_formulas_with_tables.py >}}
+```
+:::
+
+:::
+
+::: {.column width="45%"}
+
+Our formula column is now part of the table:
+
+![](images/5_formulas_with_tables.png)
+
+:::
+
+::::
+
+
+
+
+## Charts
+
+Excel charts can be built-in, allowing for spreadsheets that respond to user changes.
+
+![](gif/charts.gif)
+
+
+
+
+## Charts
+
+TODO
+
+
+
+
+## Automatic column widths
+
+TODO
+
+
+
+
+## Pivot tables
+
+TODO (updated recently).
+
+
+
+
+## The risk
+
+<div style="margin-top: -1em; margin-bottom: -1.5em;">
+![](images/automate1.png)
+</div>
+
+::: {.fragment}
+![](images/automate2.png)
+:::
+
+
+
 
 ## Quick wins with Python for your organisation
 

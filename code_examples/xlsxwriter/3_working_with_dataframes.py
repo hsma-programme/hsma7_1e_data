@@ -1,14 +1,5 @@
 import pandas as pd
 
-# Create an new Excel file
-writer = pd.ExcelWriter("3_working_with_dataframes.xlsx", engine="xlsxwriter")  ## NEW
-
-# # Add a bold format
-# bold = workbook.add_format({"bold": True})
-
-# # Add a currency format
-# currency_format = workbook.add_format({'num_format': '£#,##0.00'})
-
 hsma_store_items_df = pd.DataFrame(
     [
         {"Item": "HSMA T-Shirts", "Units": 500, "Unit Cost": 11.99},
@@ -17,6 +8,11 @@ hsma_store_items_df = pd.DataFrame(
     ]
 )
 
+# Create a new ExcelWriter object
+writer = pd.ExcelWriter("3_working_with_dataframes.xlsx", engine="xlsxwriter")
+
+# Output the dataframe to excel
 hsma_store_items_df.to_excel(writer, sheet_name="HSMA Store", index=False)
 
+# Close the writer object
 writer.close()

@@ -15,7 +15,7 @@ currency_format = workbook.add_format({"num_format": "£#,##0.00"})
 worksheet.write("A1", "Item", bold)
 worksheet.write("B1", "Units", bold)
 worksheet.write("C1", "Unit Cost", bold)
-worksheet.write("D1", "Total Cost", bold)  ## NEW
+worksheet.write("D1", "Total Cost", bold)
 
 # Write some entries with row/column notation
 # in the format worksheet.write(row, column, value)
