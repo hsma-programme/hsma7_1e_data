@@ -1883,16 +1883,22 @@ What is one Excel task you do repeatedly that Python could do for you?
 
 :::: {.columns}
 
-::: {.column width="50%"}
+::: {.column width="55%"}
 
-TODO
+::: {style="font-size:90%;"}
+You've been provided some data (`bed_state_input_data`) and an accompanying excel report (`Sample Bed State Report.xlsx`) relating to the current bed capacity in a mental health hospital.
+
+Can you write a Python script that will generate the excel report from the provided data? We've given you some code to get you started in `bed_state_report.py`.
+
+Because of data quality and flow issues, the data used to populate the report isn't always completely up-to-date. The team want to be able to adjust the occupancy for the individual wards and have it update - so you'll need to embed some formulas in there too
+:::
 
 :::
 
 ::: {.column width="5%"}
 :::
 
-::: {.column width="45%"}
+::: {.column width="40%"}
 
 ::: {style="display: flex; justify-content: flex-end;"}
 ::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
@@ -1900,7 +1906,15 @@ TODO
 :::
 :::
 
-TODO
+::: {.callout-note title="Extension"}
+
+If you finish this, you could try and add in some of the extra features from `Sample Bed State Report - BONUS.xlsx`.
+
+* Try looking up how to add conditional formatting 
+* Try adding in additional formulas
+* You could also try adding a chart reflecting the number of available beds
+
+:::
 
 :::
 
@@ -2091,12 +2105,182 @@ This is good practice, especially for databases on a shared server, where connec
 
 
 
+# Defensive programming
+
+
+
+
+## Defensive programming
+
+TODO
+
+
+
+
 # Good Python etiquette
 
 
 
 
 ## PEP8
+
+<br>
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+**PEP8** is Python's official style guide. It sets shared conventions so that code is **clean**, **readable** and **consistent**, whoever wrote it.
+
+The full guide is available at <https://peps.python.org/pep-0008/>.
+
+![](images/style_guides.png){height=250}
+
+<br>
+
+
+:::
+
+::: {.column .fragment width="45%"}
+
+*You may recall Dan mentioning it back in Session 1C...*
+
+![](images/dan_pep8.png)
+
+:::
+
+::::
+
+
+
+
+## What does PEP8 cover? Things like...
+
+![](images/pep8.drawio.png)
+
+
+
+
+## ...and more! (and more than this!)
+
+![](images/pep8_more.drawio.png)
+
+
+
+
+## How do we remember to do it all?
+
+![](gif/remember.gif)
+
+Luckily, there are some Python tools that make it **super easy** to follow PEP8 guidelines.
+
+
+
+
+## Linters
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Linters are tools that analyse code for:
+
+* Possible errors - looking for issues like unused variables, unreachable code, and code complexity.
+
+* Style issues - enforcing requirements from style guides like PEP8.
+
+They are often run from the terminal/command line, and return a list of suggestions for you to address.
+
+Popular linters in Python include pylint, flake8 and ruff.
+
+:::
+
+::: {.column width="40%"}
+
+![](images/linting.png)
+
+:::
+
+::::
+
+
+
+
+## Code formatters
+
+Code formatters are tools that automatically format your code. They are typically designed to address code style (e.g. following style guidelines), rather than some of the wider issues that might be flagged by linters.
+
+Popular code formatters in Python include ruff and black.
+
+![](images/code_formatters.png){height=300}
+
+
+
+
+## ruff
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+<br><br><br>
+
+We'd recommend using ruff as a formatter.
+
+* ✅ Very speedy
+
+* ✅ Very popular
+
+* ✅ All-in-one - over 900 built-in rules - encompassing rules from lots of other tools
+
+::: {.fragment}
+
+Install it with:
+
+```{.bash code-line-numbers="false"}
+pip install ruff
+```
+
+There are then two key commands:
+
+```{.bash code-line-numbers="false"}
+ruff format
+ruff check --fix
+```
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+![](images/ruff.png)
+
+<br>
+
+:::
+
+::::
+
+
+
+
+## Using `ruff format`
+
+When you run `ruff format`, it automatically rewrites your files to follow a consistent style. It focuses on appearance (spacing, quotes, line wrapping, blank lines, layout, etc.).
+
+(GIF DEMONSTRATING IN ACTION)
+TODO: PROVIDE SOME SIMPLE PYTHON CODE THAT WILL DEMO
+
+
+
+
+## Using `ruff check --fix`
+
+When you run `ruff check --fix`, it will fix problems in the code (e.g., unused imports and variables, bad patterns, some style rules). Anything it can't safely fix automatically is still reported, so you can fix it yourself.
+
+(GIF DEMONSTRATING IN ACTION)
+TODO: PROVIDE SOME SIMPLE PYTHON CODE THAT WILL DEMO
 
 
 
@@ -2110,16 +2294,16 @@ This is good practice, especially for databases on a shared server, where connec
 
 :::: {.columns}
 
-::: {.column width="50%"}
+::: {.column width="55%"}
 
-TODO
+TODO: Provide with data that should work and shouldn't work. They have to write a function that imports the good data fine but returns an error for the bad data.
 
 :::
 
 ::: {.column width="5%"}
 :::
 
-::: {.column width="45%"}
+::: {.column width="40%"}
 
 ::: {style="display: flex; justify-content: flex-end;"}
 ::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
@@ -2127,7 +2311,9 @@ TODO
 :::
 :::
 
-TODO
+::: {.callout-note title="Extensions"}
+Try running `ruff format` and ruff check --fix`. What changed? Did it return messages suggesting other things to change? Can you make it so it runs with no problems?
+:::
 
 :::
 

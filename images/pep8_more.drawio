@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="ErX4E4iPmWPaVcnCZiPJ">
+    <mxGraphModel dx="834" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="MQ7Xi6xtjmezM6yheeuK-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Layout&lt;/b&gt;&lt;div&gt;4 spaces per indent&lt;/div&gt;&lt;div&gt;Lines max 80 characters&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="160" x="80" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="MQ7Xi6xtjmezM6yheeuK-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Naming&lt;/b&gt;&lt;div&gt;snake_case for functions and variables&lt;/div&gt;&lt;div&gt;CamelCase for classes&lt;/div&gt;&lt;div&gt;UPPER_CASE for constants&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="250" x="280" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="MQ7Xi6xtjmezM6yheeuK-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Whitespace&lt;/b&gt;&lt;div&gt;x = 1 not x=1&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="110" x="50" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="MQ7Xi6xtjmezM6yheeuK-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Imports&lt;/b&gt;&lt;div&gt;One per line&lt;/div&gt;&lt;div&gt;At top of file&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="110" x="430" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="MQ7Xi6xtjmezM6yheeuK-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;Comments and docstrings&lt;/b&gt;&lt;div&gt;Complete sentences&lt;/div&gt;&lt;div&gt;Docstrings on public functions&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="205" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="oIswDGdYBFHfoH-TARky-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;Blank lines&lt;/b&gt;&lt;div&gt;Two around functions and classes&lt;/div&gt;&lt;div&gt;One between methods&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="210" x="350" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="oIswDGdYBFHfoH-TARky-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;b&gt;In-line comments&lt;/b&gt;&lt;div&gt;Use sparingly&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="130" x="70" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="oIswDGdYBFHfoH-TARky-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#b0e3e6;strokeColor=#0e8088;" value="&lt;b&gt;Naming pitfalls&lt;/b&gt;&lt;div&gt;Never use l, O or I as they look like 1 &amp;amp; 0&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="240" x="190" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="oIswDGdYBFHfoH-TARky-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#b1ddf0;strokeColor=#10739e;" value="&lt;b&gt;Function calls&lt;/b&gt;&lt;div&gt;print(&quot;a&quot;) not print (&quot;a&quot;)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="140" x="110" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="oIswDGdYBFHfoH-TARky-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;b&gt;Keyword arguments&lt;/b&gt;&lt;div&gt;No space around =&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="140" x="50" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="oIswDGdYBFHfoH-TARky-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#bac8d3;strokeColor=#23445d;" value="&lt;b&gt;Import order&lt;/b&gt;&lt;div&gt;Standard library then third-party then your own modules, with blank lines between&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="210" x="395" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="oIswDGdYBFHfoH-TARky-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="&lt;b&gt;Comparisons&lt;/b&gt;&lt;div&gt;Use is None or is not None but never == None&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="150" x="210" y="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
