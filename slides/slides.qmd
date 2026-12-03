@@ -2269,9 +2269,10 @@ ruff check --fix
 
 When you run `ruff format`, it automatically rewrites your files to follow a consistent style. It focuses on appearance (spacing, quotes, line wrapping, blank lines, layout, etc.).
 
-(GIF DEMONSTRATING IN ACTION)
-TODO: PROVIDE SOME SIMPLE PYTHON CODE THAT WILL DEMO
 
+<div style="margin-top: -1em; margin-bottom: -1.5em;">
+![](gif/ruff_format.gif){height=500}
+</div>
 
 
 
@@ -2279,8 +2280,9 @@ TODO: PROVIDE SOME SIMPLE PYTHON CODE THAT WILL DEMO
 
 When you run `ruff check --fix`, it will fix problems in the code (e.g., unused imports and variables, bad patterns, some style rules). Anything it can't safely fix automatically is still reported, so you can fix it yourself.
 
-(GIF DEMONSTRATING IN ACTION)
-TODO: PROVIDE SOME SIMPLE PYTHON CODE THAT WILL DEMO
+<div style="margin-top: -1em; margin-bottom: -1.5em;">
+![](gif/ruff_check_fix.gif){height=500}
+</div>
 
 
 
@@ -2312,7 +2314,7 @@ TODO: Provide with data that should work and shouldn't work. They have to write 
 :::
 
 ::: {.callout-note title="Extensions"}
-Try running `ruff format` and ruff check --fix`. What changed? Did it return messages suggesting other things to change? Can you make it so it runs with no problems?
+Try running `ruff format` and `ruff check --fix`. What changed? Did it return messages suggesting other things to change? Can you make it so that ruff says there are no issues to fix?
 :::
 
 :::
