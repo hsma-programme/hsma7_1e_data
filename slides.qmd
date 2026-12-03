@@ -956,32 +956,66 @@ games.to_csv("games_data.csv", index=False)
 
 ## Jupyter Notebook
 
-Our first pandas exercise will be using an `.ipynb` file, known as a Jupyter Notebook.
+:::: {.columns}
 
-They allow you to combine code and text in one document.
+::: {.column width="50%"}
 
-It looks like this.
+<br>
 
-TODO
+Our first pandas exercise will be a Jupyter Notebook (file ending `.ipynb`). They allow you to write, run and describe your analysis in the same place.
 
+::: {.callout-note title="How do notebooks work?"}
 
+They are composed of cells. Each cell is 
 
+**Markdown cells:** hold formatted text, such as headings, explanations and notes. You write them in Markdown.
 
-## Jupyter Nobteook
+**Code cells:** hold Python code. When you run, it's output (e.g., table, number, chart) appears beneath it.
 
-Python code cells
-runs from top to bottom
-etc.
+The order of code cells matters - if you run a cells that uses `df` before the cell that creates it, you'll get an error.
 
-TODO
+:::
+
+:::
+
+::: {.column width="50%"}
+
+![](gif/ipynb.gif)
+
+:::
+
+::::
 
 
 
 
 ## Markdown
 
-TODO
+:::: {.columns}
 
+::: {.column width="50%"}
+
+<br><br>
+
+Using markdown, you can create headings, bold/italic text, lists, links, and more.
+
+See the cheatsheet on the right...
+
+<br><br>
+
+::: {.callout-note title="Acknowledgements"}
+Markdown cheatsheet from Sahil Bondre <https://github.com/godcrampy/cheat-sheets/> (MIT licence).
+:::
+
+:::
+
+::: {.column width="50%"}
+
+<iframe src="pdf/markdown-cheatsheet.pdf" width="100%" height="550px" style="border: none;"></iframe>
+
+:::
+
+::::
 
 
 
@@ -1719,7 +1753,7 @@ Finally, we add it to the worksheet using `insert_chart()`, defining the positio
 
 You will often find yourself needing a table that summarises some information from another table. In November 2026, xlsxwriter introduced support for worksheet pivot tables via the `add_pivot_table()` method.
 
-![](gif/pivot_table.gif)
+![](gif/pivot_table.gif){height=400}
 
 
 
