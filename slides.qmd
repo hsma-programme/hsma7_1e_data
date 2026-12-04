@@ -2504,20 +2504,33 @@ When you run `ruff check --fix`, it will fix problems in the code (e.g., unused 
 
 :::: {.columns}
 
-::: {.column width="55%"}
+::: {.column width="60%"}
 
-TODO: Provide with data that should work and shouldn't work. They have to write a function that imports the good data fine but returns an error for the bad data.
+<br>
 
-missing values
-misspelt columns
-expect data dtype
+Write `import_bird_data(file_path)` to import garden bird survey CSV and check they're safe to use.
+
+`birds_clean.csv` should import and return a DataFrame. The other two files have problems. Stop with a short, clear message saying what is wrong.
+
+<br>
+
+::: {.callout-tip title="Things to consider"}
+* Are the right columns present? Are there any extra ones?
+* Can the dates be read, and are they sensible?
+* Are required columns complete?
+* Are numbers in a believable range?
+* Do categories match your list of valid values?
+* Should any column be unique?
+:::
 
 :::
 
 ::: {.column width="5%"}
 :::
 
-::: {.column width="40%"}
+::: {.column width="35%"}
+
+![](images/blackbird.png)
 
 ::: {style="display: flex; justify-content: flex-end;"}
 ::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
@@ -2526,8 +2539,12 @@ expect data dtype
 :::
 
 ::: {.callout-note title="Extensions"}
-Try running `ruff format` and `ruff check --fix`. What changed? Did it return messages suggesting other things to change? Can you make it so that ruff says there are no issues to fix?
+Instead of stopping, warn and carry on where safe (e.g. drop unexpected columns, fix species names).
+
+Run `ruff format` and `ruff check --fix`. What changed? Can you get ruff to report no issues?
 :::
+
+<br><br>
 
 :::
 
