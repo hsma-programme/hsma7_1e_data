@@ -21,3 +21,9 @@ Then run:
 ```
 quarto preview slides/slides.qmd
 ```
+
+<br>
+
+## Solutions
+
+Solutions for the exercises are on Dropbox (`Planet_HSMA/HSMA_7/solutions/1E_pandas_solutions`). After the session, these should be uploaded to this GitHub repository.
