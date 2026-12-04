@@ -1,0 +1,11 @@
+survey_id,date,site,species,count,weather
+1001,2026-03-02,Garden,Robin,3,Sunny
+1002,2026-03-02,Garden,Blackbird,2,Sunny
+1003,2026-03-09,Park,Blue tit,5,Cloudy
+1004,2026-03-09,Park,Great tit,2,Cloudy
+1005,2026-03-16,Woodland,Wren,1,Rain
+1006,2026-03-16,Woodland,Robin,4,Rain
+1007,2026-03-23,Garden,House sparrow,8,Sunny
+1008,2026-03-23,Park,Blackbird,3,Cloudy
+1009,2026-03-30,Woodland,Blue tit,6,Sunny
+1010,2026-03-30,Garden,Wren,2,Cloudy
