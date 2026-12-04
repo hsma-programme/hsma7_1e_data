@@ -2506,9 +2506,13 @@ When you run `ruff check --fix`, it will fix problems in the code (e.g., unused 
 
 ::: {.column width="60%"}
 
+<br>
+
 Write `import_bird_data(file_path)` to import garden bird survey CSV and check they're safe to use.
 
 `birds_clean.csv` should import and return a DataFrame. The other two files have problems. Stop with a short, clear message saying what is wrong.
+
+<br>
 
 ::: {.callout-tip title="Things to consider"}
 * Are the right columns present? Are there any extra ones?
@@ -2526,6 +2530,8 @@ Write `import_bird_data(file_path)` to import garden bird survey CSV and check t
 
 ::: {.column width="35%"}
 
+![](images/blackbird.png)
+
 ::: {style="display: flex; justify-content: flex-end;"}
 ::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
 ?? minutes
@@ -2537,6 +2543,9 @@ Instead of stopping, warn and carry on where safe (e.g. drop unexpected columns,
 
 Run `ruff format` and `ruff check --fix`. What changed? Can you get ruff to report no issues?
 :::
+
+<br><br>
+
 :::
 
 ::::
