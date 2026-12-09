@@ -71,7 +71,7 @@ Session 1E: Data wrangling and pandas
 
 
 
-## Pandas
+## Pandas {.slide data-menu-title="Pandas (intro)"}
 
 Let's talk about pandas.
 
@@ -90,7 +90,7 @@ And by that, I of course mean the beautiful, glorious, intelligent...
 
 
 
-## Pandas
+## Pandas {.slide data-menu-title="Pandas (pandas & numpy)"}
 
 :::: {.columns}
 
@@ -270,7 +270,7 @@ Check your data before choosing an index column.
 
 
 
-## Indexing
+## Indexing: one column
 
 In pandas, we can select certain rows and/or columns of data in our DataFrame.
 
@@ -285,7 +285,7 @@ print(df["name"])
 
 
 
-## Indexing
+## Indexing: several columns
 
 To get several columns, use a list of names inside the square brackets.
 
@@ -298,7 +298,7 @@ print(df[["name", "county"]])
 
 
 
-## Indexing
+## Indexing: rows
 
 To get one row, give its index value to `.loc`.
 
@@ -321,7 +321,7 @@ print(df.loc[[24670, 56029]])
 
 
 
-## Indexing
+## Indexing: rows and columns
 
 You can pick rows and columns together.
 
@@ -370,7 +370,7 @@ print(df[df["age"] >= 60])
 
 
 
-## Conditional indexing
+## Conditional indexing (and)
 
 To retrieve all records for patients in Cornwall **AND** aged 60 and over.
 
@@ -387,7 +387,7 @@ You must use ampersand **&** (not the word "and") here.
 
 
 
-## Conditional indexing
+## Conditional indexing (or)
 
 To retrieve all records for patients in Cornwall **OR** aged 60 and over.
 
@@ -504,7 +504,7 @@ print(df_pokemon)
 
 
 
-## Joining two DataFrames
+## Joining two DataFrames: indexes
 
 In this example, we have entires with duplicate index values. Your own DataFrames will usually have unique indexes, such as `patient_id`, so this problem won't come up.
 
@@ -643,7 +643,7 @@ We gave `pd.pivot_table()` four things:
 
 
 
-## Pivot tables
+## Pivot tables {.slide data-menu-title="Pivot tables (dataframe & summarising multiple columns)"}
 
 :::: {.columns}
 
@@ -803,7 +803,7 @@ print(games)
 
 
 
-## Drop duplicates
+## Drop duplicates: keep last
 
 By default, pandas will keep the first duplicate (frogger with index 1 here). But we may want to keep the last duplicate instead (e.g., if our data related to individual encounters with a service for the same patient - keeping the most recent entry may make the most sense).
 
@@ -849,7 +849,7 @@ print(games)
 
 
 
-## Drop duplicates
+## Drop duplicates: subset
 
 We maybe don't need all values to be the same - just certain one/s.
 
@@ -1456,7 +1456,7 @@ Often this is more work than just doing the calculation in Python, but it is val
 
 
 
-## Working with DataFrames
+## Working with DataFrames {.slide data-menu-title="Working with DataFrames (ExcelWriter)"}
 
 :::: {.columns}
 
@@ -1489,7 +1489,7 @@ To modify further, we then grab the workbook and worksheet objects from the writ
 
 
 
-## Working with DataFrames
+## Working with DataFrames {.slide data-menu-title="Working with DataFrames (column_settings)"}
 
 :::: {.columns}
 
@@ -1520,7 +1520,7 @@ We then need to make a list of dictionaries defining the column names for our ta
 
 
 
-## Working with DataFrames
+## Working with DataFrames {.slide data-menu-title="Working with DataFrames (add_table)"}
 
 :::: {.columns}
 
@@ -1556,7 +1556,7 @@ Finally we add a table specifying:
 
 
 
-## Working with DataFrames
+## Working with DataFrames {.slide data-menu-title="Working with DataFrames (outcome)"}
 
 :::: {.columns}
 
@@ -1620,7 +1620,7 @@ Then we add a `"Total"` column using `.write()`
 
 
 
-## Formulas with tables
+## Formulas with tables {.slide data-menu-title="Formulas with tables (loop)"}
 
 :::: {.columns}
 
@@ -1651,7 +1651,7 @@ We have to add 1 to the count of columns in our dataframe (`max_col`), and add t
 
 
 
-## Formulas with tables
+## Formulas with tables {.slide data-menu-title="Formulas with tables (table)"}
 
 :::: {.columns}
 
@@ -1687,7 +1687,7 @@ Excel charts can be built-in, allowing for spreadsheets that respond to user cha
 
 
 
-## Charts
+## Charts {.slide data-menu-title="Charts (add_chart)"}
 
 :::: {.columns}
 
@@ -1718,7 +1718,7 @@ We then pass in the required information with `chart.add_series()`
 
 
 
-## Charts
+## Charts {.slide data-menu-title="Charts (set axis and insert_chart)"}
 
 :::: {.columns}
 
@@ -1758,7 +1758,7 @@ You will often find yourself needing a table that summarises some information fr
 
 
 
-## Pivot tables
+## Pivot tables {.slide data-menu-title="Pivot tables (code)"}
 
 :::: {.columns}
 
@@ -2236,7 +2236,7 @@ If any are missing, the function stops with an error and a message telling us wh
 
 
 
-## Check 1: Are the expected columns there?
+## Check 1: Are the expected columns there? {.slide data-menu-title="Check 1 (error message)"}
 
 Running on data with missing columns:
 
@@ -2312,7 +2312,7 @@ If neither format works, the second conversion raises its own error, so bad date
 
 
 
-## Check 2: Converting dates
+## Check 2: Converting dates {.slide data-menu-title="Check 2 (warning)"}
 
 Running on data with UK dates:
 
