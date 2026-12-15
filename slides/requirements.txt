@@ -1,3 +1,6 @@
+# This is the environment used to create the slides and to
+# deploy the slides on GitHub pages
+
 pandas==3.1.2
 jupyter==1.1.1
 openpyxl==3.1.5
