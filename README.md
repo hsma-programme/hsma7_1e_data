@@ -14,6 +14,8 @@ If you are having trouble completing the exercises on your own machine, you can 
 
 When you open codespaces, it will install Python 3.14 and the packages required for the exercises. You can confirm this has set-up correctly by running `python --version` and `pip list` from terminal and checking the list of installed packages.
 
+**Running the Jupyter notebook:** When you try to run the Jupyter notebook, a "Select Kernel" box should appear. Click "Install/Enable suggested extensions Python + Jupyter". Once that has done, you should get another "Select Kernel" pop-up where you can now choose the option "Python environments". Choose the option that is "Python 3.14" (`/usr/local/bin/python`).
+
 ![](slides/template/banner_hq.png)
 
 <br>
